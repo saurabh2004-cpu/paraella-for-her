@@ -1,0 +1,134 @@
+"use client";
+
+import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+import { SubHeader } from "../Ui/SubHeader";
+
+export function Testimonial() {
+  const testimonials = [
+    {
+      id: 1,
+      message:
+        "Dr. Gyenco listened carefully, explained my options clearly, and made me feel comfortable. I’m so glad I chose her.",
+      name: "Leena-",
+      country: "USA 1",
+      img: "/accets/testi3.png",
+    },
+    {
+      id: 2,
+      message:
+        "Dr. Gyenco listened carefully, explained my options clearly, and made me feel comfortable. I’m so glad I chose her.",
+      name: "Leena-",
+      country: "USA 2",
+      img: "/accets/testi3.png",
+    },
+    {
+      id: 3,
+      message:
+        "Dr. Gyenco is incredibly supportive and kind. The experience was amazing!",
+      name: "Aisha-",
+      country: "Dubai 3",
+      img: "/accets/testi3.png",
+    },
+  ];
+
+  return (
+    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white">
+      <div className="max-w-7xl mx-auto space-y-8 overflow-hidden">
+        <div>
+          <SubHeader title="Testimonials" />
+          <div className="flex items-center justify-center">
+            <h3 className="text-xl md:text-2xl font-medium text-gray-700">
+              Hear from Families Who Trust Para ella
+            </h3>
+            <Image
+              src="/accets/testi1.png"
+              width={40}
+              height={40}
+              alt="leaf"
+              className="opacity-90"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <Swiper
+            modules={[Pagination]}
+            pagination={{ clickable: true, el: ".custom-swiper-pagination" }}
+            spaceBetween={30}
+            slidesPerView={1}
+            breakpoints={{
+              768: { slidesPerView: 2 },
+            }}
+            className="max-w-5xl"
+          >
+            {testimonials.map((item) => (
+              <SwiperSlide key={item.id}>
+                <div className="bg-white mb-4 p-8 rounded-2xl shadow-lg h-full flex flex-col justify-between relative cursor-grab">
+                  <Image
+                    src="/accets/testi2.png"
+                    width={60}
+                    height={60}
+                    alt="quote"
+                    className="mb-4"
+                  />
+
+                  <p className="text-xl font-medium text-gray-700">
+                    {item.message}
+                  </p>
+
+                  <div className="flex items-center justify-between mt-6">
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src={item.img}
+                        width={45}
+                        height={45}
+                        alt={item.name}
+                        className="rounded-full"
+                      />
+                      <div>
+                        <p className="text-pink-500 font-medium">{item.name}</p>
+                        <p className="text-sm text-gray-500">{item.country}</p>
+                      </div>
+                    </div>
+
+                    <Image
+                      src="/accets/testi2.png"
+                      width={60}
+                      height={60}
+                      alt="quote-end"
+                      className="rotate-180"
+                    />
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          <div className="custom-swiper-pagination flex justify-center cursor-pointer"></div>
+        </div>
+        <style jsx global>{`
+          .custom-swiper-pagination .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background: #f558a473;
+            opacity: 0.4;
+            margin: 0 6px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+          }
+
+          .custom-swiper-pagination .swiper-pagination-bullet-active {
+            width: 12px;
+            height: 12px;
+            opacity: 1;
+            background: #f558a4;
+          }
+        `}</style>
+      </div>
+    </section>
+  );
+}

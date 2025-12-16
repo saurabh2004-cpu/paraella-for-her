@@ -1,0 +1,105 @@
+import { Images } from "@/public/accets/assets";
+import Image from "next/image";
+import Link from "next/link";
+
+export default function Footer() {
+  return (
+    <footer className="w-full py-10 px-6 sm:px-8 md:px-12 lg:px-24 relative flex justify-center items-center">
+      <div className="absolute inset-0">
+        <Image
+          src={Images.footerbg.src}
+          alt="Background"
+          fill
+          priority
+          className="object-cover object-bottom"
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-0 mb-32 z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 md:gap-8">
+          <div className="flex sm:block justify-center sm:justify-start">
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/accets/logo.png"
+                width={120}
+                height={120}
+                alt="Logo"
+                className="w-28 sm:w-34 h-auto"
+                priority
+              />
+            </Link>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Our Clinic</h3>
+            <nav className="flex flex-col gap-3">
+              <a href="#" className="text-pink-600 hover:text-pink-700">
+                Home
+              </a>
+              <a href="#" className="text-pink-600 hover:text-pink-700">
+                About
+              </a>
+              <a href="#" className="text-pink-600 hover:text-pink-700">
+                Services
+              </a>
+              <a href="#" className="text-pink-600 hover:text-pink-700">
+                Appointment
+              </a>
+            </nav>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Other Link</h3>
+            <nav className="flex flex-col gap-3">
+              <a href="#" className="text-gray-700 hover:text-gray-900">
+                Terms of Use
+              </a>
+              <a href="#" className="text-gray-700 hover:text-gray-900">
+                Feedback
+              </a>
+              <a href="#" className="text-gray-700 hover:text-gray-900">
+                Cookie policy
+              </a>
+              <a href="#" className="text-gray-700 hover:text-gray-900">
+                Help Center
+              </a>
+            </nav>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Social Media</h3>
+            <div className="flex flex-col gap-3">
+              <a
+                href="#"
+                className="flex items-center justify-center sm:justify-start gap-2 text-gray-700 hover:text-gray-900"
+              >
+                Facebook
+              </a>
+              <a
+                href="#"
+                className="flex items-center justify-center sm:justify-start gap-2 text-gray-700 hover:text-gray-900"
+              >
+                Instagram
+              </a>
+              <a
+                href="#"
+                className="flex items-center justify-center sm:justify-start gap-2 text-gray-700 hover:text-gray-900"
+              >
+                Twitter
+              </a>
+            </div>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Contact Us</h3>
+            <div className="flex flex-col gap-3 text-sm text-gray-700">
+              <p>+91 1245789930</p>
+              <p>info@paraella.com</p>
+              <p>456, Healing Abc Mumbai, Maharashtra</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
