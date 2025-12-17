@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
+import Link from "next/link";
 
 export default function OurService() {
   const servicesData = [
@@ -50,9 +51,14 @@ export default function OurService() {
                   {item.para}
                 </p>
 
-                <button className="bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-green-900 text-md font-medium transition-all cursor-pointer">
+                <Link
+                  href={`/services/${item.title
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")}`}
+                  className="bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-green-900 text-md font-medium transition-all cursor-pointer"
+                >
                   Read more
-                </button>
+                </Link>
               </div>
             </div>
           ))}

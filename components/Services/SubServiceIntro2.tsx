@@ -28,7 +28,7 @@ export const SubServiceIntro2 = ({ heading, list }: SubServiceIntro2Props) => {
           </ul>
         </div>
 
-        <div className="relative min-h-[260px] rounded-xl overflow-hidden">
+        <div className="relative h-[260px] rounded-xl overflow-hidden">
           <Image
             src="/accets/ser1.png"
             alt="Contact Paraella Clinic"

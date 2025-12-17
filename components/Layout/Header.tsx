@@ -32,11 +32,14 @@ export function Header() {
           <Link href="/mindcraft" className="hover:text-gray-900 transition">
             MindCraft
           </Link>
-          <Link href="#nutrition" className="hover:text-gray-900 transition">
+          <Link href="/nutrition" className="hover:text-gray-900 transition">
             Nutrition
           </Link>
           <Link href="/blogs" className="hover:text-gray-900 transition">
             Blogs
+          </Link>
+          <Link href="/podcast" className="hover:text-gray-900 transition">
+            Podcast
           </Link>
           <Link href="/contact" className="hover:text-gray-900 transition">
             Contact
@@ -72,7 +75,7 @@ export function Header() {
       <div
         className={`
           lg:hidden bg-[#FBCADD] shadow-inner px-6 py-4 space-y-4 text-[17px] 
-          text-gray-700 font-normal transition-all duration-300 overflow-hidden
+          text-gray-700 font-normal font-poppins transition-all duration-300 overflow-hidden
           ${open ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}
         `}
       >
@@ -94,7 +97,7 @@ export function Header() {
 
         <Link
           onClick={() => setOpen(false)}
-          href="#nutrition"
+          href="/nutrition"
           className="block"
         >
           Nutrition
@@ -102,6 +105,9 @@ export function Header() {
 
         <Link onClick={() => setOpen(false)} href="/blogs" className="block">
           Blogs
+        </Link>
+        <Link onClick={() => setOpen(false)} href="/podcast" className="block">
+          Podcast
         </Link>
 
         <Link onClick={() => setOpen(false)} href="/contact" className="block">
