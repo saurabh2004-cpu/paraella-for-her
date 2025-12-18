@@ -1,3 +1,9 @@
+import { ChangeInLife } from "@/components/Nutrition/ChangeInLife";
+import { Cta } from "@/components/Nutrition/Cta";
+import HealthAdvisor from "@/components/Nutrition/HealthAdvisor";
+import { NutritionIntro } from "@/components/Nutrition/NutritionIntro";
+import { Pricing } from "@/components/Nutrition/Pricing";
+import { WayToFit } from "@/components/Nutrition/WayToFit";
 import { PageBanner } from "@/components/Ui/PageBanner";
 
 export default function Nutrition() {
@@ -8,6 +14,12 @@ export default function Nutrition() {
         description="Conscious Living & Food"
         image="/accets/aboutbg.png"
       />
+      <NutritionIntro />
+      <ChangeInLife />
+      <WayToFit />
+      <HealthAdvisor />
+      <Pricing />
+      <Cta />
     </>
   );
 }
