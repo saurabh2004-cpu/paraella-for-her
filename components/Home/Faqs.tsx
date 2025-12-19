@@ -30,15 +30,15 @@ export function Faqs() {
     setOpenIndex(openIndex === index ? null : index);
 
   return (
-    <section className="w-full pt-16 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div className="space-y-2">
+    <section className="w-full pt-16 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-y-12">
+        <div className="space-y-6">
           <SubHeader title="FAQs" align="start" />
           <h2 className="text-xl sm:text-2xl md:text-3xl font-medium mb-6 text-gray-800">
             Answers to Common Questions
           </h2>
 
-          <div className="space-y-4">
+          <div className="space-y-6 pb-8">
             {faqs.map((faq, index) => (
               <div
                 key={index}
@@ -67,13 +67,12 @@ export function Faqs() {
           </div>
         </div>
 
-        <div className="flex justify-center items-start lg:justify-end">
+        <div className="relative min-h-[400px]">
           <Image
-            src="/accets/faq1.png"
-            width={450}
-            height={450}
+            src="/accets/faq1c.png"
+            fill
             alt="FAQ Illustration"
-            className="w-[260px] sm:w-[300px] md:w-[360px] lg:w-[420px] h-auto"
+            className="object-contain object-bottom"
           />
         </div>
       </div>

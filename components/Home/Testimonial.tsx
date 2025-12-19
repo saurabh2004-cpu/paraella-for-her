@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-
-import "swiper/css";
+import { Autoplay, Pagination } from "swiper/modules";
+import "swiper/css/autoplay";
 import "swiper/css/pagination";
+import "swiper/css";
 import { SubHeader } from "../Ui/SubHeader";
 
 export function Testimonial() {
@@ -57,10 +57,16 @@ export function Testimonial() {
 
         <div className="space-y-4">
           <Swiper
-            modules={[Pagination]}
+            modules={[Pagination, Autoplay]}
             pagination={{ clickable: true, el: ".custom-swiper-pagination" }}
             spaceBetween={30}
             slidesPerView={1}
+            loop
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
             breakpoints={{
               768: { slidesPerView: 2 },
             }}

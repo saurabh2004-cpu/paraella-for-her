@@ -11,7 +11,7 @@ export default function HealthAdvisor() {
           width={300}
           height={300}
           alt="Decor Left"
-          className="absolute -bottom-20 sm:-bottom-32 lg:-bottom-48 right-0 z-10 w-40 sm:w-56 md:w-72 lg:w-120 pointer-events-none"
+          className="absolute -bottom-8 sm:-bottom-12 md:-bottom-16 right-0 z-10 w-40 sm:w-56 md:w-72 lg:w-120 pointer-events-none"
           priority
         />
 

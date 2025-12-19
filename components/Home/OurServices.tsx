@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
+import { LinkBtn } from "../Ui/LinkBtn";
 
 export default function OurService() {
   const servicesData = [
     {
       title: "Urogynecology",
       image: "/accets/ser1.png",
+      href: "/services/urogynecology",
       tags: [
         "Comprehensive Pelvic Exam",
         "Pelvic Organ Prolapse",
@@ -19,41 +21,49 @@ export default function OurService() {
       ],
     },
     {
-      title: "Fertility Care",
+      title: "Sexual Medicine",
       image: "/accets/ser2.png",
+      href: "/services/sexual-medicine",
       tags: [
-        "Ovulation Induction",
-        "IVF Counselling",
-        "Hormone Evaluation",
-        "Follicular Monitoring",
-        "Tubal Assessment",
-        "Pre-Conception Planning",
+        "Hormone Therapy",
+        "Female Sexual Dysfunction Evaluation",
+        "Vaginal Rejuvenation",
+        "Pelvic Floor Therapy",
+        "Urodynamic Testing",
+        "Sexual Counseling & Psychosexual Therapy",
+        "Urodynamic Testing",
+        "Management of Genitourinary Syndrome",
       ],
     },
     {
-      title: "Pregnancy Care",
+      title: "Reconstructive & Cosmetic Gynecology",
       image: "/accets/ser3.png",
+      href: "/services/reconstructive-cosmetic-gynecology",
       tags: [
-        "Antenatal Checkups",
-        "High-Risk Pregnancy",
-        "Ultrasound Scans",
-        "Diet & Wellness Planning",
-        "Labor Support",
-        "Postpartum Care",
+        "Pelvic Organ Prolapse Repair",
+        "Perineal Reconstruction",
+        "Monsplasty",
+        "Vaginal Wall Repair",
+        "Fistula Repair Surgery",
+        "Vaginal Stenosis Treatment",
+        "Labiaplasty",
+        "Vaginoplasty",
+        "Radiofrequency Vaginal Rejuvenation",
+        "MonG-Spot Augmentationsplasty",
       ],
     },
   ];
 
   return (
-    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#F3C0D233] overflow-hidden">
+      <div className="max-w-6xl mx-auto space-y-8">
         <SubHeader title="Our Services" />
 
-        <div className="space-y-8">
+        <div className="space-y-12">
           {servicesData.map((item, index) => (
             <div
               key={index}
-              className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 rounded-2xl shadow-xl"
+              className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 rounded-2xl shadow-xl bg-white"
             >
               <div>
                 <Image
@@ -66,7 +76,7 @@ export default function OurService() {
               </div>
 
               <div className="col-span-1 lg:col-span-2 space-y-6">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900">
+                <h2 className="text-2xl sm:text-3xl font-medium text-gray-900">
                   {item.title}
                 </h2>
 
@@ -74,16 +84,14 @@ export default function OurService() {
                   {item.tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="px-5 py-2 bg-[#FFF2F6] hover:bg-[#FBCADD] text-gray-800 rounded-full text-sm sm:text-md shadow-sm transition"
+                      className="px-5 py-2 bg-[#FFF2F6] hover:bg-[#FBCADD] text-gray-800 rounded-full text-sm sm:text-base md:text-lg shadow-sm transition"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <button className="bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-green-900 text-md font-medium transition-all">
-                  Read more
-                </button>
+                <LinkBtn text="Read more" href={item.href} />
               </div>
             </div>
           ))}

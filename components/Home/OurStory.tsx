@@ -2,37 +2,33 @@
 
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
+import { LinkBtn } from "../Ui/LinkBtn";
 
 export function OurStory() {
   return (
-    <section className="relative w-full py-8 px-0 space-y-16 bg-gradient-to-b from-[#F8C8D8] to-white overflow-hidden">
-      <div className="max-w-8xl mx-auto">
-        <div className="absolute top-0 left-0 w-40 sm:w-56 md:w-72 opacity-70 pointer-events-none">
-          <Image
-            src="/accets/ourstory11c.png"
-            width={300}
-            height={300}
-            alt="Decor Left"
-            className="absolute top-0 left-0 w-40 sm:w-56 md:w-60 opacity-70 pointer-events-none"
-            priority
-          />
-        </div>
+    <section className="w-full py-8 px-0 space-y-16 bg-[#F3C0D233] overflow-hidden">
+      <div className="relative max-w-8xl mx-auto">
+        <Image
+          src="/accets/ourstory1.png"
+          width={300}
+          height={300}
+          alt="Decor Left"
+          className="absolute -top-8 -left-8 sm:-left-16 lg:-left-20 w-36 sm:w-56 md:w-60 lg:w-80 opacity-60 rotate-45 pointer-events-none"
+          priority
+        />
 
-        <div className="absolute top-72 sm:top-40 right-0 w-40 sm:w-56 md:w-72 opacity-70 pointer-events-none">
-          <Image
-            src="/accets/ourstory11c.png"
-            width={300}
-            height={300}
-            alt="Decor Right"
-            className="absolute top-8 right-0 w-40 sm:w-56 md:w-60 opacity-70 pointer-events-none rotate-270"
-            priority
-          />
-        </div>
+        <Image
+          src="/accets/ourstory1.png"
+          width={300}
+          height={300}
+          alt="Decor Right"
+          className="absolute -bottom-8 sm:-bottom-12 lg:-bottom-16 -right-12 sm:-right-16 lg:-right-20 w-40 sm:w-56 md:w-60 lg:w-80 opacity-60 pointer-events-none rotate-315"
+          priority
+        />
 
-        <div className="z-10 flex items-center justify-center px-4">
-          <div className="max-w-4xl space-y-6 text-center">
+        <div className="z-10 flex justify-center items-center px-4">
+          <div className="max-w-4xl text-center space-y-8">
             <SubHeader title="Our Story" />
-
             <p className="text-gray-700 text-sm sm:text-base md:text-lg font-light leading-relaxed">
               Para ella was born from the idea that every woman deserves
               something truly special. We believe in timeless elegance,
@@ -40,7 +36,6 @@ export function OurStory() {
               more than just products - they are a tribute to the strength,
               beauty, and grace of every woman.
             </p>
-
             <p className="text-gray-700 text-sm sm:text-base md:text-lg font-light leading-relaxed">
               We are dedicated to addressing the full spectrum of women’s health
               - ranging from general gynecological concerns like menstrual
@@ -50,21 +45,17 @@ export function OurStory() {
               dysfunctions, post-childbirth changes, hormonal imbalances,
               menopausal challenges, and aesthetic gynecology.
             </p>
-
-            <button className="bg-[#E1F4D7] hover:bg-[#d3edc8] text-green-900 font-medium px-8 py-2 rounded-full transition-colors shadow-sm cursor-pointer">
-              Read more
-            </button>
+            <LinkBtn text="Read more" href="/about" />
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-4 md:mx-6 lg:mx-auto min-h-[300px] lg:min-h-[500px] overflow-hidden">
         <Image
           src="/accets/ourstory-vid.png"
           alt="Story Video"
-          width={1200}
-          height={1200}
-          className="w-full h-auto"
+          fill
+          className="object-cover rounded-2xl md:rounded-4xl"
           priority
         />
       </div>

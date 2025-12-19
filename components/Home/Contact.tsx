@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { Facebook, Instagram } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
-import Link from "next/link";
 
 export default function Contact() {
   return (
@@ -35,19 +34,21 @@ export default function Contact() {
           <div className="flex items-center gap-4">
             <p className="text-xl font-medium text-gray-700">Follow Us</p>
 
-            <Link
-              href="/"
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
               className="p-2 border border-[#F558A4] rounded-full hover:bg-[#fde0eb] transition"
             >
               <Facebook size={20} className="text-[#F558A4]" />
-            </Link>
+            </a>
 
-            <Link
-              href="/"
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
               className="p-2 border border-[#F558A4] rounded-full hover:bg-[#fde0eb] transition"
             >
               <Instagram size={20} className="text-[#F558A4]" />
-            </Link>
+            </a>
           </div>
 
           {/* Contact Form */}

@@ -11,19 +11,19 @@ export function BlogPost() {
       image: "/accets/blogpost1.png",
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
-      btnUrl: "#",
+      btnUrl: "/blogs",
     },
     {
       image: "/accets/blogpost1.png",
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
-      btnUrl: "#",
+      btnUrl: "/blogs",
     },
     {
       image: "/accets/blogpost1.png",
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
-      btnUrl: "#",
+      btnUrl: "/blogs",
     },
   ];
 
@@ -56,7 +56,7 @@ export function BlogPost() {
         <h3 className="text-gray-700 text-md sm:text-lg md:text-xl font-semibold ">
           Para ella News & Tips
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-x-16">
           {list.map((item, index) => (
             <div key={index} className="text-left space-y-2">
               <div className="">
