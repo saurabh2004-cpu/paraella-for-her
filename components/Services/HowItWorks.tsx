@@ -33,12 +33,11 @@ export function HowItWorks() {
   ];
 
   return (
-    <section className="w-full py-8 px-0 sm:px-0 lg:px-0 bg-[#FDEFF3]">
-      {/* Header */}
+    <section className="w-full py-8 px-0 sm:px-0 lg:px-0 bg-[#FDEFF3] overflow-hidden">
       <div className="w-full mx-auto space-y-12 py-8 pb-36 bg-white">
         <div className="max-w-7xl mx-4 sm:mx-6 lg:mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="col-span-1 lg:col-span-2 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+            <div className="space-y-4">
               <SubHeader title="How It Works" align="start" />
 
               <h2 className="text-3xl sm:text-4xl font-medium text-gray-900">
@@ -46,7 +45,7 @@ export function HowItWorks() {
               </h2>
             </div>
             <div className="lg:pt-12">
-              <p className="text-gray-500 leading-relaxed">
+              <p className="max-w-xl lg:ml-20 text-gray-500 text-xl leading-relaxed">
                 Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis
                 ligula, sed ultricies lectus elit et eros. Curabitur malesuada
                 arcu vitae vehicula malesuada.
@@ -55,7 +54,7 @@ export function HowItWorks() {
           </div>
         </div>
       </div>
-      {/* Cards */}
+
       <div className="max-w-7xl mx-4 sm:mx-6 lg:mx-auto -mt-20 z-10">
         <div className="bg-[#F3C0D280] rounded-3xl p-6 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -68,11 +67,11 @@ export function HowItWorks() {
                   {step.icon}
                 </div>
 
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-xl font-semibold text-gray-900">
                   {step.title}
                 </h3>
 
-                <p className="text-sm text-gray-600 leading-relaxed">
+                <p className="text-lg text-gray-600 leading-relaxed">
                   {step.description}
                 </p>
               </div>

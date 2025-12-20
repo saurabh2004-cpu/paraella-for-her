@@ -1,6 +1,6 @@
 import { ContactDetails } from "@/components/Contact/ContactDetails";
 import { MapForm } from "@/components/Contact/MapForm";
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { PageBanner } from "@/components/Ui/PageBanner";
 
 export default function Contact() {

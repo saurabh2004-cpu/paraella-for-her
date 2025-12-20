@@ -1,6 +1,8 @@
 import React from "react";
 import { SubHeader } from "../Ui/SubHeader";
 import Image from "next/image";
+import { ParaText } from "../Ui/ParaText";
+import { ChevronRight } from "lucide-react";
 
 export const MoreAboutUs = () => {
   const list = [
@@ -11,35 +13,39 @@ export const MoreAboutUs = () => {
   ];
   return (
     <section className="relative w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 gap-x-12">
-        <div className="col-span-1 lg:col-span-2 space-y-6">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 gap-x-12">
+        <div className="space-y-6">
           <SubHeader title="More About Us" align="start" />
-          <h3 className="text-gray-900 text-3xl font-medium">
+          <h3 className="text-gray-900 text-3xl font-medium lg:mt-12">
             Dive Into Our Story
           </h3>
-          <p className="text-xl text-gray-700 leading-relaxed">
-            She is also trained in personal and sexual counseling from
+          <div className="max-w-2xl">
+            <ParaText
+              text="She is also trained in personal and sexual counseling from
             prestigious Indian institutes such as the Institute of Human
             Technology and Heart to Heart Counselling Centre. Her holistic
             approach combines clinical expertise with empathy, making her care
-            deeply transformative for women across all life stages.
-          </p>
+            deeply transformative for women across all life stages."
+              align="justify"
+            />
+          </div>
+
           <h3 className="text-[#F558A4] text-2xl font-medium">
             What you’ll find at Para Ella…For Her :
           </h3>
           <ul className="space-y-4">
             {list.map((item, index) => (
-              <li key={index} className="flex items-start gap-3">
-                <span className="text-gray-900 text-2xl font-medium leading-none">
-                  ›
-                </span>
-                <p className="text-lg text-gray-900 font-medium leading-relaxed">
-                  {item}
-                </p>
+              <li
+                key={index}
+                className="flex items-start gap-3 text-gray-900 text-sm sm:text-base md:text-lg leading-relaxed"
+              >
+                <ChevronRight size={20} className="sm:mt-1" />
+                <p className="">{item}</p>
               </li>
             ))}
           </ul>
         </div>
+
         <div className="">
           <Image
             src="/accets/about2.png"

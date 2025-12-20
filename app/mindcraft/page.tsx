@@ -1,4 +1,4 @@
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { Join } from "@/components/Mindcraft/Join";
 import { MindIntro } from "@/components/Mindcraft/MindIntro";
 import { MindPara } from "@/components/Mindcraft/MindtPara";

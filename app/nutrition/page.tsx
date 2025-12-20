@@ -1,5 +1,5 @@
 import Contact from "@/components/Home/Contact";
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { ChangeInLife } from "@/components/Nutrition/ChangeInLife";
 import { Cta } from "@/components/Nutrition/Cta";
 import HealthAdvisor from "@/components/Nutrition/HealthAdvisor";

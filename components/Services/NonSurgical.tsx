@@ -2,6 +2,7 @@ import Image from "next/image";
 import React from "react";
 import { SubHeader } from "../Ui/SubHeader";
 import Link from "next/link";
+import { LinkBtn } from "../Ui/LinkBtn";
 
 interface NonSurgicalItem {
   id: string;
@@ -30,15 +31,10 @@ export const NonSurgical = ({ heading, list }: NonSurgicalProps) => {
             <h3 className="text-xl sm:text-2xl md:text-3xl font-medium text-[#CA0958]">
               {item.title}
             </h3>
-            <p className="text-base text-gray-700 leading-relaxed">
+            <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
               {item.description}
             </p>
-            <Link
-              href={`/contact`}
-              className="bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-green-900 text-md font-medium transition-all cursor-pointer"
-            >
-              Contact us
-            </Link>
+            <LinkBtn text="Contact us" />
           </div>
 
           <div className="relative w-full min-h-[200px] md:min-h-[280px] lg:min-h-[320px]">

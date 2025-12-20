@@ -1,5 +1,5 @@
 import { Blog } from "@/components/Blogs/Blog";
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { PageBanner } from "@/components/Ui/PageBanner";
 
 export default function Blogs() {

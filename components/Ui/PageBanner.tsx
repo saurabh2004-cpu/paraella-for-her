@@ -14,7 +14,7 @@ export function PageBanner({
   image = "/accets/aboutbg.png",
 }: PageBannerProps) {
   return (
-    <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-24">
+    <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
       <div className="absolute inset-0">
         <Image
           src={image}
@@ -28,7 +28,7 @@ export function PageBanner({
 
       <div className="z-10 max-w-lg text-white space-y-3 md:ml-6">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">{title}</h2>
-        <p className="text-sm sm:text-base opacity-90 leading-relaxed">
+        <p className="text-sm sm:text-lg opacity-90 leading-relaxed">
           {description}
         </p>
       </div>

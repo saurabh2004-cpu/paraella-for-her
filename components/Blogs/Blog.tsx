@@ -44,7 +44,7 @@ export function Blog() {
       <div className="max-w-7xl mx-auto text-center px-4 lg:px-0 space-y-6 relative z-10">
         <SubHeader title="Our Blogs" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-x-16">
           {list.map((item, index) => (
             <div key={index} className="text-left space-y-2">
               <div className="">

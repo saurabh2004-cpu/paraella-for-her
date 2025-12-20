@@ -1,6 +1,6 @@
 import { BlogPost } from "@/components/Home/BlogPost";
 import Contact from "@/components/Home/Contact";
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { Hero } from "@/components/Home/Hero";
 import NutriHer from "@/components/Home/NutriHer";
 import OurService from "@/components/Home/OurServices";

@@ -17,17 +17,17 @@ export function Cta() {
         />
         <div className="absolute inset-0 bg-black/40" />
 
-        <div className="absolute inset-0 flex items-center justify-center text-center border">
-          <div className="px-6 sm:px-12 max-w-2xl text-white space-y-6">
-            <span className="inline-block text-sm font-medium opacity-90">
+        <div className="absolute inset-0 flex items-center justify-center text-center">
+          <div className="px-6 sm:px-12 max-w-3xl text-white space-y-6">
+            <span className="inline-block text-2xl font-semibold opacity-90">
               Get Appointment
             </span>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-semibold leading-tight">
               Schedule Your Visit Today
             </h2>
 
-            <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed">
               Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis
               ligula, sed ultricies lectus elit et eros. Curabitur malesuada
               arcu vitae vehicula malesuada.
@@ -35,12 +35,12 @@ export function Cta() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center bg-[#E6F4D7] text-gray-900 px-6 py-3 rounded-full text-sm font-medium hover:bg-[#d7ecc1] transition"
+              className="inline-flex items-center justify-center bg-[#E8F5DB] hover:bg-[#d3edc8] text-lg text-gray-900 font-medium px-10 py-2 rounded-full transition-colors cursor-pointer"
             >
               Get started
             </Link>
 
-            <div className="flex justify-center -space-x-3">
+            <div className="flex justify-center -space-x-6">
               {[
                 "/accets/testi3.png",
                 "/accets/testi3.png",
@@ -51,9 +51,9 @@ export function Cta() {
                   key={index}
                   src={src}
                   alt="User"
-                  width={44}
-                  height={44}
-                  className="rounded-full border-2 border-white"
+                  width={100}
+                  height={100}
+                  className="w-16 rounded-full border-4 border-white"
                 />
               ))}
             </div>

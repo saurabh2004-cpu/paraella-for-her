@@ -1,4 +1,4 @@
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { Cta } from "@/components/Services/Cta";
 import { HowItWorks } from "@/components/Services/HowItWorks";
 import OurService from "@/components/Services/OurServices";

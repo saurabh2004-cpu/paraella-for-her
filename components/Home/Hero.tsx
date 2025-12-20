@@ -2,11 +2,12 @@
 
 import { Images } from "@/public/accets/assets";
 import Image from "next/image";
+import { LinkBtn } from "../Ui/LinkBtn";
 
 export function Hero() {
   return (
     // <section className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 pt-28">
-    <section className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 mt-24">
+    <section className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
       <div className="absolute inset-0">
         <Image
           src={Images.homebg.src}
@@ -34,12 +35,9 @@ export function Hero() {
             grace and modern strength come together in perfect harmony.
           </p>
 
-          <button className="bg-[#E8F5DB] text-gray-800 hover:bg-green-300 transition-all rounded-full px-8 py-3 text-sm md:text-base font-medium w-fit shadow-md">
-            Know more
-          </button>
+          <LinkBtn text="Know more" href="/about" />
         </div>
       </div>
     </section>
   );
 }
-

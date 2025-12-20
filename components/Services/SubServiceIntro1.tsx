@@ -23,7 +23,7 @@ export const SubServiceIntro1 = ({ heading, list }: SubServiceIntro1Props) => {
                   className="text-[#F558A4] mt-1 flex-shrink-0"
                   size={16}
                 />
-                <p className="text-base sm:text-lg text-gray-900 font-medium leading-relaxed">
+                <p className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed">
                   {item}
                 </p>
               </li>

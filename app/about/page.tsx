@@ -4,7 +4,7 @@ import { Gallery } from "@/components/About/Gallery";
 import { Mission } from "@/components/About/Mission";
 import { MoreAboutUs } from "@/components/About/MoreAboutUs";
 import { Stats } from "@/components/About/Stats";
-import { Faqs } from "@/components/Home/Faqs";
+import { Faqs } from "@/components/Ui/Faqs";
 import { PageBanner } from "@/components/Ui/PageBanner";
 
 export default function About() {

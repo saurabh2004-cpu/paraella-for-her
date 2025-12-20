@@ -20,14 +20,14 @@ export function Gallery() {
 
         {/* Right CTA Card */}
         <div className="bg-pink-500 rounded-2xl px-6 pt-6 sm:px-8 sm:pt-8 flex flex-col justify-between text-white">
-          <div className="space-y-4">
+          <div className="space-y-6">
             <h3 className="text-xl sm:text-2xl font-semibold leading-snug">
               Claim Your Free Consultation Today
             </h3>
 
             <Link
               href="/contact"
-              className="inline-block bg-pink-700 hover:bg-pink-800 transition px-6 py-3 rounded-full text-sm font-medium"
+              className="w-fit bg-pink-700 hover:bg-pink-800 text-lg font-medium px-10 py-3 rounded-full transition-colors cursor-pointer"
             >
               Contact Us
             </Link>

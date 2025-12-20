@@ -47,7 +47,7 @@ export function ChangeInLife() {
             amet adipiscing sem neque sed ipsum.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 mt-10">
+          <div className="flex flex-col sm:flex-row gap-6 mt-10 pb-4 lg:p-0">
             <div className="flex gap-4">
               <div className="flex items-center justify-center bg-[#5C9331] rounded-full w-12 h-12 shrink-0">
                 <Image

@@ -20,7 +20,7 @@ export const SubServiceIntro2 = ({ heading, list }: SubServiceIntro2Props) => {
             {list.map((item, index) => (
               <li key={index} className="flex items-start gap-3">
                 <Check className="text-[#F558A4] mt-1" size={16} />
-                <p className="text-base md:text-lg font-medium text-gray-900 leading-relaxed">
+                <p className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed">
                   {item}
                 </p>
               </li>

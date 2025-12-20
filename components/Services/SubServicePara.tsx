@@ -25,15 +25,18 @@ export const SubServicePara = ({ heading, list }: SubServiceParaProps) => {
             lg:top-1/3 lg:left-4 lg:translate-x-0 lg:translate-y-0
             xl:top-6 xl:left-1/2
 
-            w-56 sm:w-56 md:w-72 lg:w-92
-            opacity-70 pointer-events-none"
+            w-80 sm:w-100 md:w-120 lg:w-140
+            opacity-90 pointer-events-none"
           priority
         />
         <h3 className="text-xl sm:text-2xl md:text-3xl font-medium mb-6 text-[#F558A4]">
           {`${heading}: An Overview`}
         </h3>
         {list.map((item, index) => (
-          <p key={index} className="text-base text-gray-700 leading-relaxed">
+          <p
+            key={index}
+            className="text-base sm:text-lg text-gray-700 leading-relaxed"
+          >
             {item}
           </p>
         ))}

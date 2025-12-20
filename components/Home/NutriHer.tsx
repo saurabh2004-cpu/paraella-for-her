@@ -5,6 +5,7 @@ import { SubHeader } from "../Ui/SubHeader";
 import { Modal } from "../Ui/Modal";
 import { useState } from "react";
 import { Form } from "../Ui/Form";
+import { ParaText } from "../Ui/ParaText";
 
 export default function NutriHer() {
   const [open, setOpen] = useState(false);
@@ -54,14 +55,17 @@ export default function NutriHer() {
               Dr. Anjoli Sharma, MSc. Nutrition & Dietetics
             </h2>
 
-            <p className="max-w-2xl text-justify text-gray-700 text-sm sm:text-base md:text-lg leading-relaxed">
-              With a passion for women's wellness, Dr. Sharma specializes in
+            <div className="max-w-2xl">
+              <ParaText
+                text="With a passion for women's wellness, Dr. Sharma specializes in
               nutrition plans that support hormonal balance, fertility,
               pregnancy, and postnatal care. By collaborating with our clinic,
               she helps patients adopt healthier eating habits and lifestyle
               choices that complement gynecological care - ensuring complete,
-              holistic wellbeing.
-            </p>
+              holistic wellbeing."
+                align="justify"
+              />
+            </div>
 
             <div className="max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-8">
               {specialties.map((item, i) => (

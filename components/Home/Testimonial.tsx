@@ -42,7 +42,7 @@ export function Testimonial() {
         <div>
           <SubHeader title="Testimonials" />
           <div className="flex items-center justify-center">
-            <h3 className="text-xl md:text-2xl font-medium text-gray-700">
+            <h3 className="text-xl md:text-2xl font-medium text-gray-900">
               Hear from Families Who Trust Para ella
             </h3>
             <Image
@@ -83,7 +83,7 @@ export function Testimonial() {
                     className="mb-4"
                   />
 
-                  <p className="text-xl font-medium text-gray-700">
+                  <p className="text-xl font-medium text-gray-900">
                     {item.message}
                   </p>
 
@@ -98,7 +98,7 @@ export function Testimonial() {
                       />
                       <div>
                         <p className="text-pink-500 font-medium">{item.name}</p>
-                        <p className="text-sm text-gray-500">{item.country}</p>
+                        <p className="text-sm text-gray-700">{item.country}</p>
                       </div>
                     </div>
 
