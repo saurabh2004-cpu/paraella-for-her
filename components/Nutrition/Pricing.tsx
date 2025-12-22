@@ -2,10 +2,14 @@
 
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
+import { Images } from "@/public/accets/assets";
 
 export function Pricing() {
   return (
-    <section className="w-full pb-12 px-4 sm:px-6 lg:px-16 bg-white overflow-hidden">
+    <section
+      id="pricing"
+      className="w-full pb-12 px-4 sm:px-6 lg:px-16 bg-white overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-y-12 py-8">
         <div className="space-y-6">
           <SubHeader title="Simple Pricing" align="start" />
@@ -16,7 +20,7 @@ export function Pricing() {
             </h2>
             <div className="relative w-24 h-24">
               <Image
-                src="/accets/pricing1.png"
+                src={Images.decor6}
                 fill
                 alt="Pricing Icon"
                 className="object-cover"

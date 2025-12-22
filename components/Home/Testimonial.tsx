@@ -7,6 +7,7 @@ import "swiper/css/autoplay";
 import "swiper/css/pagination";
 import "swiper/css";
 import { SubHeader } from "../Ui/SubHeader";
+import { Images } from "@/public/accets/assets";
 
 export function Testimonial() {
   const testimonials = [
@@ -16,7 +17,7 @@ export function Testimonial() {
         "Dr. Gyenco listened carefully, explained my options clearly, and made me feel comfortable. I’m so glad I chose her.",
       name: "Leena-",
       country: "USA 1",
-      img: "/accets/testi3.png",
+      img: Images.client1,
     },
     {
       id: 2,
@@ -24,7 +25,7 @@ export function Testimonial() {
         "Dr. Gyenco listened carefully, explained my options clearly, and made me feel comfortable. I’m so glad I chose her.",
       name: "Leena-",
       country: "USA 2",
-      img: "/accets/testi3.png",
+      img: Images.client1,
     },
     {
       id: 3,
@@ -32,7 +33,7 @@ export function Testimonial() {
         "Dr. Gyenco is incredibly supportive and kind. The experience was amazing!",
       name: "Aisha-",
       country: "Dubai 3",
-      img: "/accets/testi3.png",
+      img: Images.client1,
     },
   ];
 
@@ -46,7 +47,7 @@ export function Testimonial() {
               Hear from Families Who Trust Para ella
             </h3>
             <Image
-              src="/accets/testi1.png"
+              src={Images.leaf}
               width={40}
               height={40}
               alt="leaf"
@@ -76,10 +77,10 @@ export function Testimonial() {
               <SwiperSlide key={item.id}>
                 <div className="bg-white mb-4 p-8 rounded-2xl shadow-lg h-full flex flex-col justify-between relative cursor-grab">
                   <Image
-                    src="/accets/testi2.png"
+                    src={Images.doublequote}
                     width={60}
                     height={60}
-                    alt="quote"
+                    alt="quote-start"
                     className="mb-4"
                   />
 
@@ -103,7 +104,7 @@ export function Testimonial() {
                     </div>
 
                     <Image
-                      src="/accets/testi2.png"
+                      src={Images.doublequote}
                       width={60}
                       height={60}
                       alt="quote-end"

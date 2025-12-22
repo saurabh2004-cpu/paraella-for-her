@@ -1,15 +1,18 @@
+import { Images } from "@/public/accets/assets";
 import Image from "next/image";
-import Link from "next/link";
 
 export function ChangeInLife() {
   return (
-    <section className="w-full pt-16 px-4 sm:px-6 lg:px-16 bg-[#E8F5DB80] overflow-hidden">
+    <section
+      id="change-in-life"
+      className="w-full pt-16 px-4 sm:px-6 lg:px-16 bg-[#E8F5DB80] overflow-hidden"
+    >
       {/* <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-y-8"> */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-y-8">
         <div className="relative w-full h-[300px] sm:h-[600px] lg:h-[500px]">
           <Image
-            src="/accets/diet3cc.png"
-            alt="Nutrition Illustration"
+            src={Images.chnageintro}
+            alt="Change Illustration"
             fill
             className="object-cover"
             priority
@@ -19,7 +22,7 @@ export function ChangeInLife() {
         <div className="relative space-y-4 px-2 sm:px-4 md:px-6 lg:px-4">
           <div className="absolute top-[-64] right-0 w-40 sm:w-56 md:w-72 pointer-events-none">
             <Image
-              src="/accets/diet4.png"
+              src={Images.decor3}
               width={300}
               height={300}
               alt="Decor Left"
@@ -28,7 +31,7 @@ export function ChangeInLife() {
           </div>
           <div className="absolute bottom-[-24] left-[-60] w-40 sm:w-56 md:w-72 pointer-events-none">
             <Image
-              src="/accets/diet44.png"
+              src={Images.decor4}
               width={300}
               height={300}
               alt="Decor Left"
@@ -51,7 +54,7 @@ export function ChangeInLife() {
             <div className="flex gap-4">
               <div className="flex items-center justify-center bg-[#5C9331] rounded-full w-12 h-12 shrink-0">
                 <Image
-                  src="/accets/diet2.png"
+                  src={Images.decor5}
                   alt="icon"
                   width={20}
                   height={20}
@@ -73,7 +76,7 @@ export function ChangeInLife() {
             <div className="flex gap-4">
               <div className="flex items-center justify-center bg-[#5C9331] rounded-full w-12 h-12 shrink-0">
                 <Image
-                  src="/accets/diet2.png"
+                  src={Images.decor5}
                   alt="icon"
                   width={20}
                   height={20}

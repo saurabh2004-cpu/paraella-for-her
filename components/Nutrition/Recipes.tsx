@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
+import { Images } from "@/public/accets/assets";
 
 const recipes = [
   {
     id: 1,
-    image: "/accets/recipes1.png",
+    image: Images.recipee,
     tag: "Diet",
     time: "25 Minutes",
     level: "Easy",
@@ -15,7 +16,7 @@ const recipes = [
   },
   {
     id: 2,
-    image: "/accets/recipes1.png",
+    image: Images.recipee,
     tag: "Diet",
     time: "25 Minutes",
     level: "Easy",
@@ -23,7 +24,7 @@ const recipes = [
   },
   {
     id: 3,
-    image: "/accets/recipes1.png",
+    image: Images.recipee,
     tag: "Diet",
     time: "25 Minutes",
     level: "Easy",
@@ -31,7 +32,7 @@ const recipes = [
   },
   {
     id: 4,
-    image: "/accets/recipes1.png",
+    image: Images.recipee,
     tag: "Diet",
     time: "25 Minutes",
     level: "Easy",

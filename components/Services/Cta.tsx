@@ -2,13 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { Modal } from "../Ui/Modal";
+import { Form } from "../Ui/Form";
+import { Images } from "@/public/accets/assets";
 
 export function Cta() {
+  const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6]">
       <div className="relative max-w-7xl mx-auto rounded-3xl overflow-hidden">
         <Image
-          src="/accets/ser5.png"
+          src={Images.cta1}
           alt="Appointment"
           width={1400}
           height={700}
@@ -34,18 +39,23 @@ export function Cta() {
             </p>
 
             <Link
-              href="/contact"
+              href="#"
               className="inline-flex items-center justify-center bg-[#E8F5DB] hover:bg-[#d3edc8] text-lg text-gray-900 font-medium px-10 py-2 rounded-full transition-colors cursor-pointer"
+              onClick={() => setOpenModal(true)}
             >
               Get started
             </Link>
 
+            <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+              <Form />
+            </Modal>
+
             <div className="flex justify-center -space-x-6">
               {[
-                "/accets/testi3.png",
-                "/accets/testi3.png",
-                "/accets/testi3.png",
-                "/accets/testi3.png",
+                Images.client1,
+                Images.client1,
+                Images.client1,
+                Images.client1,
               ].map((src, index) => (
                 <Image
                   key={index}

@@ -1,7 +1,9 @@
+"use client";
 import Image from "next/image";
 import React from "react";
 import { ParaText } from "../Ui/ParaText";
 import { LinkBtn } from "../Ui/LinkBtn";
+import { Images } from "@/public/accets/assets";
 
 export const FounderIntro = () => {
   return (
@@ -9,10 +11,10 @@ export const FounderIntro = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-6 gap-x-12">
         <div className="">
           <Image
-            src="/accets/contact1.png"
+            src={Images.doctor3}
             width={500}
             height={500}
-            alt=""
+            alt="Founder"
             className="w-full h-auto rounded-2xl object-cover"
           />
         </div>
@@ -44,7 +46,16 @@ export const FounderIntro = () => {
             approach."
             align="justify"
           />
-          <LinkBtn text="Read more" />
+          <LinkBtn
+            text="Read more"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("stats")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
         </div>
       </div>
     </section>

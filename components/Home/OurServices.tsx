@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import { LinkBtn } from "../Ui/LinkBtn";
+import { Images } from "@/public/accets/assets";
 
 export default function OurService() {
   const servicesData = [
     {
       title: "Urogynecology",
-      image: "/accets/ser1.png",
+      // image: "/accets/ser1.png",
+      image: Images.service1,
       href: "/services/urogynecology",
       tags: [
         "Comprehensive Pelvic Exam",
@@ -22,7 +24,7 @@ export default function OurService() {
     },
     {
       title: "Sexual Medicine",
-      image: "/accets/ser2.png",
+      image: Images.service2,
       href: "/services/sexual-medicine",
       tags: [
         "Hormone Therapy",
@@ -37,7 +39,7 @@ export default function OurService() {
     },
     {
       title: "Reconstructive & Cosmetic Gynecology",
-      image: "/accets/ser3.png",
+      image: Images.service3,
       href: "/services/reconstructive-cosmetic-gynecology",
       tags: [
         "Pelvic Organ Prolapse Repair",

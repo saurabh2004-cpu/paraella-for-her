@@ -3,6 +3,7 @@ import { SubHeader } from "../Ui/SubHeader";
 import Image from "next/image";
 import { ParaText } from "../Ui/ParaText";
 import { ChevronRight } from "lucide-react";
+import { Images } from "@/public/accets/assets";
 
 export const MoreAboutUs = () => {
   const list = [
@@ -48,7 +49,7 @@ export const MoreAboutUs = () => {
 
         <div className="">
           <Image
-            src="/accets/about2.png"
+            src={Images.doctor4}
             width={500}
             height={500}
             alt=""

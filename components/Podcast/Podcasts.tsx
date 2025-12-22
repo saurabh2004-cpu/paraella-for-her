@@ -2,36 +2,37 @@
 
 import Image from "next/image";
 import { Play } from "lucide-react";
+import { Images } from "@/public/accets/assets";
 
 const podcasts = [
   {
     id: 1,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
     title: "The Women's Health Voice",
   },
   {
     id: 2,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
     title: "The Women's Health Voice",
   },
   {
     id: 3,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
     title: "The Women's Health Voice",
   },
   {
     id: 4,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
     title: "The Women's Health Voice",
   },
   {
     id: 5,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
     title: "The Women's Health Voice",
   },
   {
     id: 6,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
     title: "The Women's Health Voice",
   },
 ];
@@ -45,10 +46,10 @@ export function Podcasts() {
             <h3 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-900">
               Listen to Our Podcasts
             </h3>
-
+{/* 
             <button className="bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-gray-900 text-md font-medium transition-all whitespace-nowrap cursor-pointer">
               Show more
-            </button>
+            </button> */}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { SubHeader } from "../Ui/SubHeader";
+import { Images } from "@/public/accets/assets";
 
 export const MindIntro = () => {
   return (
@@ -11,10 +12,10 @@ export const MindIntro = () => {
         <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 gap-x-12">
           <div className="">
             <Image
-              src="/accets/mind1.png"
+              src={Images.mincraftevent}
               width={500}
               height={500}
-              alt=""
+              alt="Workshop"
               className="w-full h-auto object-cover"
             />
           </div>

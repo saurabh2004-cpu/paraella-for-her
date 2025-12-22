@@ -6,15 +6,16 @@ import { Modal } from "../Ui/Modal";
 import { useState } from "react";
 import { Form } from "../Ui/Form";
 import { ParaText } from "../Ui/ParaText";
+import { Images } from "@/public/accets/assets";
 
 export default function NutriHer() {
   const [open, setOpen] = useState(false);
   const specialties = [
-    { img: "/accets/nutri1.png", text: "Hormone-friendly diet" },
-    { img: "/accets/nutri2.png", text: "Postnatal health" },
-    { img: "/accets/nutri3.png", text: "Fertility nutrition" },
+    { img: Images.nutrition1, text: "Hormone-friendly diet" },
+    { img: Images.nutrition2, text: "Postnatal health" },
+    { img: Images.nutrition3, text: "Fertility nutrition" },
     {
-      img: "/accets/nutri4.png",
+      img: Images.nutrition4,
       text: "Weight & lifestyle balance",
     },
   ];
@@ -26,7 +27,7 @@ export default function NutriHer() {
         <div className="mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
           <div className="relative flex justify-center lg:justify-start">
             <Image
-              src="/accets/stamp.png"
+              src={Images.stamp}
               alt="Stamp"
               width={180}
               height={180}
@@ -35,7 +36,7 @@ export default function NutriHer() {
             />
 
             <Image
-              src="/accets/nutriher.png"
+              src={Images.doctor1}
               alt="Nutrition Specialist"
               width={600}
               height={600}
@@ -101,7 +102,7 @@ export default function NutriHer() {
             </Modal>
 
             <Image
-              src="/accets/nutri-base.png"
+              src={Images.vegetables}
               alt="Vegetable Illustration"
               width={300}
               height={300}

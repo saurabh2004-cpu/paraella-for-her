@@ -1,3 +1,6 @@
+import { div } from "framer-motion/client";
+import { ChevronDown } from "lucide-react";
+
 interface FormProps {
   isRgister?: boolean;
   space?: boolean;
@@ -58,6 +61,67 @@ export function Form({ isRgister, space }: FormProps) {
           />
         </div>
       </div>
+
+      {isRgister && (
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label
+                htmlFor="specialization"
+                className="text-base text-gray-900"
+              >
+                Specialization
+              </label>
+              <input
+                type="text"
+                id="specialization"
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="hospitalName" className="text-base text-gray-900">
+                Hospital Name
+              </label>
+              <input
+                type="text"
+                id="hospitalName"
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="preferredCourse"
+              className="text-base text-gray-900"
+            >
+              Preferred Course
+            </label>
+
+            <div className="relative">
+              <select
+                id="preferredCourse"
+                defaultValue=""
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 pr-10 outline-none cursor-pointer appearance-none"
+              >
+                <option value="" disabled>
+                  Select a course
+                </option>
+                <option value="course1">Course 1</option>
+                <option value="course2">Course 2</option>
+                <option value="course3">Course 3</option>
+                <option value="course4">Course 4</option>
+                <option value="course5">Course 5</option>
+              </select>
+
+              <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-gray-700">
+                <ChevronDown size={24} />
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div>
         <label htmlFor="message" className="text-base text-gray-900">

@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import { SubHeader } from "../Ui/SubHeader";
 import { LinkBtn } from "../Ui/LinkBtn";
+import { Modal } from "../Ui/Modal";
+import { Form } from "../Ui/Form";
 
 interface SurgicalItem {
   id: string;
@@ -16,6 +20,7 @@ interface SurgicalProps {
 }
 
 export const Surgical = ({ heading, list }: SurgicalProps) => {
+  const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden">
       <SubHeader title={heading} />
@@ -33,8 +38,12 @@ export const Surgical = ({ heading, list }: SurgicalProps) => {
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
               {item.description}
             </p>
-            <LinkBtn text="Contact us" />
+            <LinkBtn text="Contact us" onClick={() => setOpenModal(true)} />
           </div>
+
+          <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+            <Form />
+          </Modal>
 
           <div className="relative w-full min-h-[200px] md:min-h-[280px] lg:min-h-[320px]">
             <Image

@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { Modal } from "../Ui/Modal";
+import { Form } from "../Ui/Form";
 
 export function Gallery() {
+  const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
@@ -26,7 +30,8 @@ export function Gallery() {
             </h3>
 
             <Link
-              href="/contact"
+              href="#"
+              onClick={() => setOpenModal(true)}
               className="w-fit bg-pink-700 hover:bg-pink-800 text-lg font-medium px-10 py-3 rounded-full transition-colors cursor-pointer"
             >
               Contact Us
@@ -45,6 +50,9 @@ export function Gallery() {
           </div>
         </div>
       </div>
+      <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+        <Form />
+      </Modal>
     </section>
   );
 }

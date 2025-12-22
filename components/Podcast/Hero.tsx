@@ -3,15 +3,16 @@
 import Image from "next/image";
 // import { Play } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
+import { Images } from "@/public/accets/assets";
 
 const sidePodcasts = [
   {
     id: 1,
-    image: "/accets/pod-hero1.png",
+    image: Images.podcast1,
   },
   {
     id: 2,
-    image: "/accets/pod-hero2.png",
+    image: Images.podcast2,
   },
 ];
 

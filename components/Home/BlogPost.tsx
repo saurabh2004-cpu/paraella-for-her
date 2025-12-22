@@ -4,23 +4,24 @@ import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Images } from "@/public/accets/assets";
 
 export function BlogPost() {
   const list = [
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "/blogs",
     },
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "/blogs",
     },
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "/blogs",
@@ -31,7 +32,7 @@ export function BlogPost() {
     <section className="relative w-full py-8 px-0 bg-white overflow-hidden">
       <div className="absolute top-0 left-0 w-40 sm:w-56 md:w-72 pointer-events-none">
         <Image
-          src="/accets/blogpost11.png"
+          src={Images.decor2}
           width={300}
           height={300}
           alt="Decor Left"
@@ -62,9 +63,9 @@ export function BlogPost() {
               <div className="">
                 <Image
                   src={item.image}
+                  alt={item.title}
                   width={300}
                   height={300}
-                  alt={item.title}
                   className="w-full h-auto rounded-lg"
                   priority
                 />

@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ParaText } from "../Ui/ParaText";
 import { LinkBtn } from "../Ui/LinkBtn";
+import { Images } from "@/public/accets/assets";
 
 export function NutritionIntro() {
   return (
@@ -21,12 +24,20 @@ export function NutritionIntro() {
             takimata sanctus est lorem ipsum."
           />
 
-          <LinkBtn text="Learn more" />
+          <LinkBtn
+            text="Learn more"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("change-in-life")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
         </div>
 
         <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[500px]">
           <Image
-            src="/accets/diet1.png"
+            src={Images.nutritionintro}
             alt="Nutrition Illustration"
             fill
             className="object-cover"

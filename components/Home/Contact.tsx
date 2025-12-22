@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Facebook, Instagram } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
 import { Form } from "../Ui/Form";
+import { Images } from "@/public/accets/assets";
 
 export default function Contact() {
   return (
@@ -12,7 +13,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-4 lg:gap-12 pt-8">
         <div className="realtive flex justify-center items-start">
           <Image
-            src="/accets/contact1.png"
+            src={Images.doctor3}
             alt="Doctor"
             width={400}
             height={600}

@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Modal } from "../Ui/Modal";
+import { Form } from "../Ui/Form";
 
 export function Header() {
   const navLinks = [
@@ -17,6 +19,7 @@ export function Header() {
   ];
 
   const [open, setOpen] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
   const toggleMenu = () => {
     setOpen((prev) => !prev);
@@ -53,9 +56,16 @@ export function Header() {
           ))}
         </div>
 
-        <button className="hidden lg:block bg-[#E8F5DB] hover:bg-[#d3edc8] text-[17px] text-gray-700 hover:text-gray-900 font-medium px-8 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer">
+        <button
+          className="hidden lg:block bg-[#E8F5DB] hover:bg-[#d3edc8] text-[17px] text-gray-700 hover:text-gray-900 font-medium px-8 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer"
+          onClick={() => setOpenModal(true)}
+        >
           Book Appointment
         </button>
+
+        <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+          <Form />
+        </Modal>
 
         <button
           onClick={toggleMenu}
@@ -104,6 +114,7 @@ export function Header() {
               transition={{ delay: 0.3 }}
               // className="bg-[#E8F5DB] w-full text-gray-700 py-2 rounded-full hover:bg-[#d3edc8] transition"
               className="bg-[#E8F5DB] hover:bg-[#d3edc8] text-[17px] text-gray-900 font-medium px-8 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer"
+              onClick={() => setOpenModal(true)}
             >
               Book Appointment
             </motion.button>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { SubHeader } from "./SubHeader";
 import { Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Images } from "@/public/accets/assets";
 
 export function Faqs() {
   const faqs = [
@@ -84,7 +85,7 @@ export function Faqs() {
 
         <div className="relative h-[400px] sm:h-[500px] lg:h-[550px]">
           <Image
-            src="/accets/faq1c.png"
+            src={Images.faq}
             fill
             alt="FAQ Illustration"
             className="object-contain object-bottom"

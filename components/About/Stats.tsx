@@ -7,7 +7,10 @@ export function Stats() {
     { value: "4.5 +", label: "Google Reviews" },
   ];
   return (
-    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden">
+    <section
+      id="stats"
+      className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 text-center">
           {stats.map((item, index) => (
@@ -19,9 +22,10 @@ export function Stats() {
                   : "border-b-1 border-r-0 sm:border-b-0 sm:border-r-1"
               }`}
             >
-              <h3 className="text-5xl font-medium text-gray-900">
+              <h3 className="font-serif font-medium text-gray-900 text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                 {item.value}
               </h3>
+
               <p className="text-md font-medium text-[#F558A4]">{item.label}</p>
             </div>
           ))}

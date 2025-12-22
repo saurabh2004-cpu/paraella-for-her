@@ -4,35 +4,36 @@ import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Images } from "@/public/accets/assets";
 
 export function Blog() {
   const list = [
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "#",
     },
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "#",
     },
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "#",
     },
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "#",
     },
     {
-      image: "/accets/blogpost1.png",
+      image: Images.doctor2,
       title: "Understanding IVF A Step-by-Step Guide for Beginners",
       btnText: "read more",
       btnUrl: "#",

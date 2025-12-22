@@ -1,5 +1,6 @@
 "use client";
 
+import { Images } from "@/public/accets/assets";
 import Image from "next/image";
 
 export function Quote() {
@@ -35,16 +36,16 @@ export function Quote() {
     <section className="w-full bg-[#E8F5DB] overflow-hidden">
       <div className="relative max-w-8xl mx-auto min-h-[600px] flex items-center justify-center overflow-hidden">
         <Image
-          src="/accets/quote2.png"
-          alt="Appointment"
+          src={Images.decor8}
+          alt="Juice"
           width={100}
           height={100}
           className="absolute bottom-0 left-0 w-32 sm:w-40 md:60 lg:w-80 mx-auto"
           priority
         />
         <Image
-          src="/accets/quote3.png"
-          alt="Appointment"
+          src={Images.decor9}
+          alt="Cherry"
           width={100}
           height={100}
           className="absolute bottom-0 right-0 w-32 sm:w-40 md:60 lg:w-80 mx-auto"
@@ -53,7 +54,7 @@ export function Quote() {
 
         <div className="max-w-xl px-4 sm:px-6 space-y-6 text-center">
           <Image
-            src="/accets/quote1.png"
+            src={Images.decor7}
             alt="Appointment"
             width={100}
             height={100}

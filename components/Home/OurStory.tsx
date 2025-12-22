@@ -3,13 +3,18 @@
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import { LinkBtn } from "../Ui/LinkBtn";
+import { Images } from "@/public/accets/assets";
 
 export function OurStory() {
   return (
-    <section className="w-full py-8 px-0 space-y-16 bg-[#F3C0D233] overflow-hidden">
+    <section
+      id="our-story"
+      className="w-full py-8 px-0 space-y-16 bg-[#F3C0D233] overflow-hidden"
+    >
       <div className="relative max-w-8xl mx-auto">
         <Image
-          src="/accets/ourstory1.png"
+          // src="/accets/ourstory1.png"
+          src={Images.decor1}
           width={300}
           height={300}
           alt="Decor Left"
@@ -18,7 +23,7 @@ export function OurStory() {
         />
 
         <Image
-          src="/accets/ourstory1.png"
+          src={Images.decor1}
           width={300}
           height={300}
           alt="Decor Right"
@@ -52,7 +57,7 @@ export function OurStory() {
 
       <div className="relative max-w-7xl mx-4 md:mx-6 lg:mx-auto min-h-[300px] lg:min-h-[500px] overflow-hidden">
         <Image
-          src="/accets/ourstory-vid.png"
+          src={Images.story}
           alt="Story Video"
           fill
           className="object-cover rounded-2xl md:rounded-4xl"

@@ -9,6 +9,7 @@ import "swiper/css/pagination";
 import "swiper/css/autoplay";
 import "swiper/css";
 import { SubHeader } from "../Ui/SubHeader";
+import { Images } from "@/public/accets/assets";
 
 export function WayToFit() {
   const prevRef = useRef<HTMLButtonElement | null>(null);
@@ -20,28 +21,28 @@ export function WayToFit() {
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: "/accets/way1.png",
+      img: Images.way1,
     },
     {
       id: 2,
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: "/accets/way2.png",
+      img: Images.way2,
     },
     {
       id: 3,
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: "/accets/way3.png",
+      img: Images.way3,
     },
     {
       id: 4,
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: "/accets/way1.png",
+      img: Images.way1,
     },
   ];
 
@@ -117,7 +118,15 @@ export function WayToFit() {
                   <p className="text-base text-center font-medium text-gray-500">
                     {item.message}
                   </p>
-                  <button className="w-fit mx-auto bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-gray-900 text-md font-medium transition-all">
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById("health-advisor")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="w-fit mx-auto bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-gray-900 text-md font-medium transition-all"
+                  >
                     More Details
                   </button>
                 </div>
