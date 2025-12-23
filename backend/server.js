@@ -1,0 +1,31 @@
+import express from "express";
+import cors from "cors";
+import { configDotenv } from "dotenv";
+import connectMongoDB from "./config/mongodb.js";
+import connectcloudinary from "./config/cloudinary.js";
+import adminRouter from "./routes/adminRoute.js";
+import serviceRouter from "./routes/serviceRoute.js";
+
+// App Config
+const app = express();
+configDotenv();
+const port = process.env.PORT || 3000;
+connectMongoDB();
+connectcloudinary();
+
+// middlewares
+app.use(express.json());
+app.use(cors());
+
+// api end points
+app.use("/api/admin", adminRouter);
+app.use("/api/service", serviceRouter);
+
+// server start
+app.get("/", (req, res) => {
+  res.send("Para Ella For Her server is working!");
+});
+
+app.listen(port, () =>
+  console.log("Server started on PORT : http://localhost:" + port)
+);

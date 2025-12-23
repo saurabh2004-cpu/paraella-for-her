@@ -1,0 +1,39 @@
+"use client";
+
+import Image from "next/image";
+
+interface PageBannerProps {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+export function PageBanner({
+  title,
+  description,
+  image = "/accets/aboutbg.png",
+}: PageBannerProps) {
+  return (
+    <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
+      <div className="absolute inset-0">
+        <Image
+          src={image}
+          alt={title}
+          fill
+          className="object-cover object-top"
+          priority
+        />
+      </div>
+      <div className="absolute inset-0 bg-black/25"></div>
+
+      <div className="z-10 max-w-lg text-white space-y-4 md:ml-6">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold">
+          {title}
+        </h2>
+        <p className="text-sm sm:text-lg opacity-90 leading-relaxed">
+          {description}
+        </p>
+      </div>
+    </section>
+  );
+}

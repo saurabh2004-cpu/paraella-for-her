@@ -1,0 +1,51 @@
+[00:00:02.443] Server  LOG      ✓ Ready in 1812ms
+[00:00:05.516] Server  LOG      ○ Compiling /mindcraft ...
+[00:00:21.460] Browser WARN    Image with src "/_next/static/media/mind1.72b45598.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[00:01:42.103] Browser ERROR   ./components/Mindcraft/MindIntro.tsx:13:131
+Parsing ecmascript source code failed
+  11 |
+  12 |         <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 gap-x-12">
+> 13 |           <div className="border-3 border-[#F558A4]  <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 gap-x-12">
+     |                                                                                                                                   ^^
+  14 |           <div className="border-3 border-[#F558A4] flex justify-center items-center p-4">
+  15 |             <div className="relative w-full min-h-600px h-full m-4">
+  16 |               <Image
+
+Unterminated string constant
+
+Import trace:
+  Server Component:
+    ./components/Mindcraft/MindIntro.tsx
+    ./app/mindcraft/page.tsx
+[00:01:44.276] Server  LOG      ✓ Compiled in 85ms
+[00:02:31.418] Browser WARN    Image with src "/_next/static/media/faq1c.092cd994.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:07:17.772] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:07:17.772] Browser WARN    Image with src "/_next/static/media/diet1.4c6230f0.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:07:17.772] Browser WARN    Image with src "/_next/static/media/diet3cc.a3ba2e1b.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:07:17.772] Browser WARN    Image with src "/_next/static/media/diet5.2ae24775.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:07:44.423] Browser WARN    Image with src "/_next/static/media/pricing1.e7440443.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:07:47.340] Browser WARN    Image with src "/_next/static/media/recipes1.a0044207.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:08:47.963] Server  LOG      ✓ Compiled in 102ms
+[00:11:03.489] Server  LOG      ✓ Compiled in 68ms
+[00:11:29.095] Server  LOG      ✓ Compiled in 56ms
+[00:11:44.768] Server  LOG      ✓ Compiled in 56ms
+[00:11:54.696] Server  LOG      ✓ Compiled in 46ms
+[00:12:49.396] Browser WARN    Image with src "/_next/static/media/pod-hero1.f932b977.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:12:49.396] Browser WARN    Image with src "/_next/static/media/pod-hero2.741fb13e.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:12:49.397] Browser WARN    Image with src "/accets/ourstory-vid.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:14:04.987] Browser WARN    Image with src "/accets/ser1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:14:04.987] Browser WARN    Image with src "/accets/sub-ser1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:14:04.987] Browser WARN    Image with src "/accets/sub-ser2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:17:22.762] Browser WARN    Image with src "/accets/ser1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:17:22.762] Browser WARN    Image with src "/accets/sub-ser1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:17:22.762] Browser WARN    Image with src "/accets/sub-ser2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:23:13.481] Browser WARN    Image with src "/_next/static/media/faq1c.092cd994.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:24:35.805] Server  LOG      ○ Compiling / ...
+[00:24:40.475] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
+[00:25:50.214] Server  LOG      ✓ Compiled in 120ms
+[00:27:02.623] Browser WARN    Image with src "/_next/static/media/faq1c.092cd994.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:27:17.909] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:27:21.554] Browser WARN    Image with src "/accets/ser1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:27:21.554] Browser WARN    Image with src "/accets/sub-ser1.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:27:21.554] Browser WARN    Image with src "/accets/sub-ser2.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
