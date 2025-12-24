@@ -5,6 +5,7 @@ import connectMongoDB from "./config/mongodb.js";
 import connectcloudinary from "./config/cloudinary.js";
 import adminRouter from "./routes/adminRoute.js";
 import serviceRouter from "./routes/serviceRoute.js";
+import subserviceRouter from "./routes/subserviceRoute.js";
 
 // App Config
 const app = express();
@@ -20,6 +21,7 @@ app.use(cors());
 // api end points
 app.use("/api/admin", adminRouter);
 app.use("/api/service", serviceRouter);
+app.use("/api/subservice", subserviceRouter);
 
 // server start
 app.get("/", (req, res) => {
