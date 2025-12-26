@@ -3,34 +3,26 @@ import { v2 as cloudinary } from "cloudinary";
 import subserviceModel from "../models/subserviceModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
 import { safeJSON } from "../utils/safeJson.js";
+import serviceModel from "../models/serviceModel.js";
 
 // Create a subservice
 export const createSubservice = async (req, res) => {
   const uploadedCloudinaryIds = [];
 
   try {
-    const {
-      name,
-      description,
-      overview,
-      whyNeeded,
-      whyDone,
-      isSurgical,
-      mainService,
-      isActive = true,
-    } = req.body;
+    const { name, description, overview, isSurgical, mainService } = req.body;
 
     const image = req.files?.image?.[0];
     const bgImage = req.files?.bgImage?.[0];
-    const needImage = req.files?.needImage?.[0];
 
     if (
       !name ||
       !description ||
       !image ||
       !bgImage ||
-      !mainService ||
-      !isSurgical
+      !overview ||
+      isSurgical === undefined ||
+      !mainService
     ) {
       return res.status(400).json({
         success: false,
@@ -42,11 +34,10 @@ export const createSubservice = async (req, res) => {
     if (exists) {
       return res.status(409).json({
         success: false,
-        message: `${name} service already exists!`,
+        message: `${name} subservice already exists!`,
       });
     }
 
-    // Validate MongoDB ObjectId
     if (!mongoose.Types.ObjectId.isValid(mainService)) {
       return res.status(400).json({
         success: false,
@@ -54,32 +45,37 @@ export const createSubservice = async (req, res) => {
       });
     }
 
-    // Upload images
-    const imageData = await uploadImage(image, "subservices");
+    const existsMain = await serviceModel.findById(mainService);
+    if (!existsMain) {
+      return res.status(404).json({
+        success: false,
+        message: "Main service not found!",
+      });
+    }
+
+    const parsedOverview = safeJSON(overview);
+
+    if (parsedOverview.length > 4) {
+      return res.status(400).json({
+        success: false,
+        message: "Maximum 4 overview paragraphs allowed",
+      });
+    }
+
+    const imageData = await uploadImage(image, "services");
     uploadedCloudinaryIds.push(imageData.publicId);
 
-    const bgImageData = await uploadImage(bgImage, "subservices");
+    const bgImageData = await uploadImage(bgImage, "services");
     uploadedCloudinaryIds.push(bgImageData.publicId);
-
-    let needImageData = null;
-
-    if (needImage) {
-      needImageData = await uploadImage(needImage, "subservices");
-      uploadedCloudinaryIds.push(needImageData.publicId);
-    }
 
     const subservice = await subserviceModel.create({
       name,
       description,
-      overview: safeJSON(overview),
-      whyNeeded: safeJSON(whyNeeded),
-      whyDone: safeJSON(whyDone),
-      isActive,
+      overview: parsedOverview,
       isSurgical,
       mainService,
       image: imageData,
       bgImage: bgImageData,
-      ...(needImageData && { needImage: needImageData }),
     });
 
     return res.status(201).json({
@@ -90,7 +86,6 @@ export const createSubservice = async (req, res) => {
   } catch (error) {
     console.error("Create subservice error:", error.message);
 
-    // Rollback Cloudinary uploads
     for (const publicId of uploadedCloudinaryIds) {
       await cloudinary.uploader.destroy(publicId);
     }
@@ -99,7 +94,7 @@ export const createSubservice = async (req, res) => {
 };
 
 // Get all subservices
-export const getAllSubService = async (req, res) => {
+export const getAllSubservice = async (req, res) => {
   try {
     const subservices = await subserviceModel.find();
 
@@ -122,7 +117,6 @@ export const getSubservicesByService = async (req, res) => {
   try {
     const { mainserviceId } = req.params;
 
-    // Validate MongoDB ObjectId
     if (!mongoose.Types.ObjectId.isValid(mainserviceId)) {
       return res.status(400).json({
         success: false,
@@ -149,11 +143,10 @@ export const getSubservicesByService = async (req, res) => {
 };
 
 // Get a single subservice
-export const getSubService = async (req, res) => {
+export const getSubservice = async (req, res) => {
   try {
     const { subserviceId } = req.params;
 
-    // Validate MongoDB ObjectId
     if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
       return res.status(400).json({
         success: false,
@@ -176,6 +169,186 @@ export const getSubService = async (req, res) => {
     });
   } catch (error) {
     console.error("Get single subservice error:", error.message);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Update a subservice
+export const updateSubservice = async (req, res) => {
+  try {
+    const { subserviceId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid subservice ID",
+      });
+    }
+
+    const subservice = await subserviceModel.findById(subserviceId);
+    if (!subservice) {
+      return res.status(404).json({
+        success: false,
+        message: "Subservice not found",
+      });
+    }
+
+    const { name, description, overview } = req.body;
+
+    if (name && name !== subservice.name) {
+      const exists = await subserviceModel.findOne({ name });
+      if (exists) {
+        return res.status(409).json({
+          success: false,
+          message: "Subservice name already exists",
+        });
+      }
+      subservice.name = name;
+    }
+
+    if (description !== undefined) subservice.description = description;
+    if (overview !== undefined) subservice.overview = safeJSON(overview);
+
+    const image = req.files?.image?.[0];
+    const bgImage = req.files?.bgImage?.[0];
+
+    if (image) {
+      await cloudinary.uploader.destroy(subservice.image.publicId);
+      subservice.image = await uploadImage(image, "services");
+    }
+
+    if (bgImage) {
+      await cloudinary.uploader.destroy(subservice.bgImage.publicId);
+      subservice.bgImage = await uploadImage(bgImage, "services");
+    }
+
+    const updatedSubservice = await subservice.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Subservice updated successfully",
+      subservice: updatedSubservice,
+    });
+  } catch (error) {
+    console.error("Update subservice error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Deactivate a subservice
+export const deactivateSubservice = async (req, res) => {
+  try {
+    const { subserviceId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid subservice ID",
+      });
+    }
+
+    const subservice = await subserviceModel.findById(subserviceId);
+    if (!subservice) {
+      return res.status(404).json({
+        success: false,
+        message: "Subservice not found",
+      });
+    }
+
+    subservice.isActive = false;
+    await subservice.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Subservice deactivated successfully",
+    });
+  } catch (error) {
+    console.error("Deactivate subservice error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Activate a subservice
+export const activateSubservice = async (req, res) => {
+  try {
+    const { subserviceId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid subservice ID",
+      });
+    }
+
+    const subservice = await subserviceModel.findById(subserviceId);
+    if (!subservice) {
+      return res.status(404).json({
+        success: false,
+        message: "Subservice not found",
+      });
+    }
+
+    subservice.isActive = true;
+    await subservice.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Subservice activated successfully",
+    });
+  } catch (error) {
+    console.error("Activate subservice error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Delete a single subservice
+export const deleteSubservice = async (req, res) => {
+  try {
+    const { subserviceId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid subservice ID",
+      });
+    }
+
+    const subservice = await subserviceModel.findById(subserviceId);
+    if (!subservice) {
+      return res.status(404).json({
+        success: false,
+        message: "Subservice not found",
+      });
+    }
+
+    // Delete images from Cloudinary
+    await cloudinary.uploader.destroy(subservice.image.publicId);
+    await cloudinary.uploader.destroy(subservice.bgImage.publicId);
+    // needImage is optional
+    if (subservice.needImage?.publicId) {
+      await cloudinary.uploader.destroy(subservice.needImage.publicId);
+    }
+
+    await subservice.deleteOne();
+
+    res.status(200).json({
+      success: true,
+      message: "Subservice deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete subservice error:", error);
     res.status(500).json({
       success: false,
       message: error.message,

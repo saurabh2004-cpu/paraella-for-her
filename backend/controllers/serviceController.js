@@ -5,24 +5,93 @@ import { uploadImage } from "../utils/uploadImage.js";
 import { safeJSON } from "../utils/safeJson.js";
 
 // Create a service
+// export const createService = async (req, res) => {
+//   const uploadedCloudinaryIds = [];
+
+//   try {
+//     const {
+//       name,
+//       description,
+//       overview,
+//       whyNeeded,
+//       whyDone,
+//       isActive = true,
+//     } = req.body;
+
+//     const image = req.files?.image?.[0];
+//     const bgImage = req.files?.bgImage?.[0];
+//     const needImage = req.files?.needImage?.[0];
+
+//     if (!name || !description || !image || !bgImage) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "All required fields and images must be provided!",
+//       });
+//     }
+
+//     const exists = await serviceModel.findOne({ name });
+//     if (exists) {
+//       return res.status(409).json({
+//         success: false,
+//         message: `${name} service already exists!`,
+//       });
+//     }
+
+//     // Upload images
+//     const imageData = await uploadImage(image, "services");
+//     uploadedCloudinaryIds.push(imageData.publicId);
+
+//     const bgImageData = await uploadImage(bgImage, "services");
+//     uploadedCloudinaryIds.push(bgImageData.publicId);
+
+//     let needImageData = null;
+
+//     if (needImage) {
+//       needImageData = await uploadImage(needImage, "services");
+//       uploadedCloudinaryIds.push(needImageData.publicId);
+//     }
+
+//     const service = await serviceModel.create({
+//       name,
+//       description,
+//       overview: safeJSON(overview),
+//       whyNeeded: safeJSON(whyNeeded),
+//       whyDone: safeJSON(whyDone),
+//       isActive,
+//       image: imageData,
+//       bgImage: bgImageData,
+//       ...(needImageData && { needImage: needImageData }),
+//     });
+
+//     return res.status(201).json({
+//       success: true,
+//       message: "Service created successfully",
+//       service,
+//     });
+//   } catch (error) {
+//     console.error("Create service error:", error.message);
+
+//     // Rollback Cloudinary uploads
+//     for (const publicId of uploadedCloudinaryIds) {
+//       await cloudinary.uploader.destroy(publicId);
+//     }
+
+//     return res.status(500).json({
+//       success: false,
+//       message: error.message,
+//     });
+//   }
+// };
 export const createService = async (req, res) => {
   const uploadedCloudinaryIds = [];
 
   try {
-    const {
-      name,
-      description,
-      overview,
-      whyNeeded,
-      whyDone,
-      isActive = true,
-    } = req.body;
+    const { name, description, overview } = req.body;
 
     const image = req.files?.image?.[0];
     const bgImage = req.files?.bgImage?.[0];
-    const needImage = req.files?.needImage?.[0];
 
-    if (!name || !description || !image || !bgImage) {
+    if (!name || !description || !image || !bgImage || !overview) {
       return res.status(400).json({
         success: false,
         message: "All required fields and images must be provided!",
@@ -37,30 +106,27 @@ export const createService = async (req, res) => {
       });
     }
 
-    // Upload images
+    const parsedOverview = safeJSON(overview);
+
+    if (parsedOverview.length > 4) {
+      return res.status(400).json({
+        success: false,
+        message: "Maximum 4 overview paragraphs allowed",
+      });
+    }
+
     const imageData = await uploadImage(image, "services");
     uploadedCloudinaryIds.push(imageData.publicId);
 
     const bgImageData = await uploadImage(bgImage, "services");
     uploadedCloudinaryIds.push(bgImageData.publicId);
 
-    let needImageData = null;
-
-    if (needImage) {
-      needImageData = await uploadImage(needImage, "services");
-      uploadedCloudinaryIds.push(needImageData.publicId);
-    }
-
     const service = await serviceModel.create({
       name,
       description,
-      overview: safeJSON(overview),
-      whyNeeded: safeJSON(whyNeeded),
-      whyDone: safeJSON(whyDone),
-      isActive,
+      overview: parsedOverview,
       image: imageData,
       bgImage: bgImageData,
-      ...(needImageData && { needImage: needImageData }),
     });
 
     return res.status(201).json({
@@ -118,7 +184,6 @@ export const getService = async (req, res) => {
   try {
     const { serviceId } = req.params;
 
-    // Validate MongoDB ObjectId
     if (!mongoose.Types.ObjectId.isValid(serviceId)) {
       return res.status(400).json({
         success: false,
@@ -127,7 +192,6 @@ export const getService = async (req, res) => {
     }
 
     const service = await serviceModel.findById(serviceId).lean();
-
     if (!service) {
       return res.status(404).json({
         success: false,
@@ -175,10 +239,8 @@ export const updateService = async (req, res) => {
       });
     }
 
-    const { name, description, overview, whyNeeded, whyDone, isActive } =
-      req.body;
+    const { name, description, overview } = req.body;
 
-    // Prevent duplicate name
     if (name && name !== service.name) {
       const exists = await serviceModel.findOne({ name });
       if (exists) {
@@ -192,14 +254,9 @@ export const updateService = async (req, res) => {
 
     if (description !== undefined) service.description = description;
     if (overview !== undefined) service.overview = safeJSON(overview);
-    if (whyNeeded !== undefined) service.whyNeeded = safeJSON(whyNeeded);
-    if (whyDone !== undefined) service.whyDone = safeJSON(whyDone);
-    if (isActive !== undefined) service.isActive = isActive;
 
-    // IMAGE UPDATES
     const image = req.files?.image?.[0];
     const bgImage = req.files?.bgImage?.[0];
-    const needImage = req.files?.needImage?.[0];
 
     if (image) {
       await cloudinary.uploader.destroy(service.image.publicId);
@@ -209,11 +266,6 @@ export const updateService = async (req, res) => {
     if (bgImage) {
       await cloudinary.uploader.destroy(service.bgImage.publicId);
       service.bgImage = await uploadImage(bgImage, "services");
-    }
-
-    if (needImage) {
-      await cloudinary.uploader.destroy(service.needImage.publicId);
-      service.needImage = await uploadImage(needImage, "services");
     }
 
     const updatedService = await service.save();
@@ -327,7 +379,10 @@ export const deleteService = async (req, res) => {
     // Delete images from Cloudinary
     await cloudinary.uploader.destroy(service.image.publicId);
     await cloudinary.uploader.destroy(service.bgImage.publicId);
-    await cloudinary.uploader.destroy(service.needImage.publicId);
+    // await cloudinary.uploader.destroy(service.needImage.publicId);
+    if (service.needImage?.publicId) {
+      await cloudinary.uploader.destroy(service.needImage.publicId);
+    }
 
     await service.deleteOne();
 

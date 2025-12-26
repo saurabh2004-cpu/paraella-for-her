@@ -1,9 +1,13 @@
 import express from "express";
 import {
+  activateSubservice,
   createSubservice,
-  getAllSubService,
-  getSubService,
+  deactivateSubservice,
+  deleteSubservice,
+  getAllSubservice,
+  getSubservice,
   getSubservicesByService,
+  updateSubservice,
 } from "../controllers/subserviceController.js";
 import { serviceUpload } from "../middleware/multer.js";
 import { isAdmin } from "../middleware/auth.js";
@@ -11,12 +15,21 @@ import { isAdmin } from "../middleware/auth.js";
 const subserviceRouter = express.Router();
 
 subserviceRouter.post("/create", isAdmin, serviceUpload, createSubservice);
-subserviceRouter.get("/all", getAllSubService);
+subserviceRouter.get("/all", getAllSubservice);
 subserviceRouter.get("/all/:mainserviceId", getSubservicesByService);
-// serviceRouter.patch("/deactivate/:serviceId", isAdmin, deactivateService);
-// serviceRouter.patch("/activate/:serviceId", isAdmin, activateService);
-subserviceRouter.get("/:subserviceId", getSubService);
-// serviceRouter.put("/:serviceId", isAdmin, serviceUpload, updateService);
-// serviceRouter.delete("/:serviceId", isAdmin, deleteService);
+subserviceRouter.patch(
+  "/deactivate/:subserviceId",
+  isAdmin,
+  deactivateSubservice
+);
+subserviceRouter.patch("/activate/:subserviceId", isAdmin, activateSubservice);
+subserviceRouter.get("/:subserviceId", getSubservice);
+subserviceRouter.put(
+  "/:subserviceId",
+  isAdmin,
+  serviceUpload,
+  updateSubservice
+);
+subserviceRouter.delete("/:subserviceId", isAdmin, deleteSubservice);
 
 export default subserviceRouter;

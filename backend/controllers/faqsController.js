@@ -1,0 +1,336 @@
+import mongoose from "mongoose";
+import serviceModel from "../models/serviceModel.js";
+import subserviceModel from "../models/subserviceModel.js";
+
+// Add FAQs
+export const addFaqs = async (req, res) => {
+  try {
+    const { question, answer, serviceId } = req.body;
+
+    if (!question || !answer || !serviceId) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are required!",
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId",
+      });
+    }
+
+    let service = await serviceModel.findById(serviceId);
+    let modelType = "service";
+
+    if (!service) {
+      service = await subserviceModel.findById(serviceId);
+      modelType = "subservice";
+    }
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not available!",
+      });
+    }
+
+    const exists = service.faqs.some(
+      (f) => f.question.toLowerCase() === question.toLowerCase()
+    );
+
+    if (exists) {
+      return res.status(409).json({
+        success: false,
+        message: "This question already exists",
+      });
+    }
+
+    if (service.faqs.length >= 4) {
+      return res.status(400).json({
+        success: false,
+        message: "Maximum 4 FAQs are allowed",
+      });
+    }
+
+    service.faqs.push({
+      question: question.trim(),
+      answer: answer.trim(),
+    });
+
+    await service.save({ validateBeforeSave: false });
+
+    return res.status(201).json({
+      success: true,
+      message: `FAQ added successfully to ${modelType}`,
+      faqs: service.faqs,
+    });
+  } catch (error) {
+    console.error("Add FAQs error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get all FAQs of a service
+export const getFaqs = async (req, res) => {
+  try {
+    const { serviceId } = req.params;
+
+    if (!serviceId) {
+      return res.status(400).json({
+        success: false,
+        message: "serviceId is required",
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId",
+      });
+    }
+
+    let service = await serviceModel.findById(serviceId).select("faqs");
+    let modelType = "service";
+
+    if (!service) {
+      service = await subserviceModel.findById(serviceId).select("faqs");
+      modelType = "subservice";
+    }
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not available!",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      type: modelType,
+      faqs: service.faqs || [],
+    });
+  } catch (error) {
+    console.error("Get FAQs error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get single FAQ
+export const getSingleFaq = async (req, res) => {
+  try {
+    const { serviceId, faqId } = req.params;
+
+    if (!serviceId || !faqId) {
+      return res.status(400).json({
+        success: false,
+        message: "serviceId and faqId are required",
+      });
+    }
+
+    if (
+      !mongoose.Types.ObjectId.isValid(serviceId) ||
+      !mongoose.Types.ObjectId.isValid(faqId)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId or faqId",
+      });
+    }
+
+    let service = await serviceModel.findById(serviceId).select("faqs");
+    let modelType = "service";
+
+    if (!service) {
+      service = await subserviceModel.findById(serviceId).select("faqs");
+      modelType = "subservice";
+    }
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service or Subservice not available!",
+      });
+    }
+
+    const faq = service.faqs.id(faqId);
+
+    if (!faq) {
+      return res.status(404).json({
+        success: false,
+        message: "FAQ not available!",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      type: modelType,
+      faq,
+    });
+  } catch (error) {
+    console.error("Get single FAQ error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Update FAQ
+export const updateFaq = async (req, res) => {
+  try {
+    const { serviceId, faqId } = req.params;
+    const { question, answer } = req.body;
+
+    if (!serviceId || !faqId) {
+      return res.status(400).json({
+        success: false,
+        message: "serviceId and faqId are required",
+      });
+    }
+
+    if (
+      !mongoose.Types.ObjectId.isValid(serviceId) ||
+      !mongoose.Types.ObjectId.isValid(faqId)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId or faqId",
+      });
+    }
+
+    if (!question && !answer) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one field (question or answer) is required",
+      });
+    }
+
+    let service = await serviceModel.findById(serviceId);
+    let modelType = "service";
+
+    if (!service) {
+      service = await subserviceModel.findById(serviceId);
+      modelType = "subservice";
+    }
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service or Subservice not available!",
+      });
+    }
+
+    const faq = service.faqs.id(faqId);
+    if (!faq) {
+      return res.status(404).json({
+        success: false,
+        message: "FAQ not available!",
+      });
+    }
+
+    if (question) {
+      const duplicate = service.faqs.some(
+        (f) =>
+          f._id.toString() !== faqId &&
+          f.question.toLowerCase() === question.toLowerCase()
+      );
+
+      if (duplicate) {
+        return res.status(409).json({
+          success: false,
+          message: "This question already exists",
+        });
+      }
+
+      faq.question = question.trim();
+    }
+
+    if (answer) {
+      faq.answer = answer.trim();
+    }
+
+    await service.save();
+
+    return res.status(200).json({
+      success: true,
+      message: `FAQ updated successfully in ${modelType}`,
+      faq,
+    });
+  } catch (error) {
+    console.error("Update FAQ error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Delete FAQ
+export const deleteFaq = async (req, res) => {
+  try {
+    const { serviceId, faqId } = req.params;
+
+    if (!serviceId || !faqId) {
+      return res.status(400).json({
+        success: false,
+        message: "serviceId and faqId are required",
+      });
+    }
+
+    if (
+      !mongoose.Types.ObjectId.isValid(serviceId) ||
+      !mongoose.Types.ObjectId.isValid(faqId)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId or faqId",
+      });
+    }
+
+    let service = await serviceModel.findById(serviceId);
+    let modelType = "service";
+
+    if (!service) {
+      service = await subserviceModel.findById(serviceId);
+      modelType = "subservice";
+    }
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service or Subservice not available!",
+      });
+    }
+
+    const faq = service.faqs.id(faqId);
+    if (!faq) {
+      return res.status(404).json({
+        success: false,
+        message: "FAQ not available!",
+      });
+    }
+
+    faq.deleteOne();
+    await service.save();
+
+    return res.status(200).json({
+      success: true,
+      message: `FAQ deleted successfully from ${modelType}`,
+      faqs: service.faqs,
+    });
+  } catch (error) {
+    console.error("Delete FAQ error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};

@@ -6,6 +6,9 @@ import connectcloudinary from "./config/cloudinary.js";
 import adminRouter from "./routes/adminRoute.js";
 import serviceRouter from "./routes/serviceRoute.js";
 import subserviceRouter from "./routes/subserviceRoute.js";
+import whyneedRouter from "./routes/whyneedRoute.js";
+import whydoneRouter from "./routes/whydoneRoute.js";
+import faqsRouter from "./routes/faqsRoute.js";
 
 // App Config
 const app = express();
@@ -22,6 +25,9 @@ app.use(cors());
 app.use("/api/admin", adminRouter);
 app.use("/api/service", serviceRouter);
 app.use("/api/subservice", subserviceRouter);
+app.use("/api/whyneed", whyneedRouter);
+app.use("/api/whydone", whydoneRouter);
+app.use("/api/faqs", faqsRouter);
 
 // server start
 app.get("/", (req, res) => {

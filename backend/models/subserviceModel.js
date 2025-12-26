@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import {
+  faqsSchema,
   imageSchema,
   overviewSchema,
   textSchema,
@@ -12,7 +13,7 @@ const subserviceSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      index: true,
+      unique: true,
     },
 
     image: {
@@ -29,30 +30,29 @@ const subserviceSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      minlength: 20,
     },
 
     overview: {
       type: [overviewSchema],
-      validate: [(arr) => arr.length <= 4],
+      default: [],
+      validate: [(arr) => arr.length <= 4, "Max 4 overview paragraphs allowed"],
     },
 
     needImage: { type: imageSchema },
 
     whyNeeded: {
       type: [textSchema],
-      validate: [(arr) => arr.length <= 10],
+      default: [],
+      validate: [(arr) => arr.length <= 10, "Max 10 points allowed"],
     },
 
     whyDone: {
       type: [textSchema],
-      validate: [(arr) => arr.length <= 10],
+      default: [],
+      validate: [(arr) => arr.length <= 10, "Max 10 points allowed"],
     },
 
-    isSurgical: {
-      type: Boolean,
-      required: true,
-    },
+    isSurgical: { type: Boolean, required: true },
 
     mainService: {
       type: mongoose.Schema.Types.ObjectId,
@@ -61,10 +61,16 @@ const subserviceSchema = new mongoose.Schema(
       index: true,
     },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    faqs: {
+      type: [faqsSchema],
+      default: [],
+      validate: {
+        validator: (arr) => arr.length <= 4,
+        message: "Max 4 faqs allowed",
+      },
     },
+
+    isActive: { type: Boolean, default: true },
   },
   { timestamps: true, minimize: false }
 );

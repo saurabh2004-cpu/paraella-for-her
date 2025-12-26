@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import {
+  faqsSchema,
   imageSchema,
   overviewSchema,
   textSchema,
@@ -34,6 +35,7 @@ const serviceSchema = new mongoose.Schema(
 
     overview: {
       type: [overviewSchema],
+      default: [],
       validate: [(arr) => arr.length <= 4, "Max 4 overview paragraphs allowed"],
     },
 
@@ -41,18 +43,26 @@ const serviceSchema = new mongoose.Schema(
 
     whyNeeded: {
       type: [textSchema],
-      validate: [(arr) => arr.length <= 10, "Max 10 reasons allowed"],
+      default: [],
+      validate: [(arr) => arr.length <= 10, "Max 10 points allowed"],
     },
 
     whyDone: {
       type: [textSchema],
-      validate: [(arr) => arr.length <= 10, "Max 10 reasons allowed"],
+      default: [],
+      validate: [(arr) => arr.length <= 10, "Max 10 points allowed"],
     },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    faqs: {
+      type: [faqsSchema],
+      default: [],
+      validate: {
+        validator: (arr) => arr.length <= 4,
+        message: "Max 4 faqs allowed",
+      },
     },
+
+    isActive: { type: Boolean, default: true },
   },
   { timestamps: true, minimize: false }
 );
