@@ -9,6 +9,9 @@ import subserviceRouter from "./routes/subserviceRoute.js";
 import whyneedRouter from "./routes/whyneedRoute.js";
 import whydoneRouter from "./routes/whydoneRoute.js";
 import faqsRouter from "./routes/faqsRoute.js";
+import podcastRouter from "./routes/podcastRoute.js";
+import testimonialRouter from "./routes/testimonialRoute.js";
+import formRouter from "./routes/formRoute.js";
 
 // App Config
 const app = express();
@@ -19,6 +22,7 @@ connectcloudinary();
 
 // middlewares
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 // api end points
@@ -28,6 +32,9 @@ app.use("/api/subservice", subserviceRouter);
 app.use("/api/whyneed", whyneedRouter);
 app.use("/api/whydone", whydoneRouter);
 app.use("/api/faqs", faqsRouter);
+app.use("/api/podcast", podcastRouter);
+app.use("/api/testimonial", testimonialRouter);
+app.use("/api/form", formRouter);
 
 // server start
 app.get("/", (req, res) => {

@@ -5,12 +5,12 @@ import subserviceModel from "../models/subserviceModel.js";
 // Add Why Done
 export const addWhyDone = async (req, res) => {
   try {
-    const { text, serviceId } = req.body;
+    const { text, serviceId } = req.body || {};
 
     if (!text || !serviceId) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required!",
+        message: "Text and serviceId are required!",
       });
     }
 
@@ -36,6 +36,8 @@ export const addWhyDone = async (req, res) => {
       });
     }
 
+    service.whyDone = service.whyDone || [];
+
     const exists = service.whyDone.some(
       (w) => w.text.toLowerCase() === text.toLowerCase()
     );
@@ -50,7 +52,7 @@ export const addWhyDone = async (req, res) => {
     if (service.whyDone.length >= 10) {
       return res.status(400).json({
         success: false,
-        message: "Maximum 10 points are allowed",
+        message: "Maximum 10 Why Done points are allowed",
       });
     }
 

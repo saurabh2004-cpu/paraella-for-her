@@ -3,14 +3,86 @@ import serviceModel from "../models/serviceModel.js";
 import subserviceModel from "../models/subserviceModel.js";
 
 // Add FAQs
+// export const addFaqs = async (req, res) => {
+//   try {
+//     const { question, answer, serviceId } = req.body;
+
+//     if (!question || !answer || !serviceId) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "All fields are required!",
+//       });
+//     }
+
+//     if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Invalid serviceId",
+//       });
+//     }
+
+//     let service = await serviceModel.findById(serviceId);
+//     let modelType = "service";
+
+//     if (!service) {
+//       service = await subserviceModel.findById(serviceId);
+//       modelType = "subservice";
+//     }
+
+//     if (!service) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Service not available!",
+//       });
+//     }
+
+//     const exists = service.faqs.some(
+//       (f) => f.question.toLowerCase() === question.toLowerCase()
+//     );
+
+//     if (exists) {
+//       return res.status(409).json({
+//         success: false,
+//         message: "This question already exists",
+//       });
+//     }
+
+//     if (service.faqs.length >= 4) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Maximum 4 FAQs are allowed",
+//       });
+//     }
+
+//     service.faqs.push({
+//       question: question.trim(),
+//       answer: answer.trim(),
+//     });
+
+//     await service.save({ validateBeforeSave: false });
+
+//     return res.status(201).json({
+//       success: true,
+//       message: `FAQ added successfully to ${modelType}`,
+//       faqs: service.faqs,
+//     });
+//   } catch (error) {
+//     console.error("Add FAQs error:", error);
+//     return res.status(500).json({
+//       success: false,
+//       message: error.message,
+//     });
+//   }
+// };
+
 export const addFaqs = async (req, res) => {
   try {
-    const { question, answer, serviceId } = req.body;
+    const { serviceId, faqs } = req.body || {};
 
-    if (!question || !answer || !serviceId) {
+    if (!serviceId || !Array.isArray(faqs) || faqs.length === 0) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required!",
+        message: "serviceId and faqs array are required!",
       });
     }
 
@@ -36,34 +108,51 @@ export const addFaqs = async (req, res) => {
       });
     }
 
-    const exists = service.faqs.some(
-      (f) => f.question.toLowerCase() === question.toLowerCase()
-    );
+    service.faqs = service.faqs || [];
 
-    if (exists) {
-      return res.status(409).json({
-        success: false,
-        message: "This question already exists",
-      });
-    }
-
-    if (service.faqs.length >= 4) {
+    if (service.faqs.length + faqs.length > 4) {
       return res.status(400).json({
         success: false,
         message: "Maximum 4 FAQs are allowed",
       });
     }
 
-    service.faqs.push({
-      question: question.trim(),
-      answer: answer.trim(),
-    });
+    const newFaqs = [];
+
+    for (const faq of faqs) {
+      const { question, answer } = faq || {};
+
+      if (!question || !answer) {
+        return res.status(400).json({
+          success: false,
+          message: "Each FAQ must have question and answer",
+        });
+      }
+
+      const exists = service.faqs.some(
+        (f) => f.question.toLowerCase() === question.toLowerCase()
+      );
+
+      if (exists) {
+        return res.status(409).json({
+          success: false,
+          message: `Duplicate question found: "${question}"`,
+        });
+      }
+
+      newFaqs.push({
+        question: question.trim(),
+        answer: answer.trim(),
+      });
+    }
+
+    service.faqs.push(...newFaqs);
 
     await service.save({ validateBeforeSave: false });
 
     return res.status(201).json({
       success: true,
-      message: `FAQ added successfully to ${modelType}`,
+      message: `FAQs added successfully to ${modelType}`,
       faqs: service.faqs,
     });
   } catch (error) {
