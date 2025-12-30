@@ -86,7 +86,7 @@ const ContactFilter = () => {
   return (
     <>
       <ContactAdd />
-      <List>
+      {/* <List>
         <Scrollbar sx={{ height: { lg: 'calc(100vh - 100px)', md: '100vh' }, maxHeight: '800px' }}>
           {filterData.map((filter) => {
             if (filter.filterbyTitle) {
@@ -122,7 +122,7 @@ const ContactFilter = () => {
             );
           })}
         </Scrollbar>
-      </List>
+      </List> */}
     </>
   );
 };

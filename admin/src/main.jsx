@@ -4,9 +4,10 @@ import App from './App';
 import Spinner from './views/spinner/Spinner';
 import './utils/i18n';
 import { CustomizerContextProvider } from './context/CustomizerContext';
+import { MyContextProvider } from './context/MyContext';
 
 async function deferRender() {
-  const { worker } = await import("./api/mocks/browser");
+  const { worker } = await import('./api/mocks/browser');
   return worker.start({
     onUnhandledRequest: 'bypass',
   });
@@ -16,8 +17,10 @@ deferRender().then(() => {
   ReactDOM.createRoot(document.getElementById('root')).render(
     <CustomizerContextProvider>
       <Suspense fallback={<Spinner />}>
-        <App />
+        <MyContextProvider>
+          <App />
+        </MyContextProvider>
       </Suspense>
     </CustomizerContextProvider>,
-  )
-})
+  );
+});

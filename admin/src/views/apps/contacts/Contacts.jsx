@@ -1,6 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import React, { useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Button, Box, Drawer, useMediaQuery } from '@mui/material';
 import PageContainer from 'src/components/container/PageContainer';
 import Breadcrumb from 'src/layouts/full/shared/breadcrumb/Breadcrumb';
@@ -10,11 +10,19 @@ import ContactSearch from 'src/components/apps/contacts/ContactSearch';
 import ContactFilter from 'src/components/apps/contacts/ContactFilter';
 import AppCard from 'src/components/shared/AppCard';
 import { ContactContextProvider } from 'src/context/ConatactContext';
+import { MyContext } from '../../../context/MyContext';
+import ContactAdd from '../../../components/apps/contacts/ContactAdd';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const Contacts = () => {
+  const { fetchServiceList } = useContext(MyContext);
+
+  useEffect(() => {
+    fetchServiceList();
+  }, []);
+
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -35,25 +43,7 @@ const Contacts = () => {
       <PageContainer title="Service" description="this is service page">
         <Breadcrumb title="Service app" items={BCrumb} />
         <AppCard>
-          {/* ------------------------------------------- */}
           {/* Left Part */}
-          {/* ------------------------------------------- */}
-
-          <Drawer
-            open={isLeftSidebarOpen}
-            onClose={() => setLeftSidebarOpen(false)}
-            sx={{
-              width: drawerWidth,
-              [`& .MuiDrawer-paper`]: { width: drawerWidth, position: 'relative', zIndex: 2 },
-              flexShrink: 0,
-            }}
-            variant={lgUp ? 'permanent' : 'temporary'}
-          >
-            <ContactFilter />
-          </Drawer>
-          {/* ------------------------------------------- */}
-          {/* Middle part */}
-          {/* ------------------------------------------- */}
           <Box
             sx={{
               minWidth: secdrawerWidth,
@@ -61,12 +51,12 @@ const Contacts = () => {
               flexShrink: 0,
             }}
           >
+            <ContactAdd />
             <ContactSearch onClick={() => setLeftSidebarOpen(true)} />
             <ContactList showrightSidebar={() => setRightSidebarOpen(true)} />
           </Box>
-          {/* ------------------------------------------- */}
+
           {/* Right part */}
-          {/* ------------------------------------------- */}
           <Drawer
             anchor="right"
             open={isRightSidebarOpen}

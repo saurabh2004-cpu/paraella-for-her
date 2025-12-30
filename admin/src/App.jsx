@@ -1,21 +1,20 @@
-
 import { ThemeSettings } from './theme/Theme';
 import RTL from './layouts/full/shared/customizer/RTL';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import { RouterProvider } from 'react-router';
-import router from './routes/Router'
+import router from './routes/Router';
 import { CustomizerContext } from 'src/context/CustomizerContext';
 import { useContext } from 'react';
+import { ToastContainer } from 'react-toastify';
 
 function App() {
-
   const theme = ThemeSettings();
   const { activeDir } = useContext(CustomizerContext);
-
 
   return (
     <ThemeProvider theme={theme}>
       <RTL direction={activeDir}>
+        <ToastContainer />
         <CssBaseline />
         <RouterProvider router={router} />
       </RTL>
@@ -23,4 +22,4 @@ function App() {
   );
 }
 
-export default App
+export default App;

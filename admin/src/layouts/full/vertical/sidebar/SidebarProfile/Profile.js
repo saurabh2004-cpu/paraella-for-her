@@ -5,9 +5,11 @@ import { useContext } from 'react';
 import img1 from 'src/assets/images/profile/user-1.jpg';
 import { IconPower } from '@tabler/icons';
 import { Link } from 'react-router';
+import { MyContext } from '../../../../../context/MyContext';
 
 export const Profile = () => {
   const { isSidebarHover, isCollapse } = useContext(CustomizerContext);
+  const { setToken } = useContext(MyContext);
 
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const hideMenu = lgUp ? isCollapse == 'mini-sidebar' && !isSidebarHover : '';
@@ -36,7 +38,8 @@ export const Profile = () => {
               <IconButton
                 color="primary"
                 component={Link}
-                to="/auth/login"
+                // to="/auth/login"
+                onClick={() => setToken('')}
                 aria-label="logout"
                 size="small"
               >

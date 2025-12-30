@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link } from 'react-router';
 import { Box, Menu, Avatar, Typography, Divider, Button, IconButton } from '@mui/material';
 import * as dropdownData from './data';
@@ -9,9 +9,11 @@ import { Stack } from '@mui/system';
 import ProfileImg from 'src/assets/images/profile/user-1.jpg';
 import unlimitedImg from 'src/assets/images/backgrounds/unlimited-bg.png';
 import Scrollbar from 'src/components/custom-scroll/Scrollbar';
+import { MyContext } from '../../../../context/MyContext';
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);
+  const { setToken } = useContext(MyContext);
   const handleClick2 = (event) => {
     setAnchorEl2(event.currentTarget);
   };
@@ -153,7 +155,8 @@ const Profile = () => {
                 </Box>
               </Box> */}
               <Button
-                to="/auth/login"
+                // to="/auth/login"
+                onClick={() => setToken('')}
                 variant="outlined"
                 color="primary"
                 component={Link}

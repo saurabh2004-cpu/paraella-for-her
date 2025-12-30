@@ -1,21 +1,44 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Box, Fab, TextField, InputAdornment } from '@mui/material';
-import { ContactContext } from 'src/context/ConatactContext/index'
 import { IconMenu2, IconSearch } from '@tabler/icons-react';
+import { MyContext } from '../../../context/MyContext';
 
+const useDebounce = (value, delay = 300) => {
+  const [debouncedValue, setDebouncedValue] = useState(value);
 
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => clearTimeout(handler);
+  }, [value, delay]);
+
+  return debouncedValue;
+};
 
 const ContactSearch = ({ onClick }) => {
+  const [search, setSearch] = useState('');
+  const { serviceList, setFilteredServiceList } = useContext(MyContext);
+  const debouncedSearch = useDebounce(search, 300);
 
-  const { updateSearchTerm, searchTerm } = useContext(ContactContext);
+  useEffect(() => {
+    if (!debouncedSearch.trim()) {
+      setFilteredServiceList(serviceList);
+      return;
+    }
 
-  const handleSearchChange = (e) => {
-    updateSearchTerm(e.target.value);
-  }
+    const filtered = serviceList.filter((service) =>
+      service.name.toLowerCase().includes(debouncedSearch.toLowerCase()),
+    );
+
+    setFilteredServiceList(filtered);
+  }, [debouncedSearch, serviceList, setFilteredServiceList]);
+
   return (
-    (<Box display="flex" sx={{ p: 2 }}>
+    <Box display="flex" sx={{ p: 2 }}>
       <Fab
         onClick={onClick}
         color="primary"
@@ -28,10 +51,12 @@ const ContactSearch = ({ onClick }) => {
         id="outlined-basic"
         fullWidth
         size="small"
-        value={searchTerm}
+        // value={searchTerm}
         placeholder="Search Contacts"
         variant="outlined"
-        onChange={handleSearchChange}
+        // onChange={handleSearchChange}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
         slotProps={{
           input: {
             endAdornment: (
@@ -39,10 +64,10 @@ const ContactSearch = ({ onClick }) => {
                 <IconSearch size={'16'} />
               </InputAdornment>
             ),
-          }
+          },
         }}
       />
-    </Box>)
+    </Box>
   );
 };
 

@@ -1,6 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import {
   Box,
   Button,
@@ -11,229 +9,153 @@ import {
   DialogContent,
   DialogContentText,
   Grid,
+  Stack,
 } from '@mui/material';
+import axios from 'axios';
+import { MyContext } from '../../../context/MyContext';
 
-import { ContactContext } from 'src/context/ConatactContext';
-import user1 from '../../../assets/images/profile/user-1.jpg';
+const ServiceAdd = () => {
+  const { backendUrl, token } = useContext(MyContext);
+  const [modal, setModal] = useState(false);
 
-const ContactAdd = () => {
-  const [modal, setModal] = React.useState(false);
+  const toggle = () => setModal(!modal);
 
-  const { addContact } = useContext(ContactContext);
-
-  const toggle = () => {
-    setModal(!modal);
-  };
-
-  const [values, setValues] = React.useState({
-    firstname: '',
-    lastname: '',
-    department: '',
-    company: '',
-    phone: '',
-    email: '',
-    address: '',
-    notes: '',
+  const [values, setValues] = useState({
+    name: '',
+    description: '',
+    overview: '',
   });
 
-  const handleSubmit = (e) => {
+  const [image, setImage] = useState(null);
+  const [bgImage, setBgImage] = useState(null);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const newContact = {
-      firstname: values.firstname,
-      lastname: values.lastname,
-      department: values.department,
-      company: values.company,
-      phone: values.phone,
-      email: values.email,
-      address: values.address,
-      notes: values.notes,
-      starred: false, // Assuming default starred status is false
-      image: user1, // or add a placeholder for the image
-    };
-    addContact(newContact);
-    setModal(!modal);
+    const overviewArray = values.overview
+      .split('\n')
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    const formData = new FormData();
+    formData.append('name', values.name);
+    formData.append('description', values.description);
+    formData.append('overview', JSON.stringify(overviewArray));
+    formData.append('image', image);
+    formData.append('bgImage', bgImage);
+
+    try {
+      await axios.post(`${backendUrl}/api/service/create`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      toggle();
+      setValues({ name: '', description: '', overview: '' });
+      setImage(null);
+      setBgImage(null);
+    } catch (error) {
+      console.error(error.response?.data || error.message);
+    }
   };
 
   return (
     <>
-      <Box p={3} pb={1}>
-        <Button color="primary" variant="contained" fullWidth onClick={toggle}>
+      <Box p={2}>
+        <Button fullWidth variant="contained" onClick={toggle}>
           Add New Service
         </Button>
       </Box>
-      <Dialog
-        open={modal}
-        onClose={toggle}
-        maxWidth="sm"
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title" variant="h5">
-          {'Add New Service'}
-        </DialogTitle>
+
+      <Dialog open={modal} onClose={toggle} maxWidth="sm" fullWidth>
+        <DialogTitle>Add New Service</DialogTitle>
+
         <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            Lets add new service for your application. fill the all field and
-            <br /> click on submit button.
+          <DialogContentText>
+            Fill all fields. Overview supports max 4 points (one per line).
           </DialogContentText>
+
           <Box mt={3}>
             <form onSubmit={handleSubmit}>
-              <Grid spacing={3} container>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 6,
-                  }}
-                >
-                  <FormLabel>FirstName</FormLabel>
+              <Stack container spacing={3}>
+                {/* Service Name */}
+                <Box item xs={12}>
+                  <FormLabel>Service Name</FormLabel>
                   <TextField
-                    id="firstname"
                     size="small"
-                    variant="outlined"
                     fullWidth
-                    value={values.firstname}
-                    onChange={(e) => setValues({ ...values, firstname: e.target.value })}
+                    value={values.name}
+                    onChange={(e) => setValues({ ...values, name: e.target.value })}
                   />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 6,
-                  }}
-                >
-                  <FormLabel>LastName</FormLabel>
+                </Box>
+
+                {/* Description */}
+                <Box>
+                  <FormLabel>Description</FormLabel>
                   <TextField
-                    id="lastname"
-                    size="small"
-                    variant="outlined"
-                    fullWidth
-                    value={values.lastname}
-                    onChange={(e) => setValues({ ...values, lastname: e.target.value })}
-                  />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 6,
-                  }}
-                >
-                  <FormLabel>Department</FormLabel>
-                  <TextField
-                    id="department"
-                    size="small"
-                    variant="outlined"
-                    fullWidth
-                    value={values.department}
-                    onChange={(e) => setValues({ ...values, department: e.target.value })}
-                  />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 6,
-                  }}
-                >
-                  <FormLabel>Company</FormLabel>
-                  <TextField
-                    id="company"
-                    size="small"
-                    variant="outlined"
-                    fullWidth
-                    value={values.company}
-                    onChange={(e) => setValues({ ...values, company: e.target.value })}
-                  />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 6,
-                  }}
-                >
-                  <FormLabel>Phone</FormLabel>
-                  <TextField
-                    id="phone"
-                    size="small"
-                    variant="outlined"
-                    fullWidth
-                    value={values.phone}
-                    onChange={(e) => setValues({ ...values, phone: e.target.value })}
-                  />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 6,
-                  }}
-                >
-                  <FormLabel>Email</FormLabel>
-                  <TextField
-                    id="email"
-                    type="email"
-                    required
-                    size="small"
-                    variant="outlined"
-                    fullWidth
-                    value={values.email}
-                    onChange={(e) => setValues({ ...values, email: e.target.value })}
-                  />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 12,
-                  }}
-                >
-                  <FormLabel>Address</FormLabel>
-                  <TextField
-                    id="address"
                     size="small"
                     multiline
-                    rows="3"
-                    variant="outlined"
+                    rows={3}
                     fullWidth
-                    value={values.address}
-                    onChange={(e) => setValues({ ...values, address: e.target.value })}
+                    value={values.description}
+                    onChange={(e) => setValues({ ...values, description: e.target.value })}
                   />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 12,
-                  }}
-                >
-                  <FormLabel>Notes</FormLabel>
+                </Box>
+
+                {/* Overview */}
+                <Box item xs={12}>
+                  <FormLabel>Overview (one point per line, max 4)</FormLabel>
                   <TextField
-                    id="notes"
                     size="small"
                     multiline
-                    rows="4"
-                    variant="outlined"
+                    rows={4}
                     fullWidth
-                    value={values.notes}
-                    onChange={(e) => setValues({ ...values, notes: e.target.value })}
+                    value={values.overview}
+                    onChange={(e) => setValues({ ...values, overview: e.target.value })}
                   />
-                </Grid>
-                <Grid
-                  size={{
-                    xs: 12,
-                    lg: 12,
-                  }}
-                >
+                </Box>
+
+                {/* Main Image */}
+                <Box item xs={12}>
+                  <FormLabel>Main Image</FormLabel>
+                  <TextField
+                    type="file"
+                    fullWidth
+                    inputProps={{ accept: 'image/*' }}
+                    onChange={(e) => setImage(e.target.files[0])}
+                  />
+                </Box>
+
+                {/* Background Image */}
+                <Box item xs={12}>
+                  <FormLabel>Background Image</FormLabel>
+                  <TextField
+                    type="file"
+                    fullWidth
+                    inputProps={{ accept: 'image/*' }}
+                    onChange={(e) => setBgImage(e.target.files[0])}
+                  />
+                </Box>
+
+                {/* Buttons */}
+                <Box item xs={12}>
                   <Button
-                    variant="contained"
-                    color="primary"
-                    sx={{ mr: 1 }}
                     type="submit"
-                    disabled={values.firstname.length === 0 || values.notes.length === 0}
+                    variant="contained"
+                    sx={{ mr: 1 }}
+                    disabled={
+                      !values.name || !values.description || !values.overview || !image || !bgImage
+                    }
                   >
                     Submit
                   </Button>
                   <Button variant="contained" color="error" onClick={toggle}>
                     Cancel
                   </Button>
-                </Grid>
-              </Grid>
+                </Box>
+              </Stack>
             </form>
           </Box>
         </DialogContent>
@@ -242,4 +164,4 @@ const ContactAdd = () => {
   );
 };
 
-export default ContactAdd;
+export default ServiceAdd;

@@ -12,7 +12,7 @@ import {
   Stack,
   Grid,
   Tooltip,
-  useTheme
+  useTheme,
 } from '@mui/material';
 
 import BlankCard from '../../shared/BlankCard';
@@ -20,22 +20,17 @@ import { IconPencil, IconStar, IconTrash, IconDeviceFloppy } from '@tabler/icons
 import Scrollbar from 'src/components/custom-scroll/Scrollbar';
 import emailIcon from 'src/assets/images/breadcrumb/emailSv.png';
 import { ContactContext } from 'src/context/ConatactContext';
+import { MyContext } from '../../../context/MyContext';
 
 const ContactDetails = () => {
-
   const theme = useTheme();
   const [isEditMode, setIsEditMode] = useState(false);
   const [formData, setFormData] = useState(null);
 
+  const { selectedContact, toggleStarred, updateContact, deleteContact } =
+    useContext(ContactContext);
 
-  const {
-    selectedContact,
-    toggleStarred,
-    updateContact,
-    deleteContact,
-  } = useContext(ContactContext);
-
-
+  const { selectedService } = useContext(MyContext);
 
   const warningColor = theme.palette.warning.main;
 
@@ -107,246 +102,315 @@ const ContactDetails = () => {
     }
   };
 
-
   const handleSaveClick = () => {
     if (formData) {
       updateContact(formData);
     }
     setIsEditMode(false);
-
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     if (formData) {
       setFormData((prevData) => ({
-        ...(prevData),
+        ...prevData,
         [name]: value,
       }));
     }
   };
 
-
-
-  return (<>
-    {/* ------------------------------------------- */}
-    {/* Contact Detail Part */}
-    {/* ------------------------------------------- */}
-    {selectedContact && !selectedContact.deleted ? (
-      <>
-        {/* ------------------------------------------- */}
-        {/* Header Part */}
-        {/* ------------------------------------------- */}
-        <Box p={3} py={2} display={'flex'} alignItems="center">
-          <Typography variant="h5">Contact Details</Typography>
-          <Stack gap={0} direction="row" ml={'auto'}>
-            <Tooltip title={selectedContact.starred ? 'Unstar' : 'Star'}>
-              <IconButton onClick={() => (toggleStarred(selectedContact?.id))}>
-                <IconStar
-                  stroke={1.3}
-                  size="18"
-                  style={{
-                    fill: selectedContact.starred ? warningColor : '',
-                    stroke: selectedContact.starred ? warningColor : '',
-                  }}
-                />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title={!isEditMode ? "Edit" : "Save"}>
-              <IconButton onClick={isEditMode ? handleSaveClick : handleEditClick}>
-                {!isEditMode ? (
-                  <IconPencil size="18" stroke={1.3} />
-                ) : (
-                  <IconDeviceFloppy size="18" stroke={1.3} />
-                )}
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Delete">
-              <IconButton onClick={() => deleteContact(selectedContact.id)}>
-                <IconTrash size="18" stroke={1.3} />
-              </IconButton>
-            </Tooltip>
-          </Stack>
-        </Box>
-        <Divider />
-        {/* ------------------------------------------- */}
-        {/* Contact Table Part */}
-        {/* ------------------------------------------- */}
-        <Box sx={{ overflow: 'auto' }}>
-          {!isEditMode ? (
-            <Box>
-              <Box p={3}>
-                <Box display="flex" alignItems="center">
+  return (
+    <>
+      {/* Service Detail Part */}
+      {selectedService && !selectedService.deleted ? (
+        <>
+          {/* Header Part */}
+          <Box p={3} py={2} display={'flex'} alignItems="center">
+            <Typography variant="h5">Service Details</Typography>
+            <Stack gap={0} direction="row" ml={'auto'}>
+              <Tooltip title={!isEditMode ? 'Edit' : 'Save'}>
+                <IconButton onClick={isEditMode ? handleSaveClick : handleEditClick}>
+                  {!isEditMode ? (
+                    <IconPencil size="18" stroke={1.3} />
+                  ) : (
+                    <IconDeviceFloppy size="18" stroke={1.3} />
+                  )}
+                </IconButton>
+              </Tooltip>
+              <Tooltip title="Delete">
+                <IconButton onClick={() => deleteContact(selectedService._id)}>
+                  <IconTrash size="18" stroke={1.3} />
+                </IconButton>
+              </Tooltip>
+            </Stack>
+          </Box>
+          <Divider />
+          {/* Service Table Part */}
+          <Box sx={{ overflow: 'auto' }}>
+            {!isEditMode ? (
+              <Box>
+                <Box p={3}>
                   <Avatar
-                    alt={selectedContact.image}
-                    src={selectedContact.image}
-                    sx={{ width: '72px', height: '72px' }}
+                    variant="rounded"
+                    alt={selectedService.bgImage}
+                    src={selectedService.bgImage.url}
+                    sx={{
+                      width: '100%',
+                      height: 220,
+                      borderRadius: 2,
+                      objectFit: 'cover',
+                    }}
                   />
-                  <Box sx={{ ml: 2 }}>
-                    <Typography variant="h6" mb={0.5}>
-                      {selectedContact.firstname} {selectedContact.lastname}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" mb={0.5}>
-                      {selectedContact.department}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {selectedContact.company}
-                    </Typography>
-                  </Box>
-                </Box>
-                <Grid container>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 6,
-                      xs: 12
-                    }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Phone Number
-                    </Typography>
-                    <Typography variant="subtitle1" mb={0.5} fontWeight={600}>
-                      {selectedContact.phone}
-                    </Typography>
-                  </Grid>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 6,
-                      xs: 12
-                    }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Email address
-                    </Typography>
-                    <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
-                      {selectedContact.email}
-                    </Typography>
-                  </Grid>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 12,
-                      xs: 12
-                    }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Address
-                    </Typography>
-                    <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
-                      {selectedContact.address}
-                    </Typography>
-                  </Grid>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 6,
-                      xs: 12
-                    }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Department
-                    </Typography>
-                    <Typography variant="subtitle1" mb={0.5} fontWeight={600}>
-                      {selectedContact.department}
-                    </Typography>
-                  </Grid>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 6,
-                      xs: 12
-                    }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Company
-                    </Typography>
-                    <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
-                      {selectedContact.company}
-                    </Typography>
-                  </Grid>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 12,
-                      xs: 12
-                    }}>
-                    <Typography variant="body2" mb={1} color="text.secondary">
-                      Notes
-                    </Typography>
-                    <Typography variant="subtitle1" mb={0.5}>
-                      {selectedContact.notes}
-                    </Typography>
-                  </Grid>
-                </Grid>
-              </Box>
-              <Divider />
-              <Box p={3} gap={1} display="flex">
-                <Button
-                  color="primary"
-                  variant="contained"
-                  size="small"
-                  onClick={handleEditClick}
-                >
-                  Edit
-                </Button>
-                <Button
-                  color="error"
-                  variant="contained"
-                  size="small"
-                  onClick={() => deleteContact(selectedContact.id)}
-                >
-                  Delete
-                </Button>
-              </Box>
-            </Box>
-          ) : (
-            <>
-              <BlankCard sx={{ p: 0 }}>
-                <Scrollbar sx={{ height: { lg: 'calc(100vh - 360px)', md: '100vh' } }}>
-                  <Box pt={1}>
-                    {tableData.map((data) => (
-                      <Box key={data.id} px={3} py={1.5}>
-                        <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
-                          {data.title}
-                        </Typography>
-                        <TextField
-                          id={data.alias}
-                          size="small"
-                          fullWidth
-                          type={data.type}
-                          name={data.alias}
-                          value={formData ? formData[data.alias] : ''}
 
-                          onChange={handleInputChange}
-                        />
-
-                      </Box>
-                    ))}
-                    <Box p={3}>
-                      <Button
-                        color="primary"
-                        variant="contained"
-                        onClick={handleSaveClick}
-                      >
-                        Save Contact
-                      </Button>
+                  <Box display="flex" alignItems="center">
+                    <Box sx={{ mt: 2 }}>
+                      <Typography variant="h6" mb={1}>
+                        {selectedService.name}
+                      </Typography>
+                      <Typography variant="subtitle2" color="text.secondary">
+                        {selectedService.description}
+                      </Typography>
                     </Box>
                   </Box>
-                </Scrollbar>
-              </BlankCard>
-            </>
-          )}
+
+                  <Grid container>
+                    <Grid
+                      mt={4}
+                      size={{
+                        lg: 12,
+                        xs: 12,
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                        Overview
+                      </Typography>
+                      {/* <Typography key={index} variant="subtitle1" mb={0.5}> */}
+                      {selectedService.overview.map((item, index) => (
+                        <Typography key={index} variant="subtitle2" color="text.secondary" mb={0.8}>
+                          {item.paragraph}
+                        </Typography>
+                      ))}
+                    </Grid>
+
+                    <Grid
+                      mt={4}
+                      size={{
+                        lg: 6,
+                        xs: 12,
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                        Why Needed
+                      </Typography>
+                      {selectedService.whyNeeded.map((item, index) => (
+                        <Typography key={index} variant="subtitle2">
+                          {item.text}
+                        </Typography>
+                      ))}
+                    </Grid>
+
+                    <Grid
+                      mt={4}
+                      size={{
+                        lg: 6,
+                        xs: 12,
+                      }}
+                    >
+                      <Avatar
+                        variant="rounded"
+                        alt={selectedService.needImage}
+                        src={selectedService.needImage?.url}
+                        sx={{
+                          width: '100%',
+                          height: 220,
+                          borderRadius: 2,
+                          objectFit: 'cover',
+                        }}
+                      />
+                    </Grid>
+
+                    <Grid
+                      mt={4}
+                      size={{
+                        lg: 12,
+                        xs: 12,
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                        Why Done
+                      </Typography>
+                      {selectedService.whyDone.map((item, index) => (
+                        <Typography key={index} variant="subtitle2">
+                          {item.text}
+                        </Typography>
+                      ))}
+                    </Grid>
+
+                    <Grid
+                      mt={4}
+                      size={{
+                        lg: 12,
+                        xs: 12,
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                        FAQs
+                      </Typography>
+                      {selectedService.faqs.map((item, index) => (
+                        <div key={index}>
+                          <Typography variant="subtitle2">{item.question}</Typography>
+                          <Typography variant="subtitle1" color="text.secondary" mb={0.8}>
+                            {item.answer}
+                          </Typography>
+                        </div>
+                      ))}
+                    </Grid>
+                  </Grid>
+                </Box>
+
+                <Divider />
+                <Box p={3} gap={1} display="flex">
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    size="small"
+                    onClick={handleEditClick}
+                  >
+                    Edit
+                  </Button>
+                  <Button
+                    color="error"
+                    variant="contained"
+                    size="small"
+                    onClick={() => deleteContact(selectedService._id)}
+                  >
+                    Delete
+                  </Button>
+                </Box>
+              </Box>
+            ) : (
+              <>
+                <BlankCard sx={{ p: 0 }}>
+                  <Scrollbar sx={{ height: { lg: 'calc(100vh - 360px)', md: '100vh' } }}>
+                    <Box pt={1}>
+                      <Grid container spacing={2} px={3} py={1.5}>
+                        <Grid
+                          py={1.5}
+                          size={{
+                            lg: 6,
+                            xs: 12,
+                          }}
+                        >
+                          <Avatar
+                            variant="rounded"
+                            alt={selectedService.image}
+                            src={selectedService.image.url}
+                            sx={{
+                              width: '100%',
+                              height: 220,
+                              borderRadius: 2,
+                              objectFit: 'cover',
+                            }}
+                          />
+                        </Grid>
+                        <Grid
+                          py={1.5}
+                          size={{
+                            lg: 6,
+                            xs: 12,
+                          }}
+                        >
+                          <Avatar
+                            variant="rounded"
+                            alt={selectedService.bgImage}
+                            src={selectedService.bgImage.url}
+                            sx={{
+                              width: '100%',
+                              height: 220,
+                              borderRadius: 2,
+                              objectFit: 'cover',
+                            }}
+                          />
+                        </Grid>
+                      </Grid>
+
+                      <Box px={3} py={1.5}>
+                        <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
+                          {selectedService.name}
+                        </Typography>
+                        <TextField
+                          // id={selectedService.name}
+                          size="small"
+                          fullWidth
+                          // type={data.type}
+                          // name={data.alias}
+                          value={selectedService.name}
+                          onChange={handleInputChange}
+                        />
+                      </Box>
+                      <Box px={3} py={1.5}>
+                        <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
+                          Description
+                        </Typography>
+                        <TextField
+                          // id={selectedService.name}
+                          size="small"
+                          fullWidth
+                          multiline
+                          rows={6}
+                          // type={data.type}
+                          // name={data.alias}
+                          value={selectedService.description}
+                          onChange={handleInputChange}
+                        />
+                      </Box>
+
+                      <Box px={3} py={1.5}>
+                        <Typography variant="subtitle1" fontWeight={600} mb={0.5}>
+                          Overview
+                        </Typography>
+                        <Stack spacing={1}>
+                          {selectedService.overview.map((item, index) => (
+                            <TextField
+                              key={index}
+                              // id={selectedService.name}
+                              size="small"
+                              fullWidth
+                              multiline
+                              rows={6}
+                              // type={data.type}
+                              // name={data.alias}
+                              value={item.paragraph}
+                              onChange={handleInputChange}
+                            />
+                          ))}
+                        </Stack>
+                      </Box>
+
+                      <Box p={3}>
+                        <Button color="primary" variant="contained" onClick={handleSaveClick}>
+                          Save Contact
+                        </Button>
+                      </Box>
+                    </Box>
+                  </Scrollbar>
+                </BlankCard>
+              </>
+            )}
+          </Box>
+        </>
+      ) : (
+        <Box p={3} height="50vh" display={'flex'} justifyContent="center" alignItems={'center'}>
+          {/* If no Service  */}
+          <Box>
+            <Typography variant="h4">Please Select a Service</Typography>
+            <br />
+            <img src={emailIcon} alt={emailIcon} width={'250px'} />
+          </Box>
         </Box>
-      </>
-    ) : (
-      <Box p={3} height="50vh" display={'flex'} justifyContent="center" alignItems={'center'}>
-        {/* ------------------------------------------- */}
-        {/* If no Contact  */}
-        {/* ------------------------------------------- */}
-        <Box>
-          <Typography variant="h4">Please Select a Contact</Typography>
-          <br />
-          <img src={emailIcon} alt={emailIcon} width={'250px'} />
-        </Box>
-      </Box>
-    )}
-  </>);
+      )}
+    </>
+  );
 };
 
 export default ContactDetails;
