@@ -108,12 +108,21 @@ export const createService = async (req, res) => {
 
     const parsedOverview = safeJSON(overview);
 
+    if (!Array.isArray(parsedOverview)) {
+      throw new Error("Overview must be an array");
+    }
+
     if (parsedOverview.length > 4) {
       return res.status(400).json({
         success: false,
         message: "Maximum 4 overview paragraphs allowed",
       });
     }
+
+    // CONVERT STRINGS → OBJECTS
+    const formattedOverview = parsedOverview.map((item) => ({
+      paragraph: item,
+    }));
 
     const imageData = await uploadImage(image, "services");
     uploadedCloudinaryIds.push(imageData.publicId);
@@ -124,7 +133,7 @@ export const createService = async (req, res) => {
     const service = await serviceModel.create({
       name,
       description,
-      overview: parsedOverview,
+      overview: formattedOverview,
       image: imageData,
       bgImage: bgImageData,
     });
@@ -253,7 +262,23 @@ export const updateService = async (req, res) => {
     }
 
     if (description !== undefined) service.description = description;
-    if (overview !== undefined) service.overview = safeJSON(overview);
+    // if (overview !== undefined) service.overview = safeJSON(overview);
+    if (overview !== undefined) {
+      const parsedOverview = safeJSON(overview)
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      if (parsedOverview.length > 4) {
+        return res.status(400).json({
+          success: false,
+          message: "Maximum 4 overview paragraphs allowed",
+        });
+      }
+
+      service.overview = parsedOverview.map((item) => ({
+        paragraph: item,
+      }));
+    }
 
     const image = req.files?.image?.[0];
     const bgImage = req.files?.bgImage?.[0];

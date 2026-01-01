@@ -12,10 +12,11 @@ import {
   Stack,
 } from '@mui/material';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import { MyContext } from '../../../context/MyContext';
 
-const ServiceAdd = () => {
-  const { backendUrl, token } = useContext(MyContext);
+const SubServiceAdd = () => {
+  const { backendUrl, token, fetchSubServiceList, serviceList } = useContext(MyContext);
   const [modal, setModal] = useState(false);
 
   const toggle = () => setModal(!modal);
@@ -24,6 +25,8 @@ const ServiceAdd = () => {
     name: '',
     description: '',
     overview: '',
+    isSurgical: false,
+    mainService: '',
   });
 
   const [image, setImage] = useState(null);
@@ -37,27 +40,41 @@ const ServiceAdd = () => {
       .map((item) => item.trim())
       .filter(Boolean);
 
+    if (overviewArray.length > 4) {
+      alert('Maximum 4 overview paragraphs allowed');
+      return;
+    }
+
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('description', values.description);
     formData.append('overview', JSON.stringify(overviewArray));
+    formData.append('isSurgical', values.isSurgical);
+    formData.append('mainService', values.mainService);
     formData.append('image', image);
     formData.append('bgImage', bgImage);
 
     try {
-      await axios.post(`${backendUrl}/api/service/create`, formData, {
+      const response = await axios.post(`${backendUrl}/api/subservice/create`, formData, {
         headers: {
-          'Content-Type': 'multipart/form-data',
           Authorization: `Bearer ${token}`,
         },
       });
-
+      toast.success(response.data.message || 'Subservice created successfully');
       toggle();
-      setValues({ name: '', description: '', overview: '' });
+      fetchSubServiceList();
+      setValues({
+        name: '',
+        description: '',
+        overview: '',
+        isSurgical: false,
+        mainService: '',
+      });
       setImage(null);
       setBgImage(null);
     } catch (error) {
       console.error(error.response?.data || error.message);
+      toast.error(error.response?.data?.message || error.message);
     }
   };
 
@@ -65,16 +82,16 @@ const ServiceAdd = () => {
     <>
       <Box p={2}>
         <Button fullWidth variant="contained" onClick={toggle}>
-          Add New Service
+          Add New Subservice
         </Button>
       </Box>
 
       <Dialog open={modal} onClose={toggle} maxWidth="sm" fullWidth>
-        <DialogTitle>Add New Service</DialogTitle>
+        <DialogTitle>Add New Subservice</DialogTitle>
 
         <DialogContent>
           <DialogContentText>
-            Fill all fields. Overview supports max 4 points (one per line).
+            Fill all fields. Overview supports max 4 paragraphs.
           </DialogContentText>
 
           <Box mt={3}>
@@ -82,7 +99,7 @@ const ServiceAdd = () => {
               <Stack container spacing={3}>
                 {/* Service Name */}
                 <Box item xs={12}>
-                  <FormLabel>Service Name</FormLabel>
+                  <FormLabel>Subservice Name</FormLabel>
                   <TextField
                     size="small"
                     fullWidth
@@ -90,6 +107,43 @@ const ServiceAdd = () => {
                     onChange={(e) => setValues({ ...values, name: e.target.value })}
                   />
                 </Box>
+
+                {/* Main Service Id */}
+                <FormLabel>Main Service</FormLabel>
+                <TextField
+                  select
+                  size="small"
+                  fullWidth
+                  value={values.mainService}
+                  onChange={(e) => setValues({ ...values, mainService: e.target.value })}
+                  SelectProps={{ native: true }}
+                >
+                  <option value="">Select Service</option>
+                  {serviceList.map((service) => (
+                    <option key={service._id} value={service._id}>
+                      {service.name}
+                    </option>
+                  ))}
+                </TextField>
+
+                {/* Is Surgical */}
+                <FormLabel>Is Surgical?</FormLabel>
+                <TextField
+                  select
+                  size="small"
+                  fullWidth
+                  value={values.isSurgical}
+                  onChange={(e) =>
+                    setValues({
+                      ...values,
+                      isSurgical: e.target.value === 'true',
+                    })
+                  }
+                  SelectProps={{ native: true }}
+                >
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </TextField>
 
                 {/* Description */}
                 <Box>
@@ -106,7 +160,7 @@ const ServiceAdd = () => {
 
                 {/* Overview */}
                 <Box item xs={12}>
-                  <FormLabel>Overview (one point per line, max 4)</FormLabel>
+                  <FormLabel>Overview Paragraphs</FormLabel>
                   <TextField
                     size="small"
                     multiline
@@ -118,23 +172,21 @@ const ServiceAdd = () => {
                 </Box>
 
                 {/* Main Image */}
-                <Box item xs={12}>
+                <Box>
                   <FormLabel>Main Image</FormLabel>
-                  <TextField
+                  <input
                     type="file"
-                    fullWidth
-                    inputProps={{ accept: 'image/*' }}
+                    accept="image/*"
                     onChange={(e) => setImage(e.target.files[0])}
                   />
                 </Box>
 
                 {/* Background Image */}
-                <Box item xs={12}>
+                <Box>
                   <FormLabel>Background Image</FormLabel>
-                  <TextField
+                  <input
                     type="file"
-                    fullWidth
-                    inputProps={{ accept: 'image/*' }}
+                    accept="image/*"
                     onChange={(e) => setBgImage(e.target.files[0])}
                   />
                 </Box>
@@ -146,7 +198,12 @@ const ServiceAdd = () => {
                     variant="contained"
                     sx={{ mr: 1 }}
                     disabled={
-                      !values.name || !values.description || !values.overview || !image || !bgImage
+                      !values.name ||
+                      !values.description ||
+                      !values.overview ||
+                      !values.mainService ||
+                      !image ||
+                      !bgImage
                     }
                   >
                     Submit
@@ -164,4 +221,4 @@ const ServiceAdd = () => {
   );
 };
 
-export default ServiceAdd;
+export default SubServiceAdd;

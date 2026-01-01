@@ -55,12 +55,20 @@ export const createSubservice = async (req, res) => {
 
     const parsedOverview = safeJSON(overview);
 
+    if (!Array.isArray(parsedOverview)) {
+      throw new Error("Overview must be an array");
+    }
+
     if (parsedOverview.length > 4) {
       return res.status(400).json({
         success: false,
         message: "Maximum 4 overview paragraphs allowed",
       });
     }
+
+    const formattedOverview = parsedOverview.map((item) => ({
+      paragraph: item,
+    }));
 
     const imageData = await uploadImage(image, "services");
     uploadedCloudinaryIds.push(imageData.publicId);
@@ -71,7 +79,7 @@ export const createSubservice = async (req, res) => {
     const subservice = await subserviceModel.create({
       name,
       description,
-      overview: parsedOverview,
+      overview: formattedOverview,
       isSurgical,
       mainService,
       image: imageData,
@@ -196,7 +204,7 @@ export const updateSubservice = async (req, res) => {
       });
     }
 
-    const { name, description, overview } = req.body;
+    const { name, description, overview, isSurgical, mainService } = req.body;
 
     if (name && name !== subservice.name) {
       const exists = await subserviceModel.findOne({ name });
@@ -206,11 +214,59 @@ export const updateSubservice = async (req, res) => {
           message: "Subservice name already exists",
         });
       }
-      subservice.name = name;
+      subservice.name = name.trim();
     }
 
-    if (description !== undefined) subservice.description = description;
-    if (overview !== undefined) subservice.overview = safeJSON(overview);
+    if (description !== undefined) {
+      subservice.description = description.trim();
+    }
+
+    if (overview !== undefined) {
+      const parsedOverview = safeJSON(overview)
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      if (parsedOverview.length === 0) {
+        return res.status(400).json({
+          success: false,
+          message: "At least one overview paragraph is required",
+        });
+      }
+
+      if (parsedOverview.length > 4) {
+        return res.status(400).json({
+          success: false,
+          message: "Maximum 4 overview paragraphs allowed",
+        });
+      }
+
+      subservice.overview = parsedOverview.map((item) => ({
+        paragraph: item,
+      }));
+    }
+
+    if (isSurgical !== undefined) {
+      subservice.isSurgical = isSurgical === "true" || isSurgical === true;
+    }
+
+    if (mainService !== undefined) {
+      if (!mongoose.Types.ObjectId.isValid(mainService)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid main service ID",
+        });
+      }
+
+      const existsMain = await serviceModel.findById(mainService);
+      if (!existsMain) {
+        return res.status(404).json({
+          success: false,
+          message: "Main service not found",
+        });
+      }
+
+      subservice.mainService = mainService;
+    }
 
     const image = req.files?.image?.[0];
     const bgImage = req.files?.bgImage?.[0];

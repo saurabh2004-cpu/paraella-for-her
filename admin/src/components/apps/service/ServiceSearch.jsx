@@ -19,7 +19,7 @@ const useDebounce = (value, delay = 300) => {
   return debouncedValue;
 };
 
-const ContactSearch = ({ onClick }) => {
+const ServiceSearch = ({ onClick }) => {
   const [search, setSearch] = useState('');
   const { serviceList, setFilteredServiceList } = useContext(MyContext);
   const debouncedSearch = useDebounce(search, 300);
@@ -51,10 +51,8 @@ const ContactSearch = ({ onClick }) => {
         id="outlined-basic"
         fullWidth
         size="small"
-        // value={searchTerm}
         placeholder="Search Contacts"
         variant="outlined"
-        // onChange={handleSearchChange}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         slotProps={{
@@ -71,4 +69,4 @@ const ContactSearch = ({ onClick }) => {
   );
 };
 
-export default ContactSearch;
+export default ServiceSearch;

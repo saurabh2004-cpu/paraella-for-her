@@ -16,13 +16,10 @@ import {
 import { IconStar, IconTrash } from '@tabler/icons-react';
 import { CustomizerContext } from 'src/context/CustomizerContext';
 
-const ContactListItem = ({
-  onContactClick,
-  onStarredClick,
-  onDeleteClick,
+const SubServiceListItem = ({
+  onSubServiceClick,
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
-  _id,
   name,
   image,
   description,
@@ -39,7 +36,7 @@ const ContactListItem = ({
   const warningColor = theme.palette.warning.main;
 
   return (
-    <ListItemButton sx={{ mb: 1 }} selected={active} onClick={onContactClick}>
+    <ListItemButton sx={{ mb: 1 }} selected={active} onClick={onSubServiceClick}>
       <ListItemAvatar>
         <Avatar alt={image} src={image.url} />
       </ListItemAvatar>
@@ -49,15 +46,12 @@ const ContactListItem = ({
             <Typography variant="subtitle1" noWrap fontWeight={600} sx={{ maxWidth: '150px' }}>
               {name}
             </Typography>
-            {/* <Typography variant="body2" color="text.secondary" noWrap>
-              {description}
-            </Typography> */}
             <Typography
               variant="body2"
               color="text.secondary"
               sx={{
                 display: '-webkit-box',
-                WebkitLineClamp: 2, // number of lines
+                WebkitLineClamp: 2,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
               }}
@@ -65,27 +59,10 @@ const ContactListItem = ({
               {description}
             </Typography>
           </Box>
-          {/* <IconStar
-            onClick={(event) => {
-              event.stopPropagation();
-              onStarredClick();
-            }}
-            size="16"
-            stroke={1.5}
-            style={{ fill: starred ? warningColor : '', stroke: starred ? warningColor : '' }}
-          /> */}
-          <IconTrash
-            onClick={(event) => {
-              event.stopPropagation();
-              onDeleteClick();
-            }}
-            size="16"
-            stroke={1.5}
-          />
         </Stack>
       </ListItemText>
     </ListItemButton>
   );
 };
 
-export default ContactListItem;
+export default SubServiceListItem;
