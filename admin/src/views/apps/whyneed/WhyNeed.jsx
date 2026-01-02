@@ -7,20 +7,20 @@ import PageContainer from '../../../components/container/PageContainer';
 import Breadcrumb from '../../../layouts/full/shared/breadcrumb/Breadcrumb';
 import AppCard from '../../../components/shared/AppCard';
 
-import ServiceAdd from '../../../components/apps/service/ServiceAdd';
-import ServiceSearch from '../../../components/apps/service/ServiceSearch';
-import ServiceList from '../../../components/apps/service/ServiceList';
-import ServiceDetails from '../../../components/apps/service/ServiceDetails';
+import WhyNeedAdd from '../../../components/apps/whyneed/WhyNeedAdd';
+import WhyNeedSearch from '../../../components/apps/whyneed/WhyNeedSearch';
+import WhyNeedList from '../../../components/apps/whyneed/WhyNeedList';
+import WhyNeedDetails from '../../../components/apps/whyneed/WhyNeedDetails';
 import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const WhyNeed = () => {
-  const { fetchServiceList } = useContext(MyContext);
+  const { fetchAllService } = useContext(MyContext);
 
   useEffect(() => {
-    fetchServiceList();
+    fetchAllService();
   }, []);
 
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
@@ -50,9 +50,9 @@ const WhyNeed = () => {
             flexShrink: 0,
           }}
         >
-          <ServiceAdd />
-          <ServiceSearch onClick={() => setLeftSidebarOpen(true)} />
-          <ServiceList showrightSidebar={() => setRightSidebarOpen(true)} />
+          <WhyNeedAdd />
+          <WhyNeedSearch onClick={() => setLeftSidebarOpen(true)} />
+          <WhyNeedList showrightSidebar={() => setRightSidebarOpen(true)} />
         </Box>
 
         {/* Right part */}
@@ -84,7 +84,7 @@ const WhyNeed = () => {
               </Button>
             </Box>
           )}
-          <ServiceDetails />
+          <WhyNeedDetails />
         </Drawer>
       </AppCard>
     </PageContainer>

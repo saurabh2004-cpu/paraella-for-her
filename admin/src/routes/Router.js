@@ -15,6 +15,8 @@ const ModernDash = Loadable(lazy(() => import('../views/dashboard/Modern')));
 const Service = Loadable(lazy(() => import('../views/apps/service/Service')));
 const SubService = Loadable(lazy(() => import('../views/apps/subservice/SubService')));
 const WhyNeed = Loadable(lazy(() => import('../views/apps/whyneed/WhyNeed')));
+const WhyDone = Loadable(lazy(() => import('../views/apps/whydone/WhyDone')));
+const Faqs = Loadable(lazy(() => import('../views/apps/faqs/Faqs')));
 
 // authentication
 const Login = Loadable(lazy(() => import('../views/authentication/auth1/Login')));
@@ -34,6 +36,8 @@ const Router = [
       { path: '/apps/service', element: <Service /> },
       { path: '/apps/subservice', element: <SubService /> },
       { path: '/apps/whyneed', element: <WhyNeed /> },
+      { path: '/apps/whydone', element: <WhyDone /> },
+      { path: '/apps/faqs', element: <Faqs /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],
   },
