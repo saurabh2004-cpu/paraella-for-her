@@ -19,10 +19,27 @@ const WhyDoneAdd = () => {
   const { backendUrl, token, allserviceList, fetchWhyDone } = useContext(MyContext);
   const [serviceId, setServiceId] = useState('');
   const [points, setPoints] = useState('');
-  const [image, setImage] = useState(null);
   const [modal, setModal] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const toggle = () => setModal(!modal);
+
+  const handlePointsChange = (e) => {
+    const value = e.target.value;
+    const lines = value.split('\n').filter(Boolean);
+
+    if (lines.length > 10) {
+      toast.error('Maximum 10 points allowed');
+      return;
+    }
+
+    setPoints(value);
+  };
+
+  const resetForm = () => {
+    setServiceId('');
+    setPoints('');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,7 +54,7 @@ const WhyDoneAdd = () => {
       .map((p) => p.trim())
       .filter(Boolean);
 
-    if (whyDoneArray.length === 0) {
+    if (!whyDoneArray.length) {
       toast.error('At least one point is required');
       return;
     }
@@ -50,20 +67,27 @@ const WhyDoneAdd = () => {
     const fd = new FormData();
     fd.append('serviceId', serviceId);
     fd.append('whyDone', JSON.stringify(whyDoneArray));
-    if (image) fd.append('needImage', image);
 
     try {
-      const response = await axios.post(`${backendUrl}/api/whydone/add`, fd, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      setLoading(true);
+      const response = await axios.post(
+        `${backendUrl}/api/whydone/add`,
+        {
+          serviceId,
+          whyDone: whyDoneArray,
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
       await fetchWhyDone(serviceId);
-      toast.success(response.data.message);
-      setServiceId('');
-      setPoints('');
-      setImage(null);
+      toast.success(response.data.message || 'Why Done points added');
+      resetForm();
       toggle();
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -115,32 +139,18 @@ const WhyDoneAdd = () => {
                     fullWidth
                     size="small"
                     value={points}
-                    onChange={(e) => setPoints(e.target.value)}
+                    onChange={handlePointsChange}
                     placeholder="One point per line"
-                  />
-                </Box>
-
-                {/* Image */}
-                <Box>
-                  <FormLabel>Need Image (optional) </FormLabel>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setImage(e.target.files[0])}
+                    helperText={`${points.split('\n').filter(Boolean).length}/10 points`}
                   />
                 </Box>
 
                 {/* Buttons */}
-                <Box item xs={12}>
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    sx={{ mr: 1 }}
-                    disabled={!serviceId || !points}
-                  >
-                    Submit
+                <Box>
+                  <Button type="submit" variant="contained" sx={{ mr: 1 }} disabled={loading}>
+                    {loading ? 'Submitting...' : 'Submit'}
                   </Button>
-                  <Button variant="contained" color="error" onClick={toggle}>
+                  <Button variant="contained" color="error" onClick={toggle} disabled={loading}>
                     Cancel
                   </Button>
                 </Box>

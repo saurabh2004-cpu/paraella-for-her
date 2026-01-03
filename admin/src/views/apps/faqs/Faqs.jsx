@@ -7,10 +7,10 @@ import PageContainer from '../../../components/container/PageContainer';
 import Breadcrumb from '../../../layouts/full/shared/breadcrumb/Breadcrumb';
 import AppCard from '../../../components/shared/AppCard';
 
-import WhyDoneAdd from '../../../components/apps/whydone/WhyDoneAdd';
-import WhyDoneSearch from '../../../components/apps/whydone/WhyDoneSearch';
-import WhyDoneList from '../../../components/apps/whydone/WhyDoneList';
-import WhyDoneDetails from '../../../components/apps/whydone/WhyDoneDetails';
+import FaqsAdd from '../../../components/apps/faqs/FaqsAdd';
+import FaqsSearch from '../../../components/apps/faqs/FaqsSearch';
+import FaqsList from '../../../components/apps/faqs/FaqsList';
+import FaqsDetails from '../../../components/apps/faqs/FaqsDetails';
 import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
@@ -34,7 +34,7 @@ const Faqs = () => {
       title: 'Home',
     },
     {
-      title: 'Service',
+      title: 'Faqs',
     },
   ];
 
@@ -50,9 +50,9 @@ const Faqs = () => {
             flexShrink: 0,
           }}
         >
-          <WhyDoneAdd />
-          <WhyDoneSearch onClick={() => setLeftSidebarOpen(true)} />
-          <WhyDoneList showrightSidebar={() => setRightSidebarOpen(true)} />
+          <FaqsAdd />
+          <FaqsSearch onClick={() => setLeftSidebarOpen(true)} />
+          <FaqsList showrightSidebar={() => setRightSidebarOpen(true)} />
         </Box>
 
         {/* Right part */}
@@ -84,7 +84,7 @@ const Faqs = () => {
               </Button>
             </Box>
           )}
-          <WhyDoneDetails />
+          <FaqsDetails />
         </Drawer>
       </AppCard>
     </PageContainer>

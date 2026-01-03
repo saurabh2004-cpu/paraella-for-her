@@ -33,6 +33,29 @@ export const MyContextProvider = ({ children }) => {
   });
   const [selectedWhyDone, setSelectedWhyDone] = useState(null);
 
+  const [faqDetails, setFaqDetails] = useState({
+    type: null,
+    faqs: [],
+    serviceId: null,
+  });
+
+  const [selectedFaqs, setSelectedFaqs] = useState(null);
+
+  const [podcastList, setPodcastList] = useState([]);
+  const [filteredPodcastList, setFilteredPodcastList] = useState([]);
+  const [selectedPodcast, setSelectedPodcast] = useState(null);
+  const [podcastDetails, setPodcastDetails] = useState(null);
+
+  const [testimonialList, setTestimonialList] = useState([]);
+  const [filteredTestimonialList, setFilteredTestimonialList] = useState([]);
+  const [selectedTestimonial, setSelectedTestimonial] = useState(null);
+  const [testimonialDetails, setTestimonialDetails] = useState(null);
+
+  const [formList, setFormList] = useState([]);
+  const [filteredFormList, setFilteredFormList] = useState([]);
+  const [selectedForm, setSelectedForm] = useState(null);
+  const [formDetails, setFormDetails] = useState(null);
+
   const [token, setToken] = useState(
     localStorage.getItem('token') ? localStorage.getItem('token') : '',
   );
@@ -240,6 +263,218 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
+  // Function to select a all service
+  const selectAllService3 = (service) => {
+    if (!service?._id) return;
+    setSelectedAllService(service);
+    fetchFaqs(service._id);
+  };
+
+  // Fetch faqs
+  const fetchFaqs = async (serviceId) => {
+    try {
+      const res = await axios.get(`${backendUrl}/api/faqs/all/${serviceId}`);
+      if (res.data.success) {
+        setFaqDetails({
+          type: res.data.type,
+          faqs: res.data.faqs || [],
+          serviceId,
+        });
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message);
+    }
+  };
+
+  // Fetch podcast list
+  const fetchPodcastList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/podcast/all`);
+      if (response.data.success) {
+        const podcast = response.data.podcast;
+        setPodcastList(podcast);
+        setFilteredPodcastList(podcast);
+        console.log(podcast);
+        // Auto select first podcast
+        if (podcast.length > 0) {
+          selectPodcast(podcast[0]);
+        }
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Fetch podcast details
+  const fetchPodcastDetails = async (podcastId) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/podcast/${podcastId}`);
+      if (response.data.success) {
+        setPodcastDetails(response.data.podcast);
+        console.log(podcastDetails);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Select podcast
+  const selectPodcast = (podcast) => {
+    if (!podcast?._id) return;
+    setSelectedPodcast(podcast);
+    fetchPodcastDetails(podcast._id);
+  };
+
+  // Delete a podcast
+  const deletePodcast = async (podcastId) => {
+    if (!podcastId) return;
+    try {
+      const response = await axios.delete(`${backendUrl}/api/podcast/${podcastId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success) {
+        toast.success(response.data.message || 'Podcast deleted successfully');
+        setSelectedPodcast(null);
+        setPodcastDetails(null);
+        await fetchPodcastList();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Fetch testimonial list
+  const fetchTestimonialList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/testimonial/all`);
+      if (response.data.success) {
+        const testimonial = response.data.testimonial;
+        setTestimonialList(testimonial);
+        setFilteredTestimonialList(testimonial);
+        console.log(testimonial);
+        // Auto select first podcast
+        if (testimonial.length > 0) {
+          selectTestimonial(testimonial[0]);
+        }
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Fetch testimonial details
+  const fetchTestimonialDetails = async (testimonialId) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/testimonial/${testimonialId}`);
+      if (response.data.success) {
+        setTestimonialDetails(response.data.testimonial);
+        console.log(testimonialDetails);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Select testimonial
+  const selectTestimonial = (testimonial) => {
+    if (!testimonial?._id) return;
+    setSelectedTestimonial(testimonial);
+    fetchTestimonialDetails(testimonial._id);
+  };
+
+  // Delete a testimonial
+  const deleteTestimonial = async (testimonialId) => {
+    if (!testimonialId) return;
+    try {
+      const response = await axios.delete(`${backendUrl}/api/testimonial/${testimonialId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success) {
+        toast.success(response.data.message || 'Testimonial deleted successfully');
+        setSelectedTestimonial(null);
+        setTestimonialDetails(null);
+        await fetchTestimonialList();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Fetch form list
+  const fetchFormList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/form/all`);
+      if (response.data.success) {
+        const form = response.data.forms;
+        setFormList(form);
+        setFilteredFormList(form);
+        console.log(form);
+        // Auto select first podcast
+        if (form.length > 0) {
+          selectForm(form[0]);
+        }
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Fetch form details
+  const fetchFormDetails = async (formId) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/form/${formId}`);
+      if (response.data.success) {
+        setFormDetails(response.data.form);
+        console.log(formDetails);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Select form
+  const selectForm = (form) => {
+    if (!form?._id) return;
+    setSelectedForm(form);
+    fetchFormDetails(form._id);
+  };
+
+  // Delete a form
+  const deleteForm = async (formId) => {
+    if (!formId) return;
+    try {
+      const response = await axios.delete(`${backendUrl}/api/form/${formId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success) {
+        toast.success(response.data.message || 'Form deleted successfully');
+        setSelectedForm(null);
+        setFormDetails(null);
+        await fetchFormList();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
   const value = {
     backendUrl,
     token,
@@ -284,6 +519,45 @@ export const MyContextProvider = ({ children }) => {
     setSelectedWhyDone,
     fetchWhyDone,
     whyDoneDetails,
+
+    selectAllService3,
+    selectedFaqs,
+    setSelectedFaqs,
+    faqDetails,
+    fetchFaqs,
+
+    podcastList,
+    filteredPodcastList,
+    setFilteredPodcastList,
+    fetchPodcastList,
+    selectedPodcast,
+    setSelectedPodcast,
+    selectPodcast,
+    fetchPodcastDetails,
+    podcastDetails,
+    deletePodcast,
+
+    testimonialList,
+    filteredTestimonialList,
+    setFilteredTestimonialList,
+    selectedTestimonial,
+    setSelectedTestimonial,
+    testimonialDetails,
+    fetchTestimonialList,
+    fetchTestimonialDetails,
+    selectTestimonial,
+    deleteTestimonial,
+
+    formList,
+    filteredFormList,
+    setFilteredFormList,
+    selectedForm,
+    setSelectedForm,
+    formDetails,
+    fetchFormList,
+    fetchFormDetails,
+    selectForm,
+    deleteForm,
   };
 
   return <MyContext.Provider value={value}>{children}</MyContext.Provider>;

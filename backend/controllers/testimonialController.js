@@ -4,6 +4,57 @@ import testimonialModel from "../models/testimonialModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
 
 // Create testimonial
+// export const createTestimonial = async (req, res) => {
+//   const uploadedCloudinaryIds = [];
+
+//   try {
+//     const { content, name, location } = req.body;
+//     const image = req.files?.image?.[0];
+
+//     if (!name || !content || !location) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "All required fields must be provided!",
+//       });
+//     }
+
+//     const exists = await testimonialModel.findOne({ content: content.trim() });
+//     if (exists) {
+//       return res.status(409).json({
+//         success: false,
+//         message: `This testimonial already exists!`,
+//       });
+//     }
+
+//     const imageData = await uploadImage(image, "testimonial");
+//     uploadedCloudinaryIds.push(imageData.publicId);
+
+//     const testimonial = await testimonialModel.create({
+//       content: content.trim(),
+//       name: name.trim(),
+//       location: location.trim(),
+//       image: imageData,
+//     });
+
+//     return res.status(201).json({
+//       success: true,
+//       message: "Testimonial created successfully",
+//       testimonial,
+//     });
+//   } catch (error) {
+//     console.error("Create testimonial error:", error.message);
+
+//     // Rollback Cloudinary uploads
+//     for (const publicId of uploadedCloudinaryIds) {
+//       await cloudinary.uploader.destroy(publicId);
+//     }
+
+//     return res.status(500).json({
+//       success: false,
+//       message: error.message,
+//     });
+//   }
+// };
 export const createTestimonial = async (req, res) => {
   const uploadedCloudinaryIds = [];
 
@@ -26,8 +77,12 @@ export const createTestimonial = async (req, res) => {
       });
     }
 
-    const imageData = await uploadImage(image, "testimonial");
-    uploadedCloudinaryIds.push(imageData.publicId);
+    let imageData = null;
+
+    if (image) {
+      imageData = await uploadImage(image, "testimonial");
+      uploadedCloudinaryIds.push(imageData.publicId);
+    }
 
     const testimonial = await testimonialModel.create({
       content: content.trim(),
@@ -109,6 +164,65 @@ export const getTestimonial = async (req, res) => {
 };
 
 // Update a testimonial
+// export const updateTestimonial = async (req, res) => {
+//   try {
+//     const { testimonialId } = req.params;
+
+//     if (!mongoose.Types.ObjectId.isValid(testimonialId)) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Invalid testimonial ID",
+//       });
+//     }
+
+//     const testimonial = await testimonialModel.findById(testimonialId);
+//     if (!testimonial) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Testimonial not found",
+//       });
+//     }
+
+//     const { name, content, location } = req.body;
+
+//     if (content && content !== testimonial.content) {
+//       const exists = await testimonialModel.findOne({
+//         content: content.trim(),
+//       });
+//       if (exists) {
+//         return res.status(409).json({
+//           success: false,
+//           message: "Testimonial content already exists",
+//         });
+//       }
+//       testimonial.content = content;
+//     }
+
+//     if (name !== undefined) testimonial.name = name;
+//     if (location !== undefined) testimonial.location = location;
+
+//     const image = req.files?.image?.[0];
+
+//     if (image) {
+//       await cloudinary.uploader.destroy(testimonial.image.publicId);
+//       testimonial.image = await uploadImage(image, "testimonial");
+//     }
+
+//     const updatedTestimonial = await testimonial.save();
+
+//     return res.status(200).json({
+//       success: true,
+//       message: "Testimonial updated successfully",
+//       service: updatedTestimonial,
+//     });
+//   } catch (error) {
+//     console.error("Update testimonial error:", error);
+//     res.status(500).json({
+//       success: false,
+//       message: error.message,
+//     });
+//   }
+// };
 export const updateTestimonial = async (req, res) => {
   try {
     const { testimonialId } = req.params;
@@ -130,27 +244,34 @@ export const updateTestimonial = async (req, res) => {
 
     const { name, content, location } = req.body;
 
-    if (content && content !== testimonial.content) {
+    if (content && content.trim() !== testimonial.content) {
       const exists = await testimonialModel.findOne({
         content: content.trim(),
+        _id: { $ne: testimonialId },
       });
+
       if (exists) {
         return res.status(409).json({
           success: false,
           message: "Testimonial content already exists",
         });
       }
-      testimonial.content = content;
+
+      testimonial.content = content.trim();
     }
 
-    if (name !== undefined) testimonial.name = name;
-    if (location !== undefined) testimonial.location = location;
+    if (name !== undefined) testimonial.name = name.trim();
+    if (location !== undefined) testimonial.location = location.trim();
 
     const image = req.files?.image?.[0];
 
     if (image) {
-      await cloudinary.uploader.destroy(testimonial.image.publicId);
-      testimonial.image = await uploadImage(image, "testimonial");
+      if (testimonial.image?.publicId) {
+        await cloudinary.uploader.destroy(testimonial.image.publicId);
+      }
+
+      const imageData = await uploadImage(image, "testimonial");
+      testimonial.image = imageData;
     }
 
     const updatedTestimonial = await testimonial.save();
@@ -158,11 +279,11 @@ export const updateTestimonial = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Testimonial updated successfully",
-      service: updatedTestimonial,
+      testimonial: updatedTestimonial,
     });
   } catch (error) {
-    console.error("Update testimonial error:", error);
-    res.status(500).json({
+    console.error("Update testimonial error:", error.message);
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -189,8 +310,9 @@ export const deleteTestimonial = async (req, res) => {
       });
     }
 
-    // Delete images from Cloudinary
-    await cloudinary.uploader.destroy(testimonial.image.publicId);
+    if (testimonial.image?.publicId) {
+      await cloudinary.uploader.destroy(testimonial.image.publicId);
+    }
 
     await testimonial.deleteOne();
 

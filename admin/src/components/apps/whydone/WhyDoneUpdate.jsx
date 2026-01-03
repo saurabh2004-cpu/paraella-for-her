@@ -10,29 +10,19 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
   const { backendUrl, token, selectedAllService, whyDoneDetails } = useContext(MyContext);
 
   const [points, setPoints] = useState([]);
-  const [initialPoints, setInitialPoints] = useState([]);
   const [deletedIds, setDeletedIds] = useState([]);
-  const [image, setImage] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   // Init data
-  // useEffect(() => {
-  //   if (selectedAllService?.whyNeeded) {
-  //     const mapped = selectedAllService.whyNeeded.map((w) => ({
-  //       _id: w._id,
-  //       text: w.text,
-  //     }));
-  //     setPoints(mapped);
-  //     setInitialPoints(mapped);
-  //   }
-  // }, [selectedAllService]);
   useEffect(() => {
-    if (whyDoneDetails?.whyDone) {
-      const mapped = whyDoneDetails.whyDone.map((w) => ({
-        _id: w._id,
-        text: w.text,
-      }));
-      setPoints(mapped);
-      setInitialPoints(mapped);
+    if (whyDoneDetails?.whyDone?.length) {
+      setPoints(
+        whyDoneDetails.whyDone.map((w) => ({
+          _id: w._id,
+          text: w.text,
+        })),
+      );
+      setDeletedIds([]);
     }
   }, [whyDoneDetails]);
 
@@ -56,28 +46,41 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
 
   const handleSave = async () => {
     try {
+      const cleanedPoints = points
+        .map((p) => ({
+          _id: p._id,
+          text: p.text.trim(),
+        }))
+        .filter((p) => p.text);
+
+      if (!cleanedPoints.length && !deletedIds.length) {
+        return toast.error('Nothing to update');
+      }
+
       const fd = new FormData();
-
-      fd.append(
-        'points',
-        JSON.stringify(
-          points.filter((p) => p.text.trim()).map((p) => ({ _id: p._id, text: p.text.trim() })),
-        ),
-      );
-
+      fd.append('points', JSON.stringify(cleanedPoints));
       fd.append('deletedIds', JSON.stringify(deletedIds));
 
-      if (image) fd.append('needImage', image);
+      setLoading(true);
 
-      await axios.put(`${backendUrl}/api/whyneed/bulk/${selectedAllService._id}`, fd, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.put(
+        `${backendUrl}/api/whydone/bulk/${selectedAllService._id}`,
+        {
+          points: cleanedPoints,
+          deletedIds,
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
-      toast.success('Why Needed updated successfully');
+      toast.success('Why Done updated successfully');
       setIsEditMode(false);
       fetchWhyDone(selectedAllService._id);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -91,22 +94,10 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
     <BlankCard sx={{ p: 0 }}>
       <Scrollbar sx={{ height: '100vh' }}>
         <Box pt={2}>
-          {/* Image */}
-          {/* <Grid container spacing={2} px={3}>
-            <Grid item xs={12} md={6}>
-              <Avatar
-                variant="rounded"
-                src={whyDoneDetails.needImage?.url}
-                sx={{ width: '100%', height: 220 }}
-              />
-              <input type="file" onChange={(e) => setImage(e.target.files[0])} />
-            </Grid>
-          </Grid> */}
-
           {/* Points (Overview-style) */}
           <Box px={3} py={2}>
             <Typography fontWeight={600}>Why Done Points</Typography>
-            <Stack spacing={1}>
+            <Stack spacing={1} mt={1}>
               {points.map((p, i) => (
                 <Stack key={i} direction="row" spacing={1}>
                   <TextField
@@ -116,9 +107,11 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
                     value={p.text}
                     onChange={(e) => handleChange(i, e.target.value)}
                   />
-                  <Button color="error" onClick={() => removePoint(i)}>
-                    ✕
-                  </Button>
+                  {isEditMode && (
+                    <Button color="error" onClick={() => removePoint(i)}>
+                      ✕
+                    </Button>
+                  )}
                 </Stack>
               ))}
             </Stack>
@@ -133,11 +126,11 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
           {/* Actions */}
           {isEditMode && (
             <Box px={3} py={3} display="flex" gap={2}>
-              <Button variant="contained" onClick={handleSave}>
-                Save
+              <Button variant="contained" onClick={handleSave} disabled={loading}>
+                {loading ? 'Saving...' : 'Save'}
               </Button>
 
-              <Button variant="outlined" color="inherit" onClick={handleCancel}>
+              <Button variant="outlined" color="inherit" onClick={handleCancel} disabled={loading}>
                 Cancel
               </Button>
             </Box>

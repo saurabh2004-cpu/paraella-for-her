@@ -17,6 +17,9 @@ const SubService = Loadable(lazy(() => import('../views/apps/subservice/SubServi
 const WhyNeed = Loadable(lazy(() => import('../views/apps/whyneed/WhyNeed')));
 const WhyDone = Loadable(lazy(() => import('../views/apps/whydone/WhyDone')));
 const Faqs = Loadable(lazy(() => import('../views/apps/faqs/Faqs')));
+const Podcast = Loadable(lazy(() => import('../views/apps/podcast/Podcast')));
+const Testimonial = Loadable(lazy(() => import('../views/apps/testimonial/Testimonial')));
+const Form = Loadable(lazy(() => import('../views/apps/form/Form')));
 
 // authentication
 const Login = Loadable(lazy(() => import('../views/authentication/auth1/Login')));
@@ -38,6 +41,9 @@ const Router = [
       { path: '/apps/whyneed', element: <WhyNeed /> },
       { path: '/apps/whydone', element: <WhyDone /> },
       { path: '/apps/faqs', element: <Faqs /> },
+      { path: '/apps/podcast', element: <Podcast /> },
+      { path: '/apps/testimonial', element: <Testimonial /> },
+      { path: '/apps/form', element: <Form /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],
   },

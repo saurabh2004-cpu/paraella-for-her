@@ -18,7 +18,7 @@ const testimonialSchema = new mongoose.Schema(
 
     image: {
       type: imageSchema,
-      required: true,
+      default: null,
     },
 
     location: {
