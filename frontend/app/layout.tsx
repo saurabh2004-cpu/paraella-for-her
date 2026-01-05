@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import { Images } from "@/public/accets/assets";
+import { MyUserContextProvider } from "@/context/MyUserContext";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -48,9 +49,11 @@ export default function RootLayout({
         <link rel="icon" href="/accets/logo1.png" type="image/x-icon" />
       </head>
       <body className={`${poppins.variable} ${playfair.variable} antialiased`}>
-        <Header />
-        {children}
-        <Footer />
+        <MyUserContextProvider>
+          <Header />
+          {children}
+          <Footer />
+        </MyUserContextProvider>
       </body>
     </html>
   );

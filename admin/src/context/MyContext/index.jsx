@@ -17,29 +17,30 @@ export const MyContextProvider = ({ children }) => {
   const [allserviceList, setAllServiceList] = useState([]);
   const [filteredAllServiceList, setFilteredAllServiceList] = useState([]);
   const [selectedAllService, setSelectedAllService] = useState(null);
+  const [selectedAllService2, setSelectedAllService2] = useState(null);
+  const [selectedAllService3, setSelectedAllService3] = useState(null);
 
+  const [selectedWhyNeeded, setSelectedWhyNeeded] = useState(null);
   const [whyNeedDetails, setWhyNeedDetails] = useState({
     type: null,
     whyNeeded: [],
     needImage: null,
     serviceId: null,
   });
-  const [selectedWhyNeeded, setSelectedWhyNeeded] = useState(null);
 
+  const [selectedWhyDone, setSelectedWhyDone] = useState(null);
   const [whyDoneDetails, setWhyDoneDetails] = useState({
     type: null,
     whyDone: [],
     serviceId: null,
   });
-  const [selectedWhyDone, setSelectedWhyDone] = useState(null);
 
+  const [selectedFaqs, setSelectedFaqs] = useState(null);
   const [faqDetails, setFaqDetails] = useState({
     type: null,
     faqs: [],
     serviceId: null,
   });
-
-  const [selectedFaqs, setSelectedFaqs] = useState(null);
 
   const [podcastList, setPodcastList] = useState([]);
   const [filteredPodcastList, setFilteredPodcastList] = useState([]);
@@ -63,7 +64,7 @@ export const MyContextProvider = ({ children }) => {
     localStorage.setItem('token', token);
   }, [token]);
 
-  // Fetch services
+  // Oprations for service
   const fetchServiceList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/service/all`);
@@ -71,6 +72,7 @@ export const MyContextProvider = ({ children }) => {
         const services = response.data.services;
         setServiceList(services);
         setFilteredServiceList(services);
+        console.log('My Servicelist:', services);
         // Auto select first service
         if (services.length > 0) {
           selectService(services[0]);
@@ -83,13 +85,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch services details
   const fetchServiceDetails = async (serviceId) => {
     try {
       const response = await axios.get(`${backendUrl}/api/service/${serviceId}`);
       if (response.data.success) {
         setSelectedService(response.data.service);
-        console.log(response.data.service);
+        console.log('My Service Details:', response.data.service);
       } else {
         toast.error(response.data.message);
       }
@@ -98,7 +99,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Delete a service
+  const selectService = (service) => {
+    if (!service?._id) return;
+    setSelectedService(service);
+    fetchServiceDetails(service._id);
+  };
+
   const deleteService = async (serviceId) => {
     if (!serviceId) return;
     try {
@@ -117,19 +123,13 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Function to select a service
-  const selectService = (service) => {
-    if (!service?._id) return;
-    setSelectedService(service);
-    fetchServiceDetails(service._id);
-  };
-
-  // Fetch subservices
+  // Oprations for subservices
   const fetchSubServiceList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/subservice/all`);
       if (response.data.success) {
         const subservices = response.data.subservices;
+        console.log('My Subservicelist:', subservices);
         setSubServiceList(subservices);
         setFilteredSubServiceList(subservices);
         if (subservices.length > 0) {
@@ -143,13 +143,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch subservices details
   const fetchSubServiceDetails = async (subserviceId) => {
     try {
       const response = await axios.get(`${backendUrl}/api/subservice/${subserviceId}`);
       if (response.data.success) {
         setSelectedSubService(response.data.subservice);
-        console.log(response.data.subservice);
+        console.log('My Subservice Details:', response.data.subservice);
       } else {
         toast.error(response.data.message);
       }
@@ -158,7 +157,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Delete a subservice
+  const selectSubService = (subservice) => {
+    if (!subservice?._id) return;
+    setSelectedSubService(subservice);
+    fetchSubServiceDetails(subservice._id);
+  };
+
   const deleteSubService = async (subserviceId) => {
     if (!subserviceId) return;
     try {
@@ -179,25 +183,23 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Function to select a subservice
-  const selectSubService = (subservice) => {
-    if (!subservice?._id) return;
-    setSelectedSubService(subservice);
-    fetchSubServiceDetails(subservice._id);
-  };
-
-  // Fetch all services
+  // Oprations for allservices
   const fetchAllService = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/whyneed/both`);
       if (response.data.success) {
         const { services, subservices } = response.data;
         const allServices = [...services, ...subservices];
-        // console.log(allServices);
+        console.log('My Allservicelist:', allServices);
         setAllServiceList(allServices);
         setFilteredAllServiceList(allServices);
+
         if (allServices.length > 0) {
-          selectAllService(allServices[0]);
+          const firstService = allServices[0];
+
+          selectAllService(firstService);
+          selectAllService2(firstService);
+          selectAllService3(firstService);
         }
       } else {
         toast.error(response.data.message);
@@ -207,14 +209,13 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Function to select a all service
   const selectAllService = (service) => {
     if (!service?._id) return;
     setSelectedAllService(service);
     fetchWhyNeeded(service._id);
   };
 
-  // Fetch all why needed
+  // Oprations for all why needed
   const fetchWhyNeeded = async (serviceId) => {
     try {
       const res = await axios.get(`${backendUrl}/api/whyneed/all/${serviceId}`);
@@ -235,14 +236,13 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Function to select a all service
   const selectAllService2 = (service) => {
     if (!service?._id) return;
-    setSelectedAllService(service);
+    setSelectedAllService2(service);
     fetchWhyDone(service._id);
   };
 
-  // Fetch all why needed
+  // Oprations for all why done
   const fetchWhyDone = async (serviceId) => {
     try {
       const res = await axios.get(`${backendUrl}/api/whydone/all/${serviceId}`);
@@ -252,7 +252,6 @@ export const MyContextProvider = ({ children }) => {
           whyDone: res.data.whyDone || [],
           serviceId,
         });
-        console.log(whyDoneDetails);
       }
 
       if (res.data.whyDone?.length) {
@@ -263,14 +262,13 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Function to select a all service
   const selectAllService3 = (service) => {
     if (!service?._id) return;
-    setSelectedAllService(service);
+    setSelectedAllService3(service);
     fetchFaqs(service._id);
   };
 
-  // Fetch faqs
+  // Oprations for faqs
   const fetchFaqs = async (serviceId) => {
     try {
       const res = await axios.get(`${backendUrl}/api/faqs/all/${serviceId}`);
@@ -286,7 +284,7 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch podcast list
+  // Oprations for podcasts
   const fetchPodcastList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/podcast/all`);
@@ -294,7 +292,7 @@ export const MyContextProvider = ({ children }) => {
         const podcast = response.data.podcast;
         setPodcastList(podcast);
         setFilteredPodcastList(podcast);
-        console.log(podcast);
+        console.log('My Podcastlist:', podcast);
         // Auto select first podcast
         if (podcast.length > 0) {
           selectPodcast(podcast[0]);
@@ -307,13 +305,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch podcast details
   const fetchPodcastDetails = async (podcastId) => {
     try {
       const response = await axios.get(`${backendUrl}/api/podcast/${podcastId}`);
       if (response.data.success) {
         setPodcastDetails(response.data.podcast);
-        console.log(podcastDetails);
+        console.log('My Podcast Details:', response.data.podcast);
       } else {
         toast.error(response.data.message);
       }
@@ -322,14 +319,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Select podcast
   const selectPodcast = (podcast) => {
     if (!podcast?._id) return;
     setSelectedPodcast(podcast);
     fetchPodcastDetails(podcast._id);
   };
 
-  // Delete a podcast
   const deletePodcast = async (podcastId) => {
     if (!podcastId) return;
     try {
@@ -349,7 +344,7 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch testimonial list
+  // Oprations for testimonials
   const fetchTestimonialList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/testimonial/all`);
@@ -357,7 +352,7 @@ export const MyContextProvider = ({ children }) => {
         const testimonial = response.data.testimonial;
         setTestimonialList(testimonial);
         setFilteredTestimonialList(testimonial);
-        console.log(testimonial);
+        console.log('My Testimonilalist:', testimonial);
         // Auto select first podcast
         if (testimonial.length > 0) {
           selectTestimonial(testimonial[0]);
@@ -370,13 +365,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch testimonial details
   const fetchTestimonialDetails = async (testimonialId) => {
     try {
       const response = await axios.get(`${backendUrl}/api/testimonial/${testimonialId}`);
       if (response.data.success) {
         setTestimonialDetails(response.data.testimonial);
-        console.log(testimonialDetails);
+        console.log('My Testimonial Details:', response.data.testimonial);
       } else {
         toast.error(response.data.message);
       }
@@ -385,14 +379,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Select testimonial
   const selectTestimonial = (testimonial) => {
     if (!testimonial?._id) return;
     setSelectedTestimonial(testimonial);
     fetchTestimonialDetails(testimonial._id);
   };
 
-  // Delete a testimonial
   const deleteTestimonial = async (testimonialId) => {
     if (!testimonialId) return;
     try {
@@ -412,7 +404,7 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch form list
+  // Oprations for forms
   const fetchFormList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/form/all`);
@@ -420,7 +412,7 @@ export const MyContextProvider = ({ children }) => {
         const form = response.data.forms;
         setFormList(form);
         setFilteredFormList(form);
-        console.log(form);
+        console.log('My Formlist:', form);
         // Auto select first podcast
         if (form.length > 0) {
           selectForm(form[0]);
@@ -433,13 +425,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Fetch form details
   const fetchFormDetails = async (formId) => {
     try {
       const response = await axios.get(`${backendUrl}/api/form/${formId}`);
       if (response.data.success) {
         setFormDetails(response.data.form);
-        console.log(formDetails);
+        console.log('My Form Details:', response.data.form);
       } else {
         toast.error(response.data.message);
       }
@@ -448,14 +439,12 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
-  // Select form
   const selectForm = (form) => {
     if (!form?._id) return;
     setSelectedForm(form);
     fetchFormDetails(form._id);
   };
 
-  // Delete a form
   const deleteForm = async (formId) => {
     if (!formId) return;
     try {
@@ -514,13 +503,14 @@ export const MyContextProvider = ({ children }) => {
     whyNeedDetails,
 
     selectAllService2,
-
+    selectedAllService2,
     selectedWhyDone,
     setSelectedWhyDone,
     fetchWhyDone,
     whyDoneDetails,
 
     selectAllService3,
+    selectedAllService3,
     selectedFaqs,
     setSelectedFaqs,
     faqDetails,

@@ -11,18 +11,11 @@ import ServiceAdd from '../../../components/apps/service/ServiceAdd';
 import ServiceSearch from '../../../components/apps/service/ServiceSearch';
 import ServiceList from '../../../components/apps/service/ServiceList';
 import ServiceDetails from '../../../components/apps/service/ServiceDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const Service = () => {
-  const { fetchServiceList } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchServiceList();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -40,7 +33,7 @@ const Service = () => {
 
   return (
     <PageContainer title="Service" description="this is service page">
-      <Breadcrumb title="Service app" items={BCrumb} />
+      <Breadcrumb title="Service App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

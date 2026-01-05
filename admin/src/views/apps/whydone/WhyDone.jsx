@@ -11,18 +11,11 @@ import WhyDoneAdd from '../../../components/apps/whydone/WhyDoneAdd';
 import WhyDoneSearch from '../../../components/apps/whydone/WhyDoneSearch';
 import WhyDoneList from '../../../components/apps/whydone/WhyDoneList';
 import WhyDoneDetails from '../../../components/apps/whydone/WhyDoneDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const WhyDone = () => {
-  const { fetchAllService } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchAllService();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -34,13 +27,13 @@ const WhyDone = () => {
       title: 'Home',
     },
     {
-      title: 'Service',
+      title: 'Why Done Points',
     },
   ];
 
   return (
-    <PageContainer title="Service" description="this is service page">
-      <Breadcrumb title="Service app" items={BCrumb} />
+    <PageContainer title="Service - Why Done" description="this is service's why done points page">
+      <Breadcrumb title="Service - Why Done App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

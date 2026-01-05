@@ -11,18 +11,11 @@ import SubServiceAdd from '../../../components/apps/subservice/SubServiceAdd';
 import SubServiceSearch from '../../../components/apps/subservice/SubServiceSearch';
 import SubServiceList from '../../../components/apps/subservice/SubServiceList';
 import SubServiceDetails from '../../../components/apps/subservice/SubServiceDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const SubService = () => {
-  const { fetchSubServiceList } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchSubServiceList();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -39,8 +32,8 @@ const SubService = () => {
   ];
 
   return (
-    <PageContainer title="Subservice" description="this is sub-service page">
-      <Breadcrumb title="Subservice app" items={BCrumb} />
+    <PageContainer title="Subservice" description="this is subservice page">
+      <Breadcrumb title="Subservice App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

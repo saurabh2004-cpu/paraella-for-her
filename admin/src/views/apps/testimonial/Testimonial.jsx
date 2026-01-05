@@ -7,11 +7,6 @@ import PageContainer from '../../../components/container/PageContainer';
 import Breadcrumb from '../../../layouts/full/shared/breadcrumb/Breadcrumb';
 import AppCard from '../../../components/shared/AppCard';
 
-// import PodcastAdd from '../../../components/apps/podcast/PodcastAdd';
-// import PodcastSearch from '../../../components/apps/podcast/PodcastSearch';
-// import PodcastList from '../../../components/apps/podcast/PodcastList';
-// import PodcastDetails from '../../../components/apps/podcast/PodcastDetails';
-import { MyContext } from '../../../context/MyContext';
 import TestimonialAdd from '../../../components/apps/testimonial/TestimonialAdd';
 import TestimonialSearch from '../../../components/apps/testimonial/TestimonialSearch';
 import TestimonialList from '../../../components/apps/testimonial/TestimonialList';
@@ -21,12 +16,6 @@ const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const Testimonial = () => {
-  const { fetchTestimonialList } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchTestimonialList();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -44,7 +33,7 @@ const Testimonial = () => {
 
   return (
     <PageContainer title="Testimonial" description="this is testimonial page">
-      <Breadcrumb title="Testimonial app" items={BCrumb} />
+      <Breadcrumb title="Testimonial App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

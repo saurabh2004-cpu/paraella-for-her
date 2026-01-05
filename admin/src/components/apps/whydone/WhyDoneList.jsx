@@ -7,7 +7,7 @@ import { MyContext } from '../../../context/MyContext';
 import WhyDoneListItem from './WhyDoneListItem';
 
 const WhyDoneList = ({ showrightSidebar }) => {
-  const { filteredAllServiceList, selectAllService2, selectedAllService } =
+  const { filteredAllServiceList, selectAllService2, selectedAllService2 } =
     useContext(MyContext);
 
   const handleServiceClick = (service) => {
@@ -21,7 +21,7 @@ const WhyDoneList = ({ showrightSidebar }) => {
         {filteredAllServiceList.map((item, index) => (
           <WhyDoneListItem
             key={index}
-            active={item._id === selectedAllService?._id}
+            active={item._id === selectedAllService2?._id}
             {...item}
             onServiceClick={() => handleServiceClick(item)}
           />

@@ -23,7 +23,7 @@ const FaqsDetails = () => {
   const theme = useTheme();
   const [isEditMode, setIsEditMode] = useState(false);
 
-  const { selectedAllService, faqDetails, fetchFaqs } = useContext(MyContext);
+  const { selectedAllService3, faqDetails, fetchFaqs } = useContext(MyContext);
 
   const handleEditClick = () => {
     setIsEditMode((prev) => !prev);
@@ -31,7 +31,7 @@ const FaqsDetails = () => {
 
   return (
     <>
-      {selectedAllService && !selectedAllService.deleted ? (
+      {selectedAllService3 && !selectedAllService3.deleted ? (
         <>
           {/* Header */}
           <Box p={3} py={2} display="flex" alignItems="center">

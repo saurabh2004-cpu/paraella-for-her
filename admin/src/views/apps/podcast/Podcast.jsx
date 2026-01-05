@@ -11,18 +11,11 @@ import PodcastAdd from '../../../components/apps/podcast/PodcastAdd';
 import PodcastSearch from '../../../components/apps/podcast/PodcastSearch';
 import PodcastList from '../../../components/apps/podcast/PodcastList';
 import PodcastDetails from '../../../components/apps/podcast/PodcastDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const Podcast = () => {
-  const { fetchPodcastList } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchPodcastList();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -40,7 +33,7 @@ const Podcast = () => {
 
   return (
     <PageContainer title="Podcast" description="this is podcast page">
-      <Breadcrumb title="Podcast app" items={BCrumb} />
+      <Breadcrumb title="Podcast App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

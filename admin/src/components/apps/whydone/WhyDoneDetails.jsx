@@ -25,7 +25,7 @@ const WhyDoneDetails = () => {
   const theme = useTheme();
   const [isEditMode, setIsEditMode] = useState(false);
 
-  const { selectedAllService, whyDoneDetails, fetchWhyDone } = useContext(MyContext);
+  const { selectedAllService2, whyDoneDetails, fetchWhyDone } = useContext(MyContext);
 
   const warningColor = theme.palette.warning.main;
 
@@ -36,11 +36,11 @@ const WhyDoneDetails = () => {
   return (
     <>
       {/* Service Detail Part */}
-      {selectedAllService && !selectedAllService.deleted ? (
+      {selectedAllService2 && !selectedAllService2.deleted ? (
         <>
           {/* Header Part */}
           <Box p={3} py={2} display={'flex'} alignItems="center">
-            <Typography variant="h5">Service's Why Need Points Details</Typography>
+            <Typography variant="h5">Service's Why Done Points Details</Typography>
             <Stack gap={0} direction="row" ml={'auto'}>
               <Tooltip title={!isEditMode ? 'Edit' : 'Cancel'}>
                 <IconButton onClick={handleEditClick}>
@@ -70,7 +70,7 @@ const WhyDoneDetails = () => {
                       <Typography variant="subtitle1" fontWeight={600} mb={1}>
                         Points :
                       </Typography>
-                      {/* {selectedAllService.whyNeeded.map((item, index) => (
+                      {/* {selectedAllService2.whyNeeded.map((item, index) => (
                         <Typography key={index} variant="subtitle2">
                           {item.text}
                         </Typography>

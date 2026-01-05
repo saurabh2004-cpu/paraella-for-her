@@ -11,18 +11,11 @@ import WhyNeedAdd from '../../../components/apps/whyneed/WhyNeedAdd';
 import WhyNeedSearch from '../../../components/apps/whyneed/WhyNeedSearch';
 import WhyNeedList from '../../../components/apps/whyneed/WhyNeedList';
 import WhyNeedDetails from '../../../components/apps/whyneed/WhyNeedDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const WhyNeed = () => {
-  const { fetchAllService } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchAllService();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -34,13 +27,16 @@ const WhyNeed = () => {
       title: 'Home',
     },
     {
-      title: 'Service',
+      title: 'Why Needed Points',
     },
   ];
 
   return (
-    <PageContainer title="Service" description="this is service page">
-      <Breadcrumb title="Service app" items={BCrumb} />
+    <PageContainer
+      title="Service - Why Need"
+      description="this is service's why needed points page"
+    >
+      <Breadcrumb title="Service - Why Need App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

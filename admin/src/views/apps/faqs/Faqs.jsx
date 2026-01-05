@@ -11,18 +11,11 @@ import FaqsAdd from '../../../components/apps/faqs/FaqsAdd';
 import FaqsSearch from '../../../components/apps/faqs/FaqsSearch';
 import FaqsList from '../../../components/apps/faqs/FaqsList';
 import FaqsDetails from '../../../components/apps/faqs/FaqsDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const Faqs = () => {
-  const { fetchAllService } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchAllService();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -39,8 +32,8 @@ const Faqs = () => {
   ];
 
   return (
-    <PageContainer title="Service" description="this is service page">
-      <Breadcrumb title="Service app" items={BCrumb} />
+    <PageContainer title="Faqs" description="this is faqs page">
+      <Breadcrumb title="Faqs App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box

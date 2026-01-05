@@ -11,18 +11,11 @@ import FormAdd from '../../../components/apps/form/FormAdd';
 import FormSearch from '../../../components/apps/form/FormSearch';
 import FormList from '../../../components/apps/form/FormList';
 import FormDetails from '../../../components/apps/form/FormDetails';
-import { MyContext } from '../../../context/MyContext';
 
 const drawerWidth = 240;
 const secdrawerWidth = 320;
 
 const Form = () => {
-  const { fetchFormList } = useContext(MyContext);
-
-  useEffect(() => {
-    fetchFormList();
-  }, []);
-
   const [isLeftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setRightSidebarOpen] = useState(false);
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -40,7 +33,7 @@ const Form = () => {
 
   return (
     <PageContainer title="Form" description="this is form page">
-      <Breadcrumb title="Form app" items={BCrumb} />
+      <Breadcrumb title="Form App" items={BCrumb} />
       <AppCard>
         {/* Left Part */}
         <Box
@@ -50,7 +43,7 @@ const Form = () => {
             flexShrink: 0,
           }}
         >
-          <FormAdd />
+          {/* <FormAdd /> */}
           <FormSearch onClick={() => setLeftSidebarOpen(true)} />
           <FormList showrightSidebar={() => setRightSidebarOpen(true)} />
         </Box>

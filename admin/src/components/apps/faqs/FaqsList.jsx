@@ -7,7 +7,7 @@ import { MyContext } from '../../../context/MyContext';
 import FaqsListItem from './FaqsListItem';
 
 const FaqsList = ({ showrightSidebar }) => {
-  const { filteredAllServiceList, selectAllService3, selectedAllService } = useContext(MyContext);
+  const { filteredAllServiceList, selectAllService3, selectedAllService3 } = useContext(MyContext);
 
   const handleServiceClick = (service) => {
     selectAllService3(service);
@@ -20,7 +20,7 @@ const FaqsList = ({ showrightSidebar }) => {
         {filteredAllServiceList.map((item, index) => (
           <FaqsListItem
             key={index}
-            active={item._id === selectedAllService?._id}
+            active={item._id === selectedAllService3?._id}
             {...item}
             onServiceClick={() => handleServiceClick(item)}
           />
