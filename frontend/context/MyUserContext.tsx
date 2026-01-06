@@ -54,7 +54,8 @@ export interface Service {
 
 export interface Podcast {
   _id: string;
-  title: string;
+  name: string;
+  source: string;
 }
 
 export interface MyUserContextType {

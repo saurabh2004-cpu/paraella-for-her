@@ -75,9 +75,9 @@ export function Podcasts() {
                     fill
                     className="object-cover"
                   /> */}
-                    <iframe
+                  <iframe
                     className="z-10"
-                    src={podcast.source} 
+                    src={podcast.source}
                     title={podcast.name}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen

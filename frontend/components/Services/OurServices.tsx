@@ -24,13 +24,15 @@ export default function OurService() {
               className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 rounded-2xl shadow-xl bg-white "
             >
               <div>
-                <Image
-                  src={item.image?.url}
-                  width={500}
-                  height={500}
-                  alt={item.name}
-                  className="w-full h-auto rounded-2xl object-cover"
-                />
+                {item.image?.url && (
+                  <Image
+                    src={item.image.url}
+                    width={500}
+                    height={500}
+                    alt={item.name}
+                    className="w-full h-auto rounded-2xl object-cover"
+                  />
+                )}
               </div>
 
               <div className="col-span-1 lg:col-span-2 space-y-6">
