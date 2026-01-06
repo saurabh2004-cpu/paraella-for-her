@@ -7,7 +7,7 @@ import Scrollbar from 'src/components/custom-scroll/Scrollbar';
 import { MyContext } from '../../../context/MyContext';
 
 const FaqsUpdate = ({ isEditMode, setIsEditMode, fetchFaqs }) => {
-  const { backendUrl, token, selectedAllService, faqDetails } = useContext(MyContext);
+  const { backendUrl, token, selectedAllService3, faqDetails } = useContext(MyContext);
 
   const [faqs, setFaqs] = useState([]);
   const [deletedIds, setDeletedIds] = useState([]);
@@ -60,7 +60,7 @@ const FaqsUpdate = ({ isEditMode, setIsEditMode, fetchFaqs }) => {
       setLoading(true);
 
       await axios.put(
-        `${backendUrl}/api/faqs/bulk/${selectedAllService._id}`,
+        `${backendUrl}/api/faqs/bulk/${selectedAllService3._id}`,
         {
           faqs: cleanedFaqs,
           deletedIds,
@@ -72,7 +72,7 @@ const FaqsUpdate = ({ isEditMode, setIsEditMode, fetchFaqs }) => {
 
       toast.success('FAQs updated successfully');
       setIsEditMode(false);
-      fetchFaqs(selectedAllService._id);
+      fetchFaqs(selectedAllService3._id);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
     } finally {

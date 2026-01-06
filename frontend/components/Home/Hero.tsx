@@ -23,21 +23,28 @@ export function Hero() {
           <div className="relative z-15 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
             <div className="flex flex-col justify-center space-y-4">
               <p className="text-white/90 text-base sm:text-lg font-medium tracking-wide">
-                We Are Para ella
+                {/* We Are Para ella */}
+                Not just for her, but because of her.
               </p>
 
               <h1 className="text-white font-semibold leading-tight text-4xl sm:text-5xl md:text-6xl">
-                Grace in Every Step,
+                <span className="lg:whitespace-nowrap">
+                  {/* Grace in Every Step, */}
+                  Your Urogynaecology &{" "}
+                </span>
                 <br className="hidden sm:block" />
                 <span className="lg:whitespace-nowrap">
-                  Glow in Every Shade.
+                  {/* Glow in Every Shade. */}Sexual Medicine Experts
                 </span>
               </h1>
 
               <p className="text-white/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-lg">
-                Para ella - Not just for her, but because of her. <br /> Where
+                {/* Para ella - Not just for her, but because of her. <br /> Where
                 timeless grace and modern strength come together in perfect
-                harmony.
+                harmony. */}
+                We are dedicated to addressing the full spectrum of women’s
+                health - ranging from general gynecological concerns to
+                overlooked intimate issues.
               </p>
 
               <LinkBtn

@@ -6,20 +6,14 @@ import { SubHeader } from "../Ui/SubHeader";
 import { LinkBtn } from "../Ui/LinkBtn";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
-
-interface SurgicalItem {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-}
+import { SubService } from "@/context/MyUserContext";
 
 interface SurgicalProps {
   heading: string;
-  list: SurgicalItem[];
+  list?: SubService[];
 }
 
-export const Surgical = ({ heading, list }: SurgicalProps) => {
+export const Surgical = ({ heading, list = [] }: SurgicalProps) => {
   const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden">
@@ -33,7 +27,7 @@ export const Surgical = ({ heading, list }: SurgicalProps) => {
             className={`space-y-6 ${index % 2 !== 0 ? "lg:order-last" : ""}`}
           >
             <h3 className="text-xl sm:text-2xl md:text-3xl font-medium text-[#CA0958]">
-              {item.title}
+              {item.name}
             </h3>
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
               {item.description}
@@ -46,13 +40,15 @@ export const Surgical = ({ heading, list }: SurgicalProps) => {
           </Modal>
 
           <div className="relative w-full min-h-[200px] md:min-h-[280px] lg:min-h-[320px]">
-            <Image
-              src={item.image}
-              fill
-              alt="service"
-              className="rounded-xl object-cover"
-              priority
-            />
+            {item.image?.url && (
+              <Image
+                src={item.image.url}
+                fill
+                alt={item.name}
+                className="rounded-xl object-cover"
+                priority
+              />
+            )}
           </div>
         </div>
       ))}

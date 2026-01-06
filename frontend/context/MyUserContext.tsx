@@ -4,10 +4,76 @@ import React, { createContext, ReactNode, useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 
+export interface SubService {
+  _id: string;
+  name: string;
+  description?: string;
+  image?: {
+    url: string;
+  };
+  isSurgical: boolean;
+}
+
+export interface ServiceOverview {
+  _id: string;
+  paragraph: string;
+}
+export interface ServiceWhyNeeded {
+  _id: string;
+  text: string;
+}
+export interface ServiceWhyDone {
+  _id: string;
+  text: string;
+}
+export interface ServiceFaq {
+  _id: string;
+  question: string;
+  answer: string;
+}
+
+export interface Service {
+  _id: string;
+  name: string;
+  description: string;
+  overview?: ServiceOverview[];
+  image?: {
+    url: string;
+  };
+  bgImage?: {
+    url: string;
+  };
+  needImage?: {
+    url: string;
+  };
+  whyNeeded?: ServiceWhyNeeded[];
+  whyDone?: ServiceWhyDone[];
+  faqs?: ServiceFaq[];
+  subservices?: SubService[];
+}
+
+export interface Podcast {
+  _id: string;
+  title: string;
+}
+
 export interface MyUserContextType {
   backendUrl: string;
-  serviceList: any[];
-  podcastList: any[];
+
+  fetchServiceWithSubserviceList: () => Promise<void>;
+  fetchServiceList: () => Promise<void>;
+  fetchServiceDetails: (serviceId: string) => Promise<void>;
+  fetchSubServiceList: () => Promise<void>;
+  fetchSubServiceDetails: (subserviceId: string) => Promise<void>;
+  fetchSubServiceByService: (serviceId: string) => Promise<void>;
+  fetchPodcastList: () => Promise<void>;
+
+  serviceWithSubserviceList: Service[];
+  serviceList: Service[];
+  serviceDetails: Service | null;
+  subserviceList: SubService[];
+  relatedSubserviceList: SubService[];
+  podcastList: Podcast[];
 }
 
 export const MyUserContext = createContext<MyUserContextType | null>(null);
@@ -18,10 +84,37 @@ interface ProviderProps {
 
 export const MyUserContextProvider = ({ children }: ProviderProps) => {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-  const [serviceList, setServiceList] = useState<any[]>([]);
-  const [podcastList, setPodcastList] = useState<any[]>([]);
+
+  const [serviceList, setServiceList] = useState<Service[]>([]);
+  const [serviceWithSubserviceList, setServiceWithSubserviceList] = useState<
+    Service[]
+  >([]);
+  const [serviceDetails, setServiceDetails] = useState<Service | null>(null);
+
+  const [subserviceList, setSubServiceList] = useState<SubService[]>([]);
+  const [relatedSubserviceList, setRelatedSubServiceList] = useState<
+    SubService[]
+  >([]);
+  const [podcastList, setPodcastList] = useState<Podcast[]>([]);
 
   // Oprations for service
+  const fetchServiceWithSubserviceList = async () => {
+    try {
+      const response = await axios.get(
+        `${backendUrl}/api/service/allwithsubservice`
+      );
+      if (response.data.success) {
+        const services = response.data.services;
+        setServiceWithSubserviceList(services);
+        console.log("My Servicelist With Subservices:", services);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
   const fetchServiceList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/api/service/all`);
@@ -32,14 +125,66 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       } else {
         toast.error(response.data.message);
       }
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        toast.error(error.response?.data?.message || error.message);
-      } else if (error instanceof Error) {
-        toast.error(error.message);
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchServiceDetails = async (serviceId: string) => {
+    try {
+      const response = await axios.get(
+        `${backendUrl}/api/service/singlewithsubservice/${serviceId}`
+      );
+      if (response.data.success) {
+        const service = response.data.service;
+        setServiceDetails(service);
+        console.log("My Service Details:", service);
       } else {
-        toast.error("Something went wrong");
+        toast.error(response.data.message);
       }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Oprations for subservice
+  const fetchSubServiceList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/subservice/all`);
+      if (response.data.success) {
+        const subservices = response.data.subservices;
+        setSubServiceList(subservices);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchSubServiceDetails = async (subserviceId: string) => {
+    try {
+      const { data } = await axios.get(
+        `${backendUrl}/api/subservice/${subserviceId}`
+      );
+      if (data.success) {
+        setRelatedSubServiceList([data.subservice]);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchSubServiceByService = async (serviceId: string) => {
+    try {
+      const { data } = await axios.get(
+        `${backendUrl}/api/subservice/all/${serviceId}`
+      );
+      if (data.success) {
+        setRelatedSubServiceList(data.subservices);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
     }
   };
 
@@ -51,28 +196,33 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
         const podcast = response.data.podcast;
         setPodcastList(podcast);
         console.log("My Podcastlist:", podcast);
-      } else {
-        toast.error(response.data.message);
       }
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        toast.error(error.response?.data?.message || error.message);
-      } else if (error instanceof Error) {
-        toast.error(error.message);
-      } else {
-        toast.error("Something went wrong");
-      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
     }
   };
 
   useEffect(() => {
+    fetchServiceWithSubserviceList();
     fetchServiceList();
     fetchPodcastList();
   }, []);
 
   const value: MyUserContextType = {
     backendUrl,
+    fetchServiceWithSubserviceList,
+    fetchServiceList,
+    fetchServiceDetails,
+    fetchSubServiceList,
+    fetchSubServiceDetails,
+    fetchSubServiceByService,
+    fetchPodcastList,
+
+    serviceWithSubserviceList,
     serviceList,
+    serviceDetails,
+    subserviceList,
+    relatedSubserviceList,
     podcastList,
   };
 

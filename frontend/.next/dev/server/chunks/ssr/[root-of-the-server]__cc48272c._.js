@@ -117,7 +117,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                                 width: 200,
                                 height: 200,
                                 alt: "Background Shape",
-                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto opacity-80   ",
+                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto   ",
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -130,7 +130,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-700 font-medium z-10    text-center   ",
+                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-900 font-normal z-10    text-center   ",
                             children: title
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/SubHeader.tsx",

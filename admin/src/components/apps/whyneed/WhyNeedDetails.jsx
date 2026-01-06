@@ -95,24 +95,14 @@ const WhyNeedDetails = () => {
                         xs: 12,
                       }}
                     >
-                      {/* <Avatar
+                      {/* {whyNeedDetails?.needImage?.url && ( */}
+                      <Avatar
                         variant="rounded"
-                        alt={selectedAllService.needImage}
-                        src={selectedAllService.needImage?.url}
-                        sx={{
-                          width: '100%',
-                          height: 220,
-                          borderRadius: 2,
-                          objectFit: 'cover',
-                        }}
-                      /> */}
-                      {whyNeedDetails?.needImage?.url && (
-                        <Avatar
-                          variant="rounded"
-                          src={whyNeedDetails?.needImage?.url}
-                          sx={{ width: '100%', height: 220 }}
-                        />
-                      )}
+                        alt={whyNeedDetails.needImage}
+                        src={whyNeedDetails?.needImage?.url}
+                        sx={{ width: '100%', height: 220, borderRadius: 2, objectFit: 'cover' }}
+                      />
+                      {/* )} */}
                     </Grid>
                   </Grid>
                 </Box>

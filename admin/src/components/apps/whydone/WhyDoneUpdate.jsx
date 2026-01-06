@@ -7,7 +7,7 @@ import Scrollbar from 'src/components/custom-scroll/Scrollbar';
 import { MyContext } from '../../../context/MyContext';
 
 const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
-  const { backendUrl, token, selectedAllService, whyDoneDetails } = useContext(MyContext);
+  const { backendUrl, token, selectedAllService2, whyDoneDetails } = useContext(MyContext);
 
   const [points, setPoints] = useState([]);
   const [deletedIds, setDeletedIds] = useState([]);
@@ -64,7 +64,7 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
       setLoading(true);
 
       await axios.put(
-        `${backendUrl}/api/whydone/bulk/${selectedAllService._id}`,
+        `${backendUrl}/api/whydone/bulk/${selectedAllService2._id}`,
         {
           points: cleanedPoints,
           deletedIds,
@@ -76,7 +76,7 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
 
       toast.success('Why Done updated successfully');
       setIsEditMode(false);
-      fetchWhyDone(selectedAllService._id);
+      fetchWhyDone(selectedAllService2._id);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
     } finally {
@@ -88,7 +88,7 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
     setIsEditMode(false);
   };
 
-  if (!selectedAllService) return null;
+  if (!selectedAllService2) return null;
 
   return (
     <BlankCard sx={{ p: 0 }}>

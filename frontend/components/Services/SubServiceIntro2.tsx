@@ -1,13 +1,17 @@
-import { Check, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Check, Mail, Phone } from "lucide-react";
+import { ServiceWhyDone } from "@/context/MyUserContext";
 
 interface SubServiceIntro2Props {
   heading: string;
-  list: string[];
+  list?: ServiceWhyDone[];
 }
 
-export const SubServiceIntro2 = ({ heading, list }: SubServiceIntro2Props) => {
+export const SubServiceIntro2 = ({
+  heading,
+  list = [],
+}: SubServiceIntro2Props) => {
   return (
     <section className="w-full pb-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -24,7 +28,7 @@ export const SubServiceIntro2 = ({ heading, list }: SubServiceIntro2Props) => {
                   size={20}
                 />
                 <p className="text-base text-gray-900 font-normal leading-relaxed">
-                  {item}
+                  {item.text}
                 </p>
               </li>
             ))}

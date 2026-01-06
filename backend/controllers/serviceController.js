@@ -188,6 +188,40 @@ export const getAllService = async (req, res) => {
   }
 };
 
+// import mongoose from "mongoose";
+// import serviceModel from "../models/serviceModel.js";
+// import subserviceModel from "../models/subserviceModel.js";
+
+export const getServicesWithSubservices = async (req, res) => {
+  try {
+    const services = await serviceModel.aggregate([
+      {
+        $lookup: {
+          from: "subservices",
+          localField: "_id",
+          foreignField: "mainService",
+          as: "subservices",
+        },
+      },
+      {
+        $sort: { createdAt: -1 },
+      },
+    ]);
+
+    res.status(200).json({
+      success: true,
+      count: services.length,
+      services,
+    });
+  } catch (error) {
+    console.error("Get all service error:", error.message);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 // Get a single service
 export const getService = async (req, res) => {
   try {
@@ -218,6 +252,54 @@ export const getService = async (req, res) => {
     res.status(200).json({
       success: true,
       service,
+    });
+  } catch (error) {
+    console.error("Get single service error:", error.message);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Fetch a single service + its subservices
+export const getSingleServiceWithSubservices = async (req, res) => {
+  try {
+    const { serviceId } = req.params;
+
+    // Validate ID
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID",
+      });
+    }
+
+    // Aggregate service + its subservices
+    const services = await serviceModel.aggregate([
+      {
+        $match: { _id: new mongoose.Types.ObjectId(serviceId) },
+      },
+      {
+        $lookup: {
+          from: "subservices", // subservice collection
+          localField: "_id", // service _id
+          foreignField: "mainService", // reference in subservice
+          as: "subservices",
+        },
+      },
+    ]);
+
+    if (!services.length) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      service: services[0], // return single service with subservices
     });
   } catch (error) {
     console.error("Get single service error:", error.message);

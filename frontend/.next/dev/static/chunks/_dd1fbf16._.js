@@ -31,7 +31,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                                 width: 200,
                                 height: 200,
                                 alt: "Background Shape",
-                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto opacity-80   ",
+                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto   ",
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -44,7 +44,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-700 font-medium z-10    text-center   ",
+                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-900 font-normal z-10    text-center   ",
                             children: title
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -1336,7 +1336,7 @@ function Faqs() {
                                             className: "flex justify-between items-center",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-gray-700 text-xl font-medium",
+                                                    className: "text-gray-700 text-xl font-normal",
                                                     children: faq.question
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Ui/Faqs.tsx",
@@ -1512,7 +1512,7 @@ function Testimonial() {
             className: "jsx-5e1c6b3b3b872e4e" + " " + "max-w-7xl mx-auto space-y-8 overflow-hidden",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "jsx-5e1c6b3b3b872e4e",
+                    className: "jsx-5e1c6b3b3b872e4e" + " " + "space-y-2",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeader$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubHeader"], {
                             title: "Testimonials"
@@ -1525,7 +1525,7 @@ function Testimonial() {
                             className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-center",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "jsx-5e1c6b3b3b872e4e" + " " + "text-xl md:text-2xl font-medium text-gray-900",
+                                    className: "jsx-5e1c6b3b3b872e4e" + " " + "text-gray-900 text-md sm:text-lg md:text-xl lg:text-2xl font-medium",
                                     children: "Hear from Families Who Trust Para ella"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Testimonial.tsx",
@@ -1537,7 +1537,7 @@ function Testimonial() {
                                     width: 40,
                                     height: 40,
                                     alt: "leaf",
-                                    className: "opacity-90"
+                                    className: "w-16 -ml-4 -mb-6"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Testimonial.tsx",
                                     lineNumber: 49,
@@ -1587,17 +1587,17 @@ function Testimonial() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                                 src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].doublequote,
-                                                width: 60,
-                                                height: 60,
+                                                width: 100,
+                                                height: 100,
                                                 alt: "quote-start",
-                                                className: "mb-4"
+                                                className: "mb-12"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Testimonial.tsx",
                                                 lineNumber: 79,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-xl font-medium text-gray-900",
+                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-lg font-medium text-gray-900 mb-12",
                                                 children: item.message
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Testimonial.tsx",
@@ -1605,7 +1605,7 @@ function Testimonial() {
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-between mt-6",
+                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-between",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center gap-3",
@@ -1625,7 +1625,7 @@ function Testimonial() {
                                                                 className: "jsx-5e1c6b3b3b872e4e",
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-pink-500 font-medium",
+                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-[#F558A4] text-base font-medium",
                                                                         children: item.name
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Home/Testimonial.tsx",
@@ -1633,11 +1633,11 @@ function Testimonial() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm text-gray-700",
+                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm font-normal text-gray-900",
                                                                         children: item.country
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Home/Testimonial.tsx",
-                                                                        lineNumber: 102,
+                                                                        lineNumber: 104,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
@@ -1654,13 +1654,13 @@ function Testimonial() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                                         src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].doublequote,
-                                                        width: 60,
-                                                        height: 60,
+                                                        width: 100,
+                                                        height: 100,
                                                         alt: "quote-end",
                                                         className: "rotate-180"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Home/Testimonial.tsx",
-                                                        lineNumber: 106,
+                                                        lineNumber: 110,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
@@ -1689,7 +1689,7 @@ function Testimonial() {
                             className: "jsx-5e1c6b3b3b872e4e" + " " + "custom-swiper-pagination flex justify-center cursor-pointer"
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Testimonial.tsx",
-                            lineNumber: 118,
+                            lineNumber: 122,
                             columnNumber: 11
                         }, this)
                     ]
@@ -2000,10 +2000,10 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "z-10 max-w-lg text-white space-y-3 md:ml-6",
+                className: "z-10 max-w-lg text-white space-y-4 md:ml-6",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                        className: "text-3xl sm:text-4xl md:text-5xl font-bold",
+                        className: "text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold",
                         children: title
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
@@ -2015,7 +2015,7 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                         children: description
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 31,
+                        lineNumber: 33,
                         columnNumber: 9
                     }, this)
                 ]

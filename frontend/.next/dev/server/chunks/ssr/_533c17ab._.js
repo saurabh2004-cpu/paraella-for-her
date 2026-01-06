@@ -31,7 +31,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                                 width: 200,
                                 height: 200,
                                 alt: "Background Shape",
-                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto opacity-80   ",
+                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto   ",
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -44,7 +44,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-700 font-medium z-10    text-center   ",
+                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-900 font-normal z-10    text-center   ",
                             children: title
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -1141,19 +1141,19 @@ function BlogPost() {
         {
             image: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Images"].doctor2,
             title: "Understanding IVF A Step-by-Step Guide for Beginners",
-            btnText: "read more",
+            btnText: "Read more",
             btnUrl: "/blogs"
         },
         {
             image: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Images"].doctor2,
             title: "Understanding IVF A Step-by-Step Guide for Beginners",
-            btnText: "read more",
+            btnText: "Read more",
             btnUrl: "/blogs"
         },
         {
             image: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Images"].doctor2,
             title: "Understanding IVF A Step-by-Step Guide for Beginners",
-            btnText: "read more",
+            btnText: "Read more",
             btnUrl: "/blogs"
         }
     ];
@@ -1199,21 +1199,30 @@ function BlogPost() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "max-w-7xl mx-auto text-center px-4 lg:px-0 space-y-6 relative z-10",
+                className: "max-w-7xl mx-auto text-center px-4 lg:px-0 space-y-16 relative z-10",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeader$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SubHeader"], {
-                        title: "Blog Post"
-                    }, void 0, false, {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "space-y-4",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeader$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SubHeader"], {
+                                title: "Blog Post"
+                            }, void 0, false, {
+                                fileName: "[project]/components/Home/BlogPost.tsx",
+                                lineNumber: 57,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                className: "text-gray-900 text-md sm:text-lg md:text-xl lg:text-2xl font-medium",
+                                children: "Para ella News & Tips"
+                            }, void 0, false, {
+                                fileName: "[project]/components/Home/BlogPost.tsx",
+                                lineNumber: 58,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
                         fileName: "[project]/components/Home/BlogPost.tsx",
                         lineNumber: 56,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                        className: "text-gray-700 text-md sm:text-lg md:text-xl font-semibold ",
-                        children: "Para ella News & Tips"
-                    }, void 0, false, {
-                        fileName: "[project]/components/Home/BlogPost.tsx",
-                        lineNumber: 57,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1232,56 +1241,56 @@ function BlogPost() {
                                             priority: true
                                         }, void 0, false, {
                                             fileName: "[project]/components/Home/BlogPost.tsx",
-                                            lineNumber: 64,
+                                            lineNumber: 66,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/BlogPost.tsx",
-                                        lineNumber: 63,
+                                        lineNumber: 65,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                        className: "text-gray-700 text-sm sm:text-base md:text-lg font-light",
+                                        className: "text-gray-900 text-sm sm:text-base md:text-lg lg:text-xl font-medium",
                                         children: item.title
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/BlogPost.tsx",
-                                        lineNumber: 73,
+                                        lineNumber: 75,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                        className: "flex justify-start items-center gap-2 text-[#F558A4]",
+                                        className: "flex justify-start items-center gap-2 text-[#F558A4] text-base sm:text-lg font-medium",
                                         href: item.btnUrl,
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-base font-light",
+                                                className: "",
                                                 children: item.btnText
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/BlogPost.tsx",
-                                                lineNumber: 80,
+                                                lineNumber: 82,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                                 size: 20
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/BlogPost.tsx",
-                                                lineNumber: 81,
+                                                lineNumber: 83,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Home/BlogPost.tsx",
-                                        lineNumber: 76,
+                                        lineNumber: 78,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, index, true, {
                                 fileName: "[project]/components/Home/BlogPost.tsx",
-                                lineNumber: 62,
+                                lineNumber: 64,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/Home/BlogPost.tsx",
-                        lineNumber: 60,
+                        lineNumber: 62,
                         columnNumber: 9
                     }, this)
                 ]
@@ -1357,7 +1366,7 @@ function Contact() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                             className: "text-xl sm:text-2xl md:text-3xl font-medium text-gray-900 leading-snug",
-                            children: "Start Your Journey with Para ella Today"
+                            children: "Start Your Journey With Para Ella Today!"
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Contact.tsx",
                             lineNumber: 28,
@@ -1365,10 +1374,10 @@ function Contact() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "text-gray-600 max-w-lg leading-relaxed",
-                            children: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula, sed ultricies lectus elit et eros."
+                            children: "We’re here to listen, guide, and support you. Reach out to us with your questions or appointments."
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Contact.tsx",
-                            lineNumber: 32,
+                            lineNumber: 33,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1379,7 +1388,7 @@ function Contact() {
                                     children: "Follow Us"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Contact.tsx",
-                                    lineNumber: 38,
+                                    lineNumber: 41,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1391,12 +1400,12 @@ function Contact() {
                                         className: "text-[#F558A4]"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Contact.tsx",
-                                        lineNumber: 45,
+                                        lineNumber: 48,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Contact.tsx",
-                                    lineNumber: 40,
+                                    lineNumber: 43,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1408,30 +1417,30 @@ function Contact() {
                                         className: "text-[#F558A4]"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Contact.tsx",
-                                        lineNumber: 53,
+                                        lineNumber: 56,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Contact.tsx",
-                                    lineNumber: 48,
+                                    lineNumber: 51,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Home/Contact.tsx",
-                            lineNumber: 37,
+                            lineNumber: 40,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "max-w-3xl lg:-ml-52 mt-0 lg:mt-12",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$Form$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Form"], {}, void 0, false, {
                                 fileName: "[project]/components/Home/Contact.tsx",
-                                lineNumber: 59,
+                                lineNumber: 62,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Contact.tsx",
-                            lineNumber: 58,
+                            lineNumber: 61,
                             columnNumber: 11
                         }, this)
                     ]
@@ -1533,7 +1542,7 @@ function Faqs() {
                                             className: "flex justify-between items-center",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-gray-700 text-xl font-medium",
+                                                    className: "text-gray-700 text-xl font-normal",
                                                     children: faq.question
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Ui/Faqs.tsx",
@@ -1660,7 +1669,7 @@ function LinkBtn({ text, href = "#", onClick }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
         href: href,
         onClick: onClick,
-        className: "w-fit bg-[#E8F5DB] hover:bg-[#d3edc8] text-lg text-gray-900 font-medium px-10 py-2 rounded-full transition-colors cursor-pointer",
+        className: "w-fit bg-[#E8F5DB] hover:bg-[#d3edc8] text-lg text-gray-700 font-normal px-10 py-2 rounded-full transition-colors cursor-pointer",
         children: text
     }, void 0, false, {
         fileName: "[project]/components/Ui/LinkBtn.tsx",
@@ -1719,7 +1728,7 @@ function Hero() {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "text-white/90 text-base sm:text-lg font-medium tracking-wide",
-                                        children: "We Are Para ella"
+                                        children: "Not just for her, but because of her."
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Hero.tsx",
                                         lineNumber: 25,
@@ -1728,27 +1737,41 @@ function Hero() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
                                         className: "text-white font-semibold leading-tight text-4xl sm:text-5xl md:text-6xl",
                                         children: [
-                                            "Grace in Every Step,",
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {
-                                                className: "hidden sm:block"
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "whitespace-nowrap",
+                                                children: "Your Urogynaecology &"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Hero.tsx",
                                                 lineNumber: 31,
                                                 columnNumber: 17
                                             }, this),
-                                            "Glow in Every Shade."
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {
+                                                className: "hidden sm:block"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/Home/Hero.tsx",
+                                                lineNumber: 35,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "lg:whitespace-nowrap",
+                                                children: "Sexual Medicine Experts"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/Home/Hero.tsx",
+                                                lineNumber: 36,
+                                                columnNumber: 17
+                                            }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 29,
+                                        lineNumber: 30,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-white/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-md",
-                                        children: "Para ella - Not just for her, but because of her. Where timeless grace and modern strength come together in perfect harmony."
+                                        className: "text-white/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-lg",
+                                        children: "We are dedicated to addressing the full spectrum of women’s health - ranging from general gynecological concerns to overlooked intimate issues."
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 35,
+                                        lineNumber: 41,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LinkBtn"], {
@@ -1761,7 +1784,7 @@ function Hero() {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 40,
+                                        lineNumber: 50,
                                         columnNumber: 15
                                     }, this)
                                 ]
@@ -1785,7 +1808,7 @@ function Hero() {
                     className: "relative z-10 -mt-38 h-[300px] w-full mx-auto bg-gradient-to-b from-transparent via-[#FBCADD] to-[#F3C0D233]"
                 }, void 0, false, {
                     fileName: "[project]/components/Home/Hero.tsx",
-                    lineNumber: 52,
+                    lineNumber: 62,
                     columnNumber: 9
                 }, this)
             ]
@@ -2111,19 +2134,19 @@ function OurStory() {
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-gray-700 text-sm sm:text-base md:text-lg font-light leading-relaxed",
-                                    children: "Para ella was born from the idea that every woman deserves something truly special. We believe in timeless elegance, self-expression, and celebrating individuality. Our creations are more than just products - they are a tribute to the strength, beauty, and grace of every woman."
+                                    className: "text-gray-800 text-sm sm:text-base md:text-lg font-normal leading-relaxed",
+                                    children: "Para Ella–For Her, is a contemporary first-of-its-kind Urogynaecology, Sexual Medicine, Reconstructive, and Cosmetic Gynecological health Center in India that aims to restore your confidence, boldness, well-being and provides you with comfort and satisfaction that comes from being the best version of yourself. Our primary goal is to improve the quality of life for women by addressing intimate health concerns that are often overlooked or stigmatized."
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/OurStory.tsx",
                                     lineNumber: 37,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-gray-700 text-sm sm:text-base md:text-lg font-light leading-relaxed",
-                                    children: "We are dedicated to addressing the full spectrum of women’s health - ranging from general gynecological concerns like menstrual disorders, PCOs, fibroids, infections, endometriosis, menopause, congenital conditions, to overlooked intimate issues such as urogynecological conditions (incontinence, prolapse), sexual dysfunctions, post-childbirth changes, hormonal imbalances, menopausal challenges, and aesthetic gynecology."
+                                    className: "text-gray-800 text-sm sm:text-base md:text-lg font-normal leading-relaxed",
+                                    children: "At Para Ella, we believe in holistic care, which is why we specialize in sexual medicine, helping women overcome sexual dysfunction, pain, vaginismus, sexless marriage, and emotional distress related to intimacy. We create a safe and compassionate environment where women feel comfortable discussing their concerns and receiving personalized care plans tailored to their specific needs. Our team is committed to breaking the barriers of taboo and promoting open conversations about female health."
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/OurStory.tsx",
-                                    lineNumber: 44,
+                                    lineNumber: 52,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LinkBtn"], {
@@ -2131,7 +2154,7 @@ function OurStory() {
                                     href: "/about"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/OurStory.tsx",
-                                    lineNumber: 53,
+                                    lineNumber: 69,
                                     columnNumber: 13
                                 }, this)
                             ]
@@ -2161,12 +2184,12 @@ function OurStory() {
                     priority: true
                 }, void 0, false, {
                     fileName: "[project]/components/Home/OurStory.tsx",
-                    lineNumber: 59,
+                    lineNumber: 75,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Home/OurStory.tsx",
-                lineNumber: 58,
+                lineNumber: 74,
                 columnNumber: 7
             }, this)
         ]
@@ -2234,7 +2257,7 @@ function Testimonial() {
             className: "jsx-5e1c6b3b3b872e4e" + " " + "max-w-7xl mx-auto space-y-8 overflow-hidden",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "jsx-5e1c6b3b3b872e4e",
+                    className: "jsx-5e1c6b3b3b872e4e" + " " + "space-y-2",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeader$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SubHeader"], {
                             title: "Testimonials"
@@ -2247,7 +2270,7 @@ function Testimonial() {
                             className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-center",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "jsx-5e1c6b3b3b872e4e" + " " + "text-xl md:text-2xl font-medium text-gray-900",
+                                    className: "jsx-5e1c6b3b3b872e4e" + " " + "text-gray-900 text-md sm:text-lg md:text-xl lg:text-2xl font-medium",
                                     children: "Hear from Families Who Trust Para ella"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Testimonial.tsx",
@@ -2259,7 +2282,7 @@ function Testimonial() {
                                     width: 40,
                                     height: 40,
                                     alt: "leaf",
-                                    className: "opacity-90"
+                                    className: "w-16 -ml-4 -mb-6"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Home/Testimonial.tsx",
                                     lineNumber: 49,
@@ -2309,17 +2332,17 @@ function Testimonial() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                                 src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Images"].doublequote,
-                                                width: 60,
-                                                height: 60,
+                                                width: 100,
+                                                height: 100,
                                                 alt: "quote-start",
-                                                className: "mb-4"
+                                                className: "mb-12"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Testimonial.tsx",
                                                 lineNumber: 79,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-xl font-medium text-gray-900",
+                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-lg font-medium text-gray-900 mb-12",
                                                 children: item.message
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Testimonial.tsx",
@@ -2327,7 +2350,7 @@ function Testimonial() {
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-between mt-6",
+                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-between",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center gap-3",
@@ -2347,7 +2370,7 @@ function Testimonial() {
                                                                 className: "jsx-5e1c6b3b3b872e4e",
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-pink-500 font-medium",
+                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-[#F558A4] text-base font-medium",
                                                                         children: item.name
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Home/Testimonial.tsx",
@@ -2355,11 +2378,11 @@ function Testimonial() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm text-gray-700",
+                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm font-normal text-gray-900",
                                                                         children: item.country
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Home/Testimonial.tsx",
-                                                                        lineNumber: 102,
+                                                                        lineNumber: 104,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
@@ -2376,13 +2399,13 @@ function Testimonial() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                                         src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Images"].doublequote,
-                                                        width: 60,
-                                                        height: 60,
+                                                        width: 100,
+                                                        height: 100,
                                                         alt: "quote-end",
                                                         className: "rotate-180"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Home/Testimonial.tsx",
-                                                        lineNumber: 106,
+                                                        lineNumber: 110,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
@@ -2411,7 +2434,7 @@ function Testimonial() {
                             className: "jsx-5e1c6b3b3b872e4e" + " " + "custom-swiper-pagination flex justify-center cursor-pointer"
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Testimonial.tsx",
-                            lineNumber: 118,
+                            lineNumber: 122,
                             columnNumber: 11
                         }, this)
                     ]

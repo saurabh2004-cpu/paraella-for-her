@@ -666,6 +666,8 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$Su
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$Surgical$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/Services/Surgical.tsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$PageBanner$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/Ui/PageBanner.tsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$serviceData$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/data/serviceData.ts [app-rsc] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$api$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/api/navigation.react-server.js [app-rsc] (ecmascript) <locals>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/components/navigation.react-server.js [app-rsc] (ecmascript)");
 ;
 ;
 ;
@@ -675,15 +677,20 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$serviceData$2e$ts__$
 ;
 ;
 ;
-function SubService() {
-    const service = __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$serviceData$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["servicesData"][0];
+;
+function SubService({ params }) {
+    const service = __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$serviceData$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["servicesData"].find((item)=>item.slug === params.slug);
+    console.log(service);
+    if (!service) {
+        (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["notFound"])();
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$PageBanner$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["PageBanner"], {
                 title: service.title
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 14,
+                lineNumber: 27,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServicePara$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["SubServicePara"], {
@@ -691,7 +698,7 @@ function SubService() {
                 list: service.description
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 15,
+                lineNumber: 28,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServiceIntro1$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["SubServiceIntro1"], {
@@ -699,7 +706,7 @@ function SubService() {
                 list: service.introlist1
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 16,
+                lineNumber: 29,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServiceIntro2$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["SubServiceIntro2"], {
@@ -707,7 +714,7 @@ function SubService() {
                 list: service.introlist2
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 17,
+                lineNumber: 30,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$Surgical$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Surgical"], {
@@ -715,25 +722,49 @@ function SubService() {
                 list: service.surgical
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 18,
+                lineNumber: 31,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$NonSurgical$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["NonSurgical"], {
-                heading: "Noon-Surgical Treatments",
+                heading: "Non-Surgical Treatments",
                 list: service.nonsurgical
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 19,
+                lineNumber: 32,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$Faqs$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Faqs"], {}, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 23,
+                lineNumber: 36,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true);
-}
+} // import { Faqs } from "@/components/Ui/Faqs";
+ // import { NonSurgical } from "@/components/Services/NonSurgical";
+ // import { SubServiceIntro1 } from "@/components/Services/SubServiceIntro1";
+ // import { SubServiceIntro2 } from "@/components/Services/SubServiceIntro2";
+ // import { SubServicePara } from "@/components/Services/SubServicePara";
+ // import { Surgical } from "@/components/Services/Surgical";
+ // import { PageBanner } from "@/components/Ui/PageBanner";
+ // import { servicesData } from "@/data/serviceData";
+ // export default function SubService() {
+ //   const service = servicesData[0];
+ //   return (
+ //     <>
+ //       <PageBanner title={service.title} />
+ //       <SubServicePara heading={service.title} list={service.description} />
+ //       <SubServiceIntro1 heading="Why is it needed?" list={service.introlist1} />
+ //       <SubServiceIntro2 heading="Why is it done?" list={service.introlist2} />
+ //       <Surgical heading="Surgical Treatments" list={service.surgical} />
+ //       <NonSurgical
+ //         heading="Noon-Surgical Treatments"
+ //         list={service.nonsurgical}
+ //       />
+ //       <Faqs />
+ //     </>
+ //   );
+ // }
 }),
 "[project]/app/services/[slug]/page.tsx [app-rsc] (ecmascript, Next.js Server Component)", ((__turbopack_context__) => {
 

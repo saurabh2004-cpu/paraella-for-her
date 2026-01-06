@@ -1,13 +1,19 @@
-import { Check } from "lucide-react";
-import Image from "next/image";
 import React from "react";
+import Image from "next/image";
+import { Check } from "lucide-react";
+import { ServiceWhyNeeded } from "@/context/MyUserContext";
 
 interface SubServiceIntro1Props {
   heading: string;
-  list: string[];
+  needImage?: string;
+  list?: ServiceWhyNeeded[];
 }
 
-export const SubServiceIntro1 = ({ heading, list }: SubServiceIntro1Props) => {
+export const SubServiceIntro1 = ({
+  heading,
+  needImage = "/accets/ser1.png",
+  list = [],
+}: SubServiceIntro1Props) => {
   return (
     <section className="w-full pb-4 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-12">
@@ -24,7 +30,7 @@ export const SubServiceIntro1 = ({ heading, list }: SubServiceIntro1Props) => {
                   size={20}
                 />
                 <p className="text-base text-gray-900 font-normal leading-relaxed">
-                  {item}
+                  {item.text}
                 </p>
               </li>
             ))}
@@ -33,7 +39,7 @@ export const SubServiceIntro1 = ({ heading, list }: SubServiceIntro1Props) => {
 
         <div className="relative w-full min-h-[260px] sm:h-[320px] md:h-[380px] lg:h-[420px]">
           <Image
-            src="/accets/ser1.png"
+            src={needImage}
             fill
             alt="service"
             className="rounded-xl object-cover"

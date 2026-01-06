@@ -1,26 +1,75 @@
-import { Faqs } from "@/components/Ui/Faqs";
+"use client";
+
+import { useContext, useEffect } from "react";
+import { useParams } from "next/navigation";
 import { NonSurgical } from "@/components/Services/NonSurgical";
 import { SubServiceIntro1 } from "@/components/Services/SubServiceIntro1";
 import { SubServiceIntro2 } from "@/components/Services/SubServiceIntro2";
 import { SubServicePara } from "@/components/Services/SubServicePara";
 import { Surgical } from "@/components/Services/Surgical";
 import { PageBanner } from "@/components/Ui/PageBanner";
-import { servicesData } from "@/data/serviceData";
+import { MyUserContext } from "@/context/MyUserContext";
+import { ServiceFaqs } from "@/components/Ui/ServiceFaqs";
+import { Faqs } from "@/components/Ui/Faqs";
 
-export default function SubService() {
-  const service = servicesData[0];
+export default function SubServicePage() {
+  const context = useContext(MyUserContext);
+  if (!context) return null;
+
+  const { fetchServiceDetails, serviceDetails } = context;
+  const { slug } = useParams<{ slug: string }>();
+
+  useEffect(() => {
+    console.log(slug);
+    if (slug) {
+      fetchServiceDetails(slug);
+    }
+  }, [slug]);
+
+  // if (loading) {
+  //   return <p className="text-center py-10">Loading...</p>;
+  // }
+
+  if (!serviceDetails) {
+    return <p className="text-center py-10">Service not found</p>;
+  }
+
+  const surgicalList = serviceDetails.subservices?.filter(
+    (service) => service.isSurgical === true
+  );
+
+  const nonsurgicalList = serviceDetails.subservices?.filter(
+    (service) => service.isSurgical === false
+  );
+
+  const serviceFaqs = serviceDetails.faqs;
+
   return (
     <>
-      <PageBanner title={service.title} />
-      <SubServicePara heading={service.title} list={service.description} />
-      <SubServiceIntro1 heading="Why is it needed?" list={service.introlist1} />
-      <SubServiceIntro2 heading="Why is it done?" list={service.introlist2} />
-      <Surgical heading="Surgical Treatments" list={service.surgical} />
-      <NonSurgical
-        heading="Noon-Surgical Treatments"
-        list={service.nonsurgical}
+      <PageBanner
+        title={serviceDetails.name}
+        image={serviceDetails.bgImage?.url}
       />
-      <Faqs />
+      <SubServicePara
+        heading={serviceDetails.name}
+        list={serviceDetails.overview}
+      />
+      <SubServiceIntro1
+        heading="Why is it needed?"
+        needImage={serviceDetails.needImage?.url}
+        list={serviceDetails.whyNeeded}
+      />
+      <SubServiceIntro2
+        heading="Why is it done?"
+        list={serviceDetails.whyDone}
+      />
+      <Surgical heading="Surgical Treatments" list={surgicalList} />
+      <NonSurgical heading="Non-Surgical Treatments" list={nonsurgicalList} />
+      {!serviceFaqs || serviceFaqs.length === 0 ? (
+        <Faqs />
+      ) : (
+        <ServiceFaqs list={serviceFaqs} />
+      )}
     </>
   );
 }

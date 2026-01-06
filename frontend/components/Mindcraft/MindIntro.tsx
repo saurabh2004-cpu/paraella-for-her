@@ -23,34 +23,46 @@ export const MindIntro = () => {
           </div>
 
           <div className="space-y-6">
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Our Women’s Health Awareness Workshop is not just an event - it’s
-              a movement towards creating a safe and supportive space for women
-              to speak openly about their health. We believe that every woman
-              deserves access to the right information and expert guidance to
-              make informed choices about her body and well-being.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Through real-life case studies, engaging discussions, and
-              interactive Q&A sessions, our doctors will simplify complex
-              medical topics and offer practical advice that can be easily
-              applied in everyday life. From understanding early signs of
-              hormonal imbalance to adopting a balanced lifestyle, participants
-              will learn actionable steps to stay healthy at every stage of
-              life.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              In addition to medical insights, the workshop also focuses on
-              emotional and mental health — recognizing that true wellness goes
-              beyond physical care. Our experts will share ways to manage
-              stress, maintain work-life balance, and nurture self-confidence.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              In addition to medical insights, the workshop also focuses on
-              emotional and mental health — recognizing that true wellness goes
-              beyond physical care. Our experts will share ways to manage
-              stress, maintain work-life balance, and nurture self-confidence.
-            </p>
+            <div className="space-y-2">
+              <h3 className="text-lg text-[#F558A4] leading-relaxed">
+                The Talk - Age-Appropriate Sex Education Workshops
+              </h3>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Empowering young minds with knowledge, The Talk offers
+                age-appropriate sex education workshops designed to address
+                curiosity, dispel myths, and promote healthy attitudes. From
+                understanding body changes to the importance of consent and safe
+                practices, this workshop equips children and teens with the
+                tools to navigate their growing years confidently and
+                responsibly.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-lg text-[#F558A4] leading-relaxed">
+                Parent Circle - Workshops for Raising Informed Kids
+              </h3>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Parent Circle equips parents with the skills and knowledge to
+                have open and informed conversations about sex, relationships,
+                and personal safety. Addressing common challenges, these
+                workshops focus on fostering trust and communication, enabling
+                parents to guide their children through their developmental
+                stages confidently and effectively.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-lg text-[#F558A4] leading-relaxed">
+                Her Health, Her Choice - Female Sexual Health Education
+              </h3>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Her Health, Her Choice is a dedicated workshop for women to
+                learn about their sexual and reproductive health at every life
+                stage. Topics include menstrual health, menopause management,
+                sexual dysfunction treatment, and genital aesthetics. With
+                expert guidance, women can understand their bodies better and
+                make informed health choices.
+              </p>
+            </div>
           </div>
         </div>
       </div>
