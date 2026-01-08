@@ -5,6 +5,7 @@ import { Header } from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import { Images } from "@/public/accets/assets";
 import { MyUserContextProvider } from "@/context/MyUserContext";
+import { ToastContainer } from "react-toastify";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -50,6 +51,7 @@ export default function RootLayout({
       </head>
       <body className={`${poppins.variable} ${playfair.variable} antialiased`}>
         <MyUserContextProvider>
+          <ToastContainer />
           <Header />
           {children}
           <Footer />

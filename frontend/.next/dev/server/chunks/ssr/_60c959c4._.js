@@ -1782,7 +1782,7 @@ function Podcasts() {
                                     }, void 0, false, {
                                         fileName: "[project]/components/Podcast/Podcasts.tsx",
                                         lineNumber: 78,
-                                        columnNumber: 21
+                                        columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/Podcast/Podcasts.tsx",

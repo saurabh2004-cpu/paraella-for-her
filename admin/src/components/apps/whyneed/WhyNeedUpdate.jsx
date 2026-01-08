@@ -14,18 +14,9 @@ const WhyNeedUpdate = ({ isEditMode, setIsEditMode, fetchWhyNeeded }) => {
   const [initialPoints, setInitialPoints] = useState([]);
   const [deletedIds, setDeletedIds] = useState([]);
   const [image, setImage] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   // Init data
-  // useEffect(() => {
-  //   if (selectedAllService?.whyNeeded) {
-  //     const mapped = selectedAllService.whyNeeded.map((w) => ({
-  //       _id: w._id,
-  //       text: w.text,
-  //     }));
-  //     setPoints(mapped);
-  //     setInitialPoints(mapped);
-  //   }
-  // }, [selectedAllService]);
   useEffect(() => {
     if (whyNeedDetails?.whyNeeded) {
       const mapped = whyNeedDetails.whyNeeded.map((w) => ({
@@ -79,6 +70,8 @@ const WhyNeedUpdate = ({ isEditMode, setIsEditMode, fetchWhyNeeded }) => {
       fetchWhyNeeded(selectedAllService._id);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -134,8 +127,8 @@ const WhyNeedUpdate = ({ isEditMode, setIsEditMode, fetchWhyNeeded }) => {
           {/* Actions */}
           {isEditMode && (
             <Box px={3} py={3} display="flex" gap={2}>
-              <Button variant="contained" onClick={handleSave}>
-                Save
+              <Button variant="contained" onClick={handleSave} disabled={loading}>
+                {loading ? 'Saving...' : 'Save'}
               </Button>
 
               <Button variant="outlined" color="inherit" onClick={handleCancel}>

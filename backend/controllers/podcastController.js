@@ -2,44 +2,6 @@ import mongoose from "mongoose";
 import podcastModel from "../models/podcastModel.js";
 
 // Add a podcast
-// export const addPodcast = async (req, res) => {
-//   try {
-//     const { name, source } = req.body;
-
-//     if (!name || !source) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "All required fields must be provided!",
-//       });
-//     }
-
-//     const exists = await podcastModel.findOne({ name });
-//     if (exists) {
-//       return res.status(409).json({
-//         success: false,
-//         message: `${name} podcast already exists!`,
-//       });
-//     }
-
-//     const podcast = await podcastModel.create({
-//       name,
-//       source,
-//     });
-
-//     return res.status(201).json({
-//       success: true,
-//       message: "Podcast added successfully",
-//       podcast,
-//     });
-//   } catch (error) {
-//     console.error("Add podcast error:", error.message);
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
-// Add a podcast
 export const addPodcast = async (req, res) => {
   try {
     let { name, source } = req.body;
@@ -130,56 +92,6 @@ export const getPodcast = async (req, res) => {
   }
 };
 
-// Update a podcast
-// export const updatePodcast = async (req, res) => {
-//   try {
-//     const { podcastId } = req.params;
-
-//     if (!mongoose.Types.ObjectId.isValid(podcastId)) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Invalid podcast ID",
-//       });
-//     }
-
-//     const podcast = await podcastModel.findById(podcastId);
-//     if (!podcast) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "Podcast not found",
-//       });
-//     }
-
-//     const { name, source } = req.body;
-
-//     if (name && name !== podcast.name) {
-//       const exists = await podcastModel.findOne({ name });
-//       if (exists) {
-//         return res.status(409).json({
-//           success: false,
-//           message: "Podcast name already exists",
-//         });
-//       }
-//       podcast.name = name;
-//     }
-
-//     if (source !== undefined) podcast.source = source;
-
-//     const updatedPodcast = await podcast.save();
-
-//     return res.status(200).json({
-//       success: true,
-//       message: "Podcast updated successfully",
-//       podcast: updatedPodcast,
-//     });
-//   } catch (error) {
-//     console.error("Update podcast error:", error);
-//     res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
 // Update a podcast
 export const updatePodcast = async (req, res) => {
   try {

@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, ReactNode, useEffect, useState } from "react";
+import React, {
+  createContext,
+  ReactNode,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -58,6 +64,16 @@ export interface Podcast {
   source: string;
 }
 
+export interface Testimonial {
+  _id: string;
+  name: string;
+  content: string;
+  location: string;
+  image?: {
+    url: string;
+  };
+}
+
 export interface MyUserContextType {
   backendUrl: string;
 
@@ -65,9 +81,10 @@ export interface MyUserContextType {
   fetchServiceList: () => Promise<void>;
   fetchServiceDetails: (serviceId: string) => Promise<void>;
   fetchSubServiceList: () => Promise<void>;
-  fetchSubServiceDetails: (subserviceId: string) => Promise<void>;
+  // fetchSubServiceDetails: (subserviceId: string) => Promise<void>;
   fetchSubServiceByService: (serviceId: string) => Promise<void>;
   fetchPodcastList: () => Promise<void>;
+  fetchtestimonialList: () => Promise<void>;
 
   serviceWithSubserviceList: Service[];
   serviceList: Service[];
@@ -75,6 +92,7 @@ export interface MyUserContextType {
   subserviceList: SubService[];
   relatedSubserviceList: SubService[];
   podcastList: Podcast[];
+  testimonialList: Testimonial[];
 }
 
 export const MyUserContext = createContext<MyUserContextType | null>(null);
@@ -97,6 +115,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     SubService[]
   >([]);
   const [podcastList, setPodcastList] = useState<Podcast[]>([]);
+  const [testimonialList, setTestimonialList] = useState<Testimonial[]>([]);
 
   // Oprations for service
   const fetchServiceWithSubserviceList = async () => {
@@ -131,10 +150,27 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     }
   };
 
+  // const fetchServiceDetails = async (serviceId: string) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `${backendUrl}/api/service/singlewithsubservice/${serviceId}`
+  //     );
+  //     if (response.data.success) {
+  //       const service = response.data.service;
+  //       setServiceDetails(service);
+  //       console.log("My Service Details:", service);
+  //     } else {
+  //       toast.error(response.data.message);
+  //     }
+  //   } catch (error: any) {
+  //     toast.error(error.response?.data?.message || error.message);
+  //   }
+  // };
+
   const fetchServiceDetails = async (serviceId: string) => {
     try {
       const response = await axios.get(
-        `${backendUrl}/api/service/singlewithsubservice/${serviceId}`
+        `${backendUrl}/api/service/fromboth/${serviceId}`
       );
       if (response.data.success) {
         const service = response.data.service;
@@ -163,18 +199,20 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     }
   };
 
-  const fetchSubServiceDetails = async (subserviceId: string) => {
-    try {
-      const { data } = await axios.get(
-        `${backendUrl}/api/subservice/${subserviceId}`
-      );
-      if (data.success) {
-        setRelatedSubServiceList([data.subservice]);
-      }
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || error.message);
-    }
-  };
+  // const fetchSubServiceDetails = async (subserviceId: string) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `${backendUrl}/api/subservice/${subserviceId}`
+  //     );
+  //     if (response.data.success) {
+  //       const subservice = response.data.subservice;
+  //       setRelatedSubServiceList([subservice]);
+  //       setServiceDetails(subservice);
+  //     }
+  //   } catch (error: any) {
+  //     toast.error(error.response?.data?.message || error.message);
+  //   }
+  // };
 
   const fetchSubServiceByService = async (serviceId: string) => {
     try {
@@ -203,10 +241,25 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     }
   };
 
+  // Oprations for testimonial
+  const fetchtestimonialList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/testimonial/all`);
+      if (response.data.success) {
+        const testimonial = response.data.testimonial;
+        setTestimonialList(testimonial);
+        console.log("My Tstimoniallist:", testimonial);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
   useEffect(() => {
     fetchServiceWithSubserviceList();
     fetchServiceList();
     fetchPodcastList();
+    fetchtestimonialList();
   }, []);
 
   const value: MyUserContextType = {
@@ -215,9 +268,10 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     fetchServiceList,
     fetchServiceDetails,
     fetchSubServiceList,
-    fetchSubServiceDetails,
+    // fetchSubServiceDetails,
     fetchSubServiceByService,
     fetchPodcastList,
+    fetchtestimonialList,
 
     serviceWithSubserviceList,
     serviceList,
@@ -225,6 +279,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     subserviceList,
     relatedSubserviceList,
     podcastList,
+    testimonialList,
   };
 
   return (

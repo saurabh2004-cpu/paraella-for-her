@@ -3,176 +3,28 @@ import serviceModel from "../models/serviceModel.js";
 import subserviceModel from "../models/subserviceModel.js";
 
 // Add FAQs
-// export const addFaqs = async (req, res) => {
-//   try {
-//     const { question, answer, serviceId } = req.body;
-
-//     if (!question || !answer || !serviceId) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "All fields are required!",
-//       });
-//     }
-
-//     if (!mongoose.Types.ObjectId.isValid(serviceId)) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Invalid serviceId",
-//       });
-//     }
-
-//     let service = await serviceModel.findById(serviceId);
-//     let modelType = "service";
-
-//     if (!service) {
-//       service = await subserviceModel.findById(serviceId);
-//       modelType = "subservice";
-//     }
-
-//     if (!service) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "Service not available!",
-//       });
-//     }
-
-//     const exists = service.faqs.some(
-//       (f) => f.question.toLowerCase() === question.toLowerCase()
-//     );
-
-//     if (exists) {
-//       return res.status(409).json({
-//         success: false,
-//         message: "This question already exists",
-//       });
-//     }
-
-//     if (service.faqs.length >= 4) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Maximum 4 FAQs are allowed",
-//       });
-//     }
-
-//     service.faqs.push({
-//       question: question.trim(),
-//       answer: answer.trim(),
-//     });
-
-//     await service.save({ validateBeforeSave: false });
-
-//     return res.status(201).json({
-//       success: true,
-//       message: `FAQ added successfully to ${modelType}`,
-//       faqs: service.faqs,
-//     });
-//   } catch (error) {
-//     console.error("Add FAQs error:", error);
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
-
-// export const addFaqs = async (req, res) => {
-//   try {
-//     const { serviceId, faqs } = req.body || {};
-
-//     if (!serviceId || !Array.isArray(faqs) || faqs.length === 0) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "serviceId and faqs array are required!",
-//       });
-//     }
-
-//     if (!mongoose.Types.ObjectId.isValid(serviceId)) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Invalid serviceId",
-//       });
-//     }
-
-//     let service = await serviceModel.findById(serviceId);
-//     let modelType = "service";
-
-//     if (!service) {
-//       service = await subserviceModel.findById(serviceId);
-//       modelType = "subservice";
-//     }
-
-//     if (!service) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "Service not available!",
-//       });
-//     }
-
-//     service.faqs = service.faqs || [];
-
-//     if (service.faqs.length + faqs.length > 4) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Maximum 4 FAQs are allowed",
-//       });
-//     }
-
-//     const newFaqs = [];
-
-//     for (const faq of faqs) {
-//       const { question, answer } = faq || {};
-
-//       if (!question || !answer) {
-//         return res.status(400).json({
-//           success: false,
-//           message: "Each FAQ must have question and answer",
-//         });
-//       }
-
-//       const exists = service.faqs.some(
-//         (f) => f.question.toLowerCase() === question.toLowerCase()
-//       );
-
-//       if (exists) {
-//         return res.status(409).json({
-//           success: false,
-//           message: `Duplicate question found: "${question}"`,
-//         });
-//       }
-
-//       newFaqs.push({
-//         question: question.trim(),
-//         answer: answer.trim(),
-//       });
-//     }
-
-//     service.faqs.push(...newFaqs);
-
-//     await service.save({ validateBeforeSave: false });
-
-//     return res.status(201).json({
-//       success: true,
-//       message: `FAQs added successfully to ${modelType}`,
-//       faqs: service.faqs,
-//     });
-//   } catch (error) {
-//     console.error("Add FAQs error:", error);
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
-
 export const addFaqs = async (req, res) => {
   try {
-    const { serviceId } = req.params;
-    const { whyDone, deletedIds } = req.body;
+    const { faqs, serviceId } = req.body;
 
-    if (!Array.isArray(whyDone)) {
+    if (!faqs || !serviceId) {
       return res.status(400).json({
         success: false,
-        message: "whyDone must be an array",
+        message: "faqs array and serviceId are required",
+      });
+    }
+
+    if (!Array.isArray(faqs)) {
+      return res.status(400).json({
+        success: false,
+        message: "faqs must be an array",
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId",
       });
     }
 
@@ -191,51 +43,53 @@ export const addFaqs = async (req, res) => {
       });
     }
 
-    service.whyDone = service.whyDone || [];
+    service.faqs = service.faqs || [];
 
-    // delete
-    if (Array.isArray(deletedIds)) {
-      service.whyDone = service.whyDone.filter(
-        (w) => !deletedIds.includes(w._id.toString())
-      );
-    }
+    // Existing questions
+    const existingQuestions = service.faqs.map((f) =>
+      f.question.trim().toLowerCase()
+    );
 
-    const existingTexts = service.whyDone.map((w) => w.text.toLowerCase());
+    // Filter valid + unique FAQs
+    const newFaqs = faqs.filter((f) => {
+      if (!f.question || !f.answer) return false;
+      return !existingQuestions.includes(f.question.trim().toLowerCase());
+    });
 
-    for (const w of whyDone) {
-      if (!w.text) continue;
-
-      if (w._id) {
-        const existing = service.whyDone.id(w._id);
-        if (existing) existing.text = w.text.trim();
-      } else {
-        if (existingTexts.includes(w.text.toLowerCase())) {
-          return res.status(409).json({
-            success: false,
-            message: `Duplicate WhyDone: ${w.text}`,
-          });
-        }
-        service.whyDone.push({ text: w.text.trim() });
-      }
-    }
-
-    if (service.whyDone.length > 10) {
-      return res.status(400).json({
+    if (!newFaqs.length) {
+      return res.status(409).json({
         success: false,
-        message: "Maximum 10 points allowed",
+        message: "All provided FAQs already exist",
       });
     }
 
-    await service.save();
+    if (service.faqs.length + newFaqs.length > 10) {
+      return res.status(400).json({
+        success: false,
+        message: "Maximum 10 FAQs allowed",
+      });
+    }
 
-    res.status(200).json({
-      success: true,
-      message: `WhyDone updated for ${modelType}`,
-      whyDone: service.whyDone,
+    newFaqs.forEach((f) => {
+      service.faqs.push({
+        question: f.question.trim(),
+        answer: f.answer.trim(),
+      });
     });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: err.message });
+
+    await service.save({ validateBeforeSave: false });
+
+    res.status(201).json({
+      success: true,
+      message: `FAQs added successfully to ${modelType}`,
+      faqs: service.faqs,
+    });
+  } catch (error) {
+    console.error("Add FAQs error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
   }
 };
 
@@ -347,87 +201,6 @@ export const getSingleFaq = async (req, res) => {
   }
 };
 
-export const bulkUpdateFaqs = async (req, res) => {
-  try {
-    const { serviceId } = req.params;
-    const { faqs, deletedIds } = req.body;
-
-    if (!Array.isArray(faqs)) {
-      return res.status(400).json({
-        success: false,
-        message: "faqs must be an array",
-      });
-    }
-
-    let service = await serviceModel.findById(serviceId);
-    let modelType = "service";
-
-    if (!service) {
-      service = await subserviceModel.findById(serviceId);
-      modelType = "subservice";
-    }
-
-    if (!service) {
-      return res.status(404).json({
-        success: false,
-        message: "Service not found",
-      });
-    }
-
-    service.faqs = service.faqs || [];
-
-    // delete
-    if (Array.isArray(deletedIds)) {
-      service.faqs = service.faqs.filter(
-        (f) => !deletedIds.includes(f._id.toString())
-      );
-    }
-
-    const existingQuestions = service.faqs.map((f) => f.question.toLowerCase());
-
-    for (const f of faqs) {
-      if (!f.question || !f.answer) continue;
-
-      if (f._id) {
-        const existing = service.faqs.id(f._id);
-        if (existing) {
-          existing.question = f.question.trim();
-          existing.answer = f.answer.trim();
-        }
-      } else {
-        if (existingQuestions.includes(f.question.toLowerCase())) {
-          return res.status(409).json({
-            success: false,
-            message: `Duplicate FAQ: ${f.question}`,
-          });
-        }
-        service.faqs.push({
-          question: f.question.trim(),
-          answer: f.answer.trim(),
-        });
-      }
-    }
-
-    if (service.faqs.length > 4) {
-      return res.status(400).json({
-        success: false,
-        message: "Maximum 4 FAQs allowed",
-      });
-    }
-
-    await service.save();
-
-    res.status(200).json({
-      success: true,
-      message: `FAQs updated for ${modelType}`,
-      faqs: service.faqs,
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: err.message });
-  }
-};
-
 // Update FAQ
 export const updateFaq = async (req, res) => {
   try {
@@ -512,6 +285,96 @@ export const updateFaq = async (req, res) => {
   } catch (error) {
     console.error("Update FAQ error:", error);
     return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const bulkUpdateFaqs = async (req, res) => {
+  try {
+    const { serviceId } = req.params;
+    const { faqs = [], deletedIds = [] } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId",
+      });
+    }
+
+    let service = await serviceModel.findById(serviceId);
+    let modelType = "service";
+
+    if (!service) {
+      service = await subserviceModel.findById(serviceId);
+      modelType = "subservice";
+    }
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not available",
+      });
+    }
+
+    service.faqs = service.faqs || [];
+
+    if (deletedIds.length) {
+      service.faqs = service.faqs.filter(
+        (f) => !deletedIds.includes(f._id.toString())
+      );
+    }
+
+    const questionSet = new Set(
+      service.faqs.map((f) => f.question.trim().toLowerCase())
+    );
+
+    for (const f of faqs) {
+      if (!f.question || !f.answer) continue;
+
+      const questionKey = f.question.trim().toLowerCase();
+
+      if (f._id) {
+        const existing = service.faqs.id(f._id);
+        if (existing) {
+          existing.question = f.question.trim();
+          existing.answer = f.answer.trim();
+        }
+      } else {
+        if (questionSet.has(questionKey)) {
+          return res.status(409).json({
+            success: false,
+            message: `Duplicate FAQ: ${f.question}`,
+          });
+        }
+
+        service.faqs.push({
+          question: f.question.trim(),
+          answer: f.answer.trim(),
+        });
+
+        questionSet.add(questionKey);
+      }
+    }
+
+    if (service.faqs.length > 4) {
+      return res.status(400).json({
+        success: false,
+        message: "Maximum 4 FAQs allowed",
+      });
+    }
+
+    await service.save();
+
+    res.status(200).json({
+      success: true,
+      message: `FAQs updated successfully for ${modelType}`,
+      faqs: service.faqs,
+    });
+  } catch (error) {
+    console.error("Bulk FAQ Update Error:", error);
+    res.status(500).json({
       success: false,
       message: error.message,
     });

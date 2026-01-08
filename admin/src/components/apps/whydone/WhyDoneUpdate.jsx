@@ -15,14 +15,13 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
 
   // Init data
   useEffect(() => {
-    if (whyDoneDetails?.whyDone?.length) {
-      setPoints(
-        whyDoneDetails.whyDone.map((w) => ({
-          _id: w._id,
-          text: w.text,
-        })),
-      );
-      setDeletedIds([]);
+    if (whyDoneDetails?.whyDone) {
+      const mapped = whyDoneDetails.whyDone.map((w) => ({
+        _id: w._id,
+        text: w.text,
+      }));
+      setPoints(mapped);
+      setDeletedIds(mapped);
     }
   }, [whyDoneDetails]);
 
@@ -61,16 +60,18 @@ const WhyDoneUpdate = ({ isEditMode, setIsEditMode, fetchWhyDone }) => {
       fd.append('points', JSON.stringify(cleanedPoints));
       fd.append('deletedIds', JSON.stringify(deletedIds));
 
-      setLoading(true);
-
       await axios.put(
         `${backendUrl}/api/whydone/bulk/${selectedAllService2._id}`,
+        fd,
+        // {
+        //   points: cleanedPoints,
+        //   deletedIds,
+        // },
         {
-          points: cleanedPoints,
-          deletedIds,
-        },
-        {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
         },
       );
 

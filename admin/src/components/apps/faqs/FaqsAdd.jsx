@@ -17,28 +17,33 @@ import { MyContext } from '../../../context/MyContext';
 const FaqsAdd = () => {
   const { backendUrl, token, allserviceList, fetchFaqs } = useContext(MyContext);
 
-  const [serviceId, setServiceId] = useState('');
-  const [faqsText, setFaqsText] = useState('');
   const [modal, setModal] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const toggle = () => setModal((p) => !p);
 
-  const toggle = () => setModal((prev) => !prev);
+  const [serviceId, setServiceId] = useState('');
+  const [faqs, setFaqs] = useState([{ question: '', answer: '' }]);
+  const [loading, setLoading] = useState(false);
 
   const resetForm = () => {
     setServiceId('');
-    setFaqsText('');
+    setFaqs([{ question: '', answer: '' }]);
   };
 
-  const handleFaqsChange = (e) => {
-    const value = e.target.value;
-    const lines = value.split('\n').filter(Boolean);
+  const handleChange = (index, field, value) => {
+    const updated = [...faqs];
+    updated[index][field] = value;
+    setFaqs(updated);
+  };
 
-    if (lines.length > 10) {
-      toast.error('Maximum 10 FAQs allowed');
-      return;
+  const addFaq = () => {
+    if (faqs.length >= 10) {
+      return toast.error('Maximum 10 FAQs allowed');
     }
+    setFaqs([...faqs, { question: '', answer: '' }]);
+  };
 
-    setFaqsText(value);
+  const removeFaq = (index) => {
+    setFaqs(faqs.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e) => {
@@ -48,40 +53,29 @@ const FaqsAdd = () => {
       return toast.error('Please select a service');
     }
 
-    const faqs = faqsText
-      .split('\n')
-      .map((line) => {
-        const [question, answer] = line.split('|');
-        if (!question || !answer) return null;
+    const cleanedFaqs = faqs
+      .map((f) => ({
+        question: f.question.trim(),
+        answer: f.answer.trim(),
+      }))
+      .filter((f) => f.question && f.answer);
 
-        return {
-          question: question.trim(),
-          answer: answer.trim(),
-        };
-      })
-      .filter(Boolean);
-
-    if (!faqs.length) {
-      return toast.error('At least one valid FAQ is required');
-    }
-
-    if (faqs.length > 10) {
-      return toast.error('Maximum 10 FAQs allowed');
+    if (!cleanedFaqs.length) {
+      return toast.error('At least one FAQ is required');
     }
 
     try {
       setLoading(true);
 
-      const res = await axios.put(
-        `${backendUrl}/api/faqs/bulk/${serviceId}`,
+      const res = await axios.post(
+        `${backendUrl}/api/faqs/add`,
         {
-          faqs,
-          deletedIds: [],
+          serviceId,
+          faqs: cleanedFaqs,
         },
         {
           headers: {
             Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
           },
         },
       );
@@ -109,11 +103,7 @@ const FaqsAdd = () => {
         <DialogTitle>Add FAQs</DialogTitle>
 
         <DialogContent>
-          <DialogContentText>
-            Add FAQs (max 10). Format per line:
-            <br />
-            <b>Question ? | Answer</b>
-          </DialogContentText>
+          <DialogContentText>Add FAQs (maximum 10)</DialogContentText>
 
           <Box mt={3}>
             <form onSubmit={handleSubmit}>
@@ -141,16 +131,39 @@ const FaqsAdd = () => {
                 {/* FAQs */}
                 <Box>
                   <FormLabel>FAQs</FormLabel>
-                  <TextField
-                    multiline
-                    rows={6}
-                    fullWidth
-                    size="small"
-                    value={faqsText}
-                    onChange={handleFaqsChange}
-                    placeholder="What is this? | This is an answer"
-                    helperText={`${faqsText.split('\n').filter(Boolean).length}/10 FAQs`}
-                  />
+
+                  <Stack spacing={2}>
+                    {faqs.map((f, i) => (
+                      <Stack key={i} spacing={1}>
+                        <TextField
+                          label="Question"
+                          size="small"
+                          value={f.question}
+                          onChange={(e) => handleChange(i, 'question', e.target.value)}
+                        />
+                        <TextField
+                          label="Answer"
+                          size="small"
+                          multiline
+                          rows={3}
+                          value={f.answer}
+                          onChange={(e) => handleChange(i, 'answer', e.target.value)}
+                        />
+
+                        {faqs.length > 1 && (
+                          <Button color="error" onClick={() => removeFaq(i)}>
+                            Remove
+                          </Button>
+                        )}
+                      </Stack>
+                    ))}
+                  </Stack>
+
+                  {faqs.length < 10 && (
+                    <Button sx={{ mt: 1 }} onClick={addFaq}>
+                      + Add FAQ
+                    </Button>
+                  )}
                 </Box>
 
                 {/* Actions */}
@@ -158,7 +171,6 @@ const FaqsAdd = () => {
                   <Button type="submit" variant="contained" disabled={loading}>
                     {loading ? 'Submitting...' : 'Submit'}
                   </Button>
-
                   <Button variant="outlined" color="error" onClick={toggle} disabled={loading}>
                     Cancel
                   </Button>

@@ -3,78 +3,6 @@ import serviceModel from "../models/serviceModel.js";
 import subserviceModel from "../models/subserviceModel.js";
 
 // Add Why Done
-// export const addWhyDone = async (req, res) => {
-//   try {
-//     const { text, serviceId } = req.body || {};
-
-//     if (!text || !serviceId) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Text and serviceId are required!",
-//       });
-//     }
-
-//     if (!mongoose.Types.ObjectId.isValid(serviceId)) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Invalid serviceId",
-//       });
-//     }
-
-//     let service = await serviceModel.findById(serviceId);
-//     let modelType = "service";
-
-//     if (!service) {
-//       service = await subserviceModel.findById(serviceId);
-//       modelType = "subservice";
-//     }
-
-//     if (!service) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "Service not available!",
-//       });
-//     }
-
-//     service.whyDone = service.whyDone || [];
-
-//     const exists = service.whyDone.some(
-//       (w) => w.text.toLowerCase() === text.toLowerCase()
-//     );
-
-//     if (exists) {
-//       return res.status(409).json({
-//         success: false,
-//         message: "This point already exists",
-//       });
-//     }
-
-//     if (service.whyDone.length >= 10) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Maximum 10 Why Done points are allowed",
-//       });
-//     }
-
-//     service.whyDone.push({
-//       text: text.trim(),
-//     });
-
-//     await service.save({ validateBeforeSave: false });
-
-//     return res.status(201).json({
-//       success: true,
-//       message: `Why Done added successfully to ${modelType}`,
-//       whyDone: service.whyDone,
-//     });
-//   } catch (error) {
-//     console.error("Add Why Done error:", error);
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
 export const addWhyDone = async (req, res) => {
   try {
     const { whyDone, serviceId } = req.body;
@@ -108,23 +36,15 @@ export const addWhyDone = async (req, res) => {
       });
     }
 
-    let parsedWhyDone;
-    try {
-      parsedWhyDone =
-        typeof whyDone === "string" ? JSON.parse(whyDone) : whyDone;
-    } catch (err) {
+    // const parsedWhyDone = JSON.parse(whyDone);
+    if (!Array.isArray(whyDone)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid whyDone format",
+        message: "Why Done must be an array",
       });
     }
 
-    if (!Array.isArray(parsedWhyDone)) {
-      return res.status(400).json({
-        success: false,
-        message: "whyDone must be an array",
-      });
-    }
+    const parsedWhyDone = whyDone;
 
     service.whyDone = service.whyDone || [];
 
@@ -132,25 +52,29 @@ export const addWhyDone = async (req, res) => {
       w.text.trim().toLowerCase()
     );
 
-    const uniqueTexts = parsedWhyDone
-      .map((t) => t.trim())
-      .filter((t) => !existingTexts.includes(t.toLowerCase()));
+    const incomingTexts = parsedWhyDone.map((t) => t.trim().toLowerCase());
 
-    if (!uniqueTexts.length) {
+    const newUniqueTexts = incomingTexts.filter(
+      (text) => !existingTexts.includes(text)
+    );
+
+    if (newUniqueTexts.length === 0) {
       return res.status(409).json({
         success: false,
         message: "All provided points already exist",
       });
     }
 
-    if (service.whyDone.length + uniqueTexts.length > 10) {
+    const totalAfterAdd = service.whyDone.length + newUniqueTexts.length;
+
+    if (totalAfterAdd > 10) {
       return res.status(400).json({
         success: false,
         message: "Maximum 10 Why Done points allowed",
       });
     }
 
-    uniqueTexts.forEach((text) => {
+    newUniqueTexts.forEach((text) => {
       service.whyDone.push({ text });
     });
 
@@ -369,6 +293,13 @@ export const bulkUpdateWhyDone = async (req, res) => {
     const { serviceId } = req.params;
     const { points, deletedIds } = req.body;
 
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid serviceId",
+      });
+    }
+
     let service = await serviceModel.findById(serviceId);
     let modelType = "service";
 
@@ -384,10 +315,10 @@ export const bulkUpdateWhyDone = async (req, res) => {
       });
     }
 
-    const parsedPoints = Array.isArray(points) ? points : [];
-    const parsedDeletedIds = Array.isArray(deletedIds) ? deletedIds : [];
+    const parsedPoints = points ? JSON.parse(points) : [];
+    const parsedDeletedIds = deletedIds ? JSON.parse(deletedIds) : [];
 
-    if (parsedDeletedIds.length) {
+    if (parsedDeletedIds.length > 0) {
       service.whyDone = service.whyDone.filter(
         (w) => !parsedDeletedIds.includes(w._id.toString())
       );
@@ -400,12 +331,13 @@ export const bulkUpdateWhyDone = async (req, res) => {
         const existing = service.whyDone.id(p._id);
         if (existing) existing.text = p.text.trim();
       } else {
-        if (existingTexts.includes(p.text.toLowerCase())) {
+        if (existingTexts.includes(p.text.trim().toLowerCase())) {
           return res.status(409).json({
             success: false,
             message: `Duplicate point: ${p.text}`,
           });
         }
+
         service.whyDone.push({ text: p.text.trim() });
       }
     }

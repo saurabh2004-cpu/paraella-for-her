@@ -1,10 +1,1 @@
-[00:00:03.105] Server  LOG      ✓ Ready in 2.3s
-[00:00:48.035] Server  LOG      ○ Compiling / ...
-[00:00:51.363] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
-[00:04:48.730] Server  LOG        Reload env: .env
-[00:04:48.796] Server  LOG      ✓ Compiled in 1ms
-[00:04:48.960] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./node_modules/next/dist/client/image-component.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:04:49.660] Server  LOG        Reload env: .env
-[00:04:49.848] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./node_modules/next/dist/client/image-component.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:04:51.593] Browser WARN    Image with src "/_next/static/media/faq1c.092cd994.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
-[00:06:47.829] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
+[00:00:02.250] Server  LOG      ✓ Ready in 1712ms

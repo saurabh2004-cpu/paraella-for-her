@@ -6,6 +6,7 @@ import {
   deleteService,
   getAllService,
   getService,
+  getServiceOrSubservice,
   getServicesWithSubservices,
   getSingleServiceWithSubservices,
   updateService,
@@ -18,6 +19,7 @@ const serviceRouter = express.Router();
 serviceRouter.post("/create", isAdmin, serviceUpload, createService);
 serviceRouter.get("/all", getAllService);
 serviceRouter.get("/allwithsubservice", getServicesWithSubservices);
+serviceRouter.get("/fromboth/:serviceId", getServiceOrSubservice);
 serviceRouter.get(
   "/singlewithsubservice/:serviceId",
   getSingleServiceWithSubservices

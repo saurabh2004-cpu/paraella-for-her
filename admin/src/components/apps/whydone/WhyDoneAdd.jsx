@@ -17,44 +17,43 @@ import { MyContext } from '../../../context/MyContext';
 
 const WhyDoneAdd = () => {
   const { backendUrl, token, allserviceList, fetchWhyDone } = useContext(MyContext);
-  const [serviceId, setServiceId] = useState('');
-  const [points, setPoints] = useState('');
   const [modal, setModal] = useState(false);
+  const toggle = () => setModal(!modal);
+  const [values, setValues] = useState({
+    serviceId: '',
+    points: [''],
+  });
   const [loading, setLoading] = useState(false);
 
-  const toggle = () => setModal(!modal);
-
-  const handlePointsChange = (e) => {
-    const value = e.target.value;
-    const lines = value.split('\n').filter(Boolean);
-
-    if (lines.length > 10) {
-      toast.error('Maximum 10 points allowed');
-      return;
-    }
-
-    setPoints(value);
+  const handlePointsChange = (index, value) => {
+    const updated = [...values.points];
+    updated[index] = value;
+    setValues((prev) => ({ ...prev, points: updated }));
   };
 
-  const resetForm = () => {
-    setServiceId('');
-    setPoints('');
+  const addPoints = () => {
+    if (values.points.length >= 10) return;
+    setValues((prev) => ({ ...prev, points: [...prev.points, ''] }));
+  };
+
+  const removePoints = (index) => {
+    setValues((prev) => ({
+      ...prev,
+      points: prev.points.filter((_, i) => i !== index),
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!serviceId) {
-      toast.error('Please select a service');
+    if (!values.serviceId) {
+      toast.error('Please select a service or subservice');
       return;
     }
 
-    const whyDoneArray = points
-      .split('\n')
-      .map((p) => p.trim())
-      .filter(Boolean);
+    const whyDoneArray = values.points.map((p) => p.trim()).filter(Boolean);
 
-    if (!whyDoneArray.length) {
+    if (whyDoneArray.length === 0) {
       toast.error('At least one point is required');
       return;
     }
@@ -65,26 +64,32 @@ const WhyDoneAdd = () => {
     }
 
     const fd = new FormData();
-    fd.append('serviceId', serviceId);
+    fd.append('serviceId', values.serviceId);
     fd.append('whyDone', JSON.stringify(whyDoneArray));
 
     try {
       setLoading(true);
+
       const response = await axios.post(
         `${backendUrl}/api/whydone/add`,
+        // fd,
         {
-          serviceId,
+          serviceId: values.serviceId,
           whyDone: whyDoneArray,
         },
         {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
         },
       );
-      await fetchWhyDone(serviceId);
-      toast.success(response.data.message || 'Why Done points added');
-      resetForm();
+      await fetchWhyDone(values.serviceId);
+      toast.success(response.data.message || 'Why Done points added successfully');
       toggle();
+      setValues({ serviceId: '', points: [''] });
     } catch (error) {
+      console.error(error.response?.data || error.message);
       toast.error(error.response?.data?.message || error.message);
     } finally {
       setLoading(false);
@@ -104,7 +109,7 @@ const WhyDoneAdd = () => {
 
         <DialogContent>
           <DialogContentText>
-            Select a service and enter up to 10 points (one per line)
+            Select a service and why done support max 10 points.
           </DialogContentText>
 
           <Box mt={3}>
@@ -117,8 +122,8 @@ const WhyDoneAdd = () => {
                     select
                     size="small"
                     fullWidth
-                    value={serviceId}
-                    onChange={(e) => setServiceId(e.target.value)}
+                    value={values.serviceId}
+                    onChange={(e) => setValues({ ...values, serviceId: e.target.value })}
                     SelectProps={{ native: true }}
                   >
                     <option value="">Select Service</option>
@@ -130,10 +135,37 @@ const WhyDoneAdd = () => {
                   </TextField>
                 </Box>
 
-                {/* Why Needed Points */}
+                {/* Why Done Points */}
                 <Box>
-                  <FormLabel>Why Done Points</FormLabel>
-                  <TextField
+                  <FormLabel>Points</FormLabel>
+                  <Stack spacing={1}>
+                    {values.points.map((item, index) => (
+                      <Stack key={index} direction="row" spacing={1} alignItems="center">
+                        <TextField
+                          size="small"
+                          multiline
+                          rows={2}
+                          fullWidth
+                          value={item}
+                          onChange={(e) => handlePointsChange(index, e.target.value)}
+                        />
+
+                        {values.points.length > 1 && (
+                          <Button color="error" onClick={() => removePoints(index)}>
+                            ✕
+                          </Button>
+                        )}
+                      </Stack>
+                    ))}
+                  </Stack>
+
+                  {values.points.length < 10 && (
+                    <Button sx={{ mt: 1 }} onClick={addPoints}>
+                      + Add Point
+                    </Button>
+                  )}
+
+                  {/* <TextField
                     multiline
                     rows={6}
                     fullWidth
@@ -142,12 +174,17 @@ const WhyDoneAdd = () => {
                     onChange={handlePointsChange}
                     placeholder="One point per line"
                     helperText={`${points.split('\n').filter(Boolean).length}/10 points`}
-                  />
+                  /> */}
                 </Box>
 
                 {/* Buttons */}
                 <Box>
-                  <Button type="submit" variant="contained" sx={{ mr: 1 }} disabled={loading}>
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    sx={{ mr: 1 }}
+                    disabled={loading || !values.serviceId || values.points.every((p) => !p.trim())}
+                  >
                     {loading ? 'Submitting...' : 'Submit'}
                   </Button>
                   <Button variant="contained" color="error" onClick={toggle} disabled={loading}>

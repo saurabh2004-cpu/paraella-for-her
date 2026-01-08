@@ -1,6 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import React, { useContext, useState } from 'react';
+import React, { useContext } from 'react';
 import {
   Box,
   Button,
@@ -19,20 +19,19 @@ import BlankCard from '../../shared/BlankCard';
 import { IconPencil, IconTrash, IconDeviceFloppy, IconX } from '@tabler/icons-react';
 import emailIcon from 'src/assets/images/breadcrumb/emailSv.png';
 import { MyContext } from '../../../context/MyContext';
-import ServiceUpdate from './ServiceUpdate';
+import { useNavigate } from 'react-router';
 
 const ServiceDetails = () => {
   const theme = useTheme();
-  const [isEditMode, setIsEditMode] = useState(false);
-  const [formData, setFormData] = useState(null);
+  const navigate = useNavigate();
 
-  const { selectedService, fetchServiceList, fetchServiceDetails, deleteService } =
-    useContext(MyContext);
+  const { selectedService, deleteService } = useContext(MyContext);
 
   const warningColor = theme.palette.warning.main;
 
   const handleEditClick = () => {
-    setIsEditMode(!isEditMode);
+    if (!selectedService?._id) return;
+    navigate(`/apps/service/update`);
   };
 
   const handleDelete = () => {
@@ -52,16 +51,12 @@ const ServiceDetails = () => {
           <Box p={3} py={2} display={'flex'} alignItems="center">
             <Typography variant="h5">Service Details</Typography>
             <Stack gap={0} direction="row" ml={'auto'}>
-              <Tooltip title={!isEditMode ? 'Edit' : 'Cancel'}>
+              <Tooltip title="Edit">
                 <IconButton onClick={handleEditClick}>
-                  {!isEditMode ? (
-                    <IconPencil size="18" stroke={1.3} />
-                  ) : (
-                    // <IconDeviceFloppy size="18" stroke={1.3} />
-                    <IconX size="18" stroke={1.3} />
-                  )}
+                  <IconPencil size="18" stroke={1.3} />
                 </IconButton>
               </Tooltip>
+
               <Tooltip title="Delete">
                 <IconButton onClick={handleDelete}>
                   <IconTrash size="18" stroke={1.3} />
@@ -72,149 +67,136 @@ const ServiceDetails = () => {
           <Divider />
           {/* Service Table Part */}
           <Box sx={{ overflow: 'auto' }}>
-            {!isEditMode ? (
-              <Box>
-                <Box p={3}>
-                  <Avatar
-                    variant="rounded"
-                    alt={selectedService.bgImage}
-                    src={selectedService.bgImage.url}
-                    sx={{
-                      width: '100%',
-                      height: 220,
-                      borderRadius: 2,
-                      objectFit: 'cover',
-                    }}
-                  />
+            <Box>
+              <Box p={3}>
+                <Avatar
+                  variant="rounded"
+                  alt={selectedService.bgImage}
+                  src={selectedService.bgImage.url}
+                  sx={{
+                    width: '100%',
+                    height: 220,
+                    borderRadius: 2,
+                    objectFit: 'cover',
+                  }}
+                />
 
-                  <Box display="flex" alignItems="center">
-                    <Box sx={{ mt: 2 }}>
-                      <Typography variant="h6" mb={1}>
-                        {selectedService.name}
-                      </Typography>
-                      <Typography variant="subtitle2" color="text.secondary">
-                        {selectedService.description}
-                      </Typography>
-                    </Box>
+                <Box display="flex" alignItems="center">
+                  <Box sx={{ mt: 2 }}>
+                    <Typography variant="h6" mb={1}>
+                      {selectedService.name}
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      {selectedService.description}
+                    </Typography>
                   </Box>
-
-                  <Grid container>
-                    <Grid
-                      mt={4}
-                      size={{
-                        lg: 12,
-                        xs: 12,
-                      }}
-                    >
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        Overview
-                      </Typography>
-                      {selectedService.overview.map((item, index) => (
-                        <Typography key={index} variant="subtitle2" color="text.secondary" mb={0.8}>
-                          {item.paragraph}
-                        </Typography>
-                      ))}
-                    </Grid>
-
-                    <Grid
-                      mt={4}
-                      size={{
-                        lg: 6,
-                        xs: 12,
-                      }}
-                    >
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        Why Needed
-                      </Typography>
-                      {selectedService.whyNeeded.map((item, index) => (
-                        <Typography key={index} variant="subtitle2">
-                          {item.text}
-                        </Typography>
-                      ))}
-                    </Grid>
-
-                    <Grid
-                      mt={4}
-                      size={{
-                        lg: 6,
-                        xs: 12,
-                      }}
-                    >
-                      <Avatar
-                        variant="rounded"
-                        alt={selectedService.needImage}
-                        src={selectedService.needImage?.url}
-                        sx={{
-                          width: '100%',
-                          height: 220,
-                          borderRadius: 2,
-                          objectFit: 'cover',
-                        }}
-                      />
-                    </Grid>
-
-                    <Grid
-                      mt={4}
-                      size={{
-                        lg: 12,
-                        xs: 12,
-                      }}
-                    >
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        Why Done
-                      </Typography>
-                      {selectedService.whyDone.map((item, index) => (
-                        <Typography key={index} variant="subtitle2">
-                          {item.text}
-                        </Typography>
-                      ))}
-                    </Grid>
-
-                    <Grid
-                      mt={4}
-                      size={{
-                        lg: 12,
-                        xs: 12,
-                      }}
-                    >
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        FAQs
-                      </Typography>
-                      {selectedService.faqs.map((item, index) => (
-                        <div key={index}>
-                          <Typography variant="subtitle2">{item.question}</Typography>
-                          <Typography variant="subtitle1" color="text.secondary" mb={0.8}>
-                            {item.answer}
-                          </Typography>
-                        </div>
-                      ))}
-                    </Grid>
-                  </Grid>
                 </Box>
 
-                <Divider />
-                <Box p={3} gap={1} display="flex">
-                  <Button
-                    color="primary"
-                    variant="contained"
-                    size="small"
-                    onClick={handleEditClick}
+                <Grid container>
+                  <Grid
+                    mt={4}
+                    size={{
+                      lg: 12,
+                      xs: 12,
+                    }}
                   >
-                    Edit
-                  </Button>
-                  <Button color="error" variant="contained" size="small" onClick={handleDelete}>
-                    Delete
-                  </Button>
-                </Box>
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      Overview
+                    </Typography>
+                    {selectedService.overview.map((item, index) => (
+                      <Typography key={index} variant="subtitle2" color="text.secondary" mb={0.8}>
+                        {item.paragraph}
+                      </Typography>
+                    ))}
+                  </Grid>
+
+                  <Grid
+                    mt={4}
+                    size={{
+                      lg: 6,
+                      xs: 12,
+                    }}
+                  >
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      Why Needed
+                    </Typography>
+                    {selectedService.whyNeeded.map((item, index) => (
+                      <Typography key={index} variant="subtitle2">
+                        {item.text}
+                      </Typography>
+                    ))}
+                  </Grid>
+
+                  <Grid
+                    mt={4}
+                    size={{
+                      lg: 6,
+                      xs: 12,
+                    }}
+                  >
+                    <Avatar
+                      variant="rounded"
+                      alt={selectedService.needImage}
+                      src={selectedService.needImage?.url}
+                      sx={{
+                        width: '100%',
+                        height: 220,
+                        borderRadius: 2,
+                        objectFit: 'cover',
+                      }}
+                    />
+                  </Grid>
+
+                  <Grid
+                    mt={4}
+                    size={{
+                      lg: 12,
+                      xs: 12,
+                    }}
+                  >
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      Why Done
+                    </Typography>
+                    {selectedService.whyDone.map((item, index) => (
+                      <Typography key={index} variant="subtitle2">
+                        {item.text}
+                      </Typography>
+                    ))}
+                  </Grid>
+
+                  <Grid
+                    mt={4}
+                    size={{
+                      lg: 12,
+                      xs: 12,
+                    }}
+                  >
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      FAQs
+                    </Typography>
+                    {selectedService.faqs.map((item, index) => (
+                      <div key={index}>
+                        <Typography variant="subtitle2">{item.question}</Typography>
+                        <Typography variant="subtitle1" color="text.secondary" mb={0.8}>
+                          {item.answer}
+                        </Typography>
+                      </div>
+                    ))}
+                  </Grid>
+                </Grid>
               </Box>
-            ) : (
-              <ServiceUpdate
-                isEditMode={isEditMode}
-                setIsEditMode={setIsEditMode}
-                fetchServiceList={fetchServiceList}
-                fetchServiceDetails={fetchServiceDetails}
-              />
-            )}
+
+              <Divider />
+              <Box p={3} gap={1} display="flex">
+                <Button color="primary" variant="contained" size="small" onClick={handleEditClick}>
+                  Edit
+                </Button>
+
+                <Button color="error" variant="contained" size="small" onClick={handleDelete}>
+                  Delete
+                </Button>
+              </Box>
+            </Box>
           </Box>
         </>
       ) : (

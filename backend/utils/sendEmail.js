@@ -13,7 +13,7 @@ export const sendAdminEmail = async (formData) => {
 
   const mailOptions = {
     from: `"Website Form" <${process.env.EMAIL_USER}>`,
-    to: process.env.ADMIN_EMAIL,
+    to: process.env.EMAIL_RECEIVER,
     subject: "📩 New Form Submission",
     html: `
       <h2>New Form Submission</h2>

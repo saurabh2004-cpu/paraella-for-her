@@ -17,25 +17,42 @@ import { MyContext } from '../../../context/MyContext';
 
 const WhyNeedAdd = () => {
   const { backendUrl, token, allserviceList, fetchWhyNeeded } = useContext(MyContext);
-  const [serviceId, setServiceId] = useState('');
-  const [points, setPoints] = useState('');
-  const [image, setImage] = useState(null);
   const [modal, setModal] = useState(false);
-
   const toggle = () => setModal(!modal);
+  const [values, setValues] = useState({
+    serviceId: '',
+    points: [''],
+  });
+  const [image, setImage] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handlePointsChange = (index, value) => {
+    const updated = [...values.points];
+    updated[index] = value;
+    setValues((prev) => ({ ...prev, points: updated }));
+  };
+
+  const addPoints = () => {
+    if (values.points.length >= 10) return;
+    setValues((prev) => ({ ...prev, points: [...prev.points, ''] }));
+  };
+
+  const removePoints = (index) => {
+    setValues((prev) => ({
+      ...prev,
+      points: prev.points.filter((_, i) => i !== index),
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!serviceId) {
-      toast.error('Please select a service');
+    if (!values.serviceId) {
+      toast.error('Please select a service or subservice');
       return;
     }
 
-    const whyNeededArray = points
-      .split('\n')
-      .map((p) => p.trim())
-      .filter(Boolean);
+    const whyNeededArray = values.points.map((p) => p.trim()).filter(Boolean);
 
     if (whyNeededArray.length === 0) {
       toast.error('At least one point is required');
@@ -48,22 +65,26 @@ const WhyNeedAdd = () => {
     }
 
     const fd = new FormData();
-    fd.append('serviceId', serviceId);
+    fd.append('serviceId', values.serviceId);
     fd.append('whyNeeded', JSON.stringify(whyNeededArray));
     if (image) fd.append('needImage', image);
 
     try {
+      setLoading(true);
+
       const response = await axios.post(`${backendUrl}/api/whyneed/add`, fd, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      await fetchWhyNeeded(serviceId);
-      toast.success(response.data.message);
-      setServiceId('');
-      setPoints('');
-      setImage(null);
+      toast.success(response.data.message || 'Why Need Points added successfully');
+      await fetchWhyNeeded(values.serviceId);
       toggle();
+      setValues({ serviceId: '', points: [''] });
+      setImage(null);
     } catch (error) {
+      console.error(error.response?.data || error.message);
       toast.error(error.response?.data?.message || error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -80,7 +101,7 @@ const WhyNeedAdd = () => {
 
         <DialogContent>
           <DialogContentText>
-            Select a service and enter up to 10 points (one per line)
+            Select a service and why need support max 10 points.
           </DialogContentText>
 
           <Box mt={3}>
@@ -93,8 +114,8 @@ const WhyNeedAdd = () => {
                     select
                     size="small"
                     fullWidth
-                    value={serviceId}
-                    onChange={(e) => setServiceId(e.target.value)}
+                    value={values.serviceId}
+                    onChange={(e) => setValues({ ...values, serviceId: e.target.value })}
                     SelectProps={{ native: true }}
                   >
                     <option value="">Select Service</option>
@@ -108,21 +129,38 @@ const WhyNeedAdd = () => {
 
                 {/* Why Needed Points */}
                 <Box>
-                  <FormLabel>Why Needed Points</FormLabel>
-                  <TextField
-                    multiline
-                    rows={6}
-                    fullWidth
-                    size="small"
-                    value={points}
-                    onChange={(e) => setPoints(e.target.value)}
-                    placeholder="One point per line"
-                  />
+                  <FormLabel>Points</FormLabel>
+                  <Stack spacing={1}>
+                    {values.points.map((item, index) => (
+                      <Stack key={index} direction="row" spacing={1} alignItems="center">
+                        <TextField
+                          size="small"
+                          multiline
+                          rows={2}
+                          fullWidth
+                          value={item}
+                          onChange={(e) => handlePointsChange(index, e.target.value)}
+                        />
+
+                        {values.points.length > 1 && (
+                          <Button color="error" onClick={() => removePoints(index)}>
+                            ✕
+                          </Button>
+                        )}
+                      </Stack>
+                    ))}
+                  </Stack>
+
+                  {values.points.length < 10 && (
+                    <Button sx={{ mt: 1 }} onClick={addPoints}>
+                      + Add Point
+                    </Button>
+                  )}
                 </Box>
 
                 {/* Image */}
                 <Box>
-                  <FormLabel>Need Image (optional) </FormLabel>
+                  <FormLabel>Need Image: </FormLabel>
                   <input
                     type="file"
                     accept="image/*"
@@ -136,9 +174,14 @@ const WhyNeedAdd = () => {
                     type="submit"
                     variant="contained"
                     sx={{ mr: 1 }}
-                    disabled={!serviceId || !points}
+                    disabled={
+                      loading ||
+                      !values.serviceId ||
+                      values.points.every((p) => !p.trim()) ||
+                      !image
+                    }
                   >
-                    Submit
+                    {loading ? 'Submitting...' : 'Submit'}
                   </Button>
                   <Button variant="contained" color="error" onClick={toggle}>
                     Cancel

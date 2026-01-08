@@ -63,8 +63,14 @@ export default function SubServicePage() {
         heading="Why is it done?"
         list={serviceDetails.whyDone}
       />
-      <Surgical heading="Surgical Treatments" list={surgicalList} />
-      <NonSurgical heading="Non-Surgical Treatments" list={nonsurgicalList} />
+      {surgicalList && surgicalList.length > 0 && (
+        <Surgical heading="Surgical Treatments" list={surgicalList} />
+      )}
+
+      {nonsurgicalList && nonsurgicalList.length > 0 && (
+        <NonSurgical heading="Non-Surgical Treatments" list={nonsurgicalList} />
+      )}
+
       {!serviceFaqs || serviceFaqs.length === 0 ? (
         <Faqs />
       ) : (

@@ -6,6 +6,7 @@ import { LinkBtn } from "../Ui/LinkBtn";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useContext, useRef } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
+import Link from "next/link";
 
 type ServiceCardProps = {
   item: any;
@@ -48,13 +49,14 @@ function ServiceCard({
         </h2>
 
         <div className="flex flex-wrap gap-3">
-          {item.subservices.map(({ name, index }: any) => (
-            <span
-              key={index}
+          {item.subservices.map(({ _id, name }: any) => (
+            <Link
+              href={`/services/${_id}`}
+              key={_id}
               className="px-5 py-2 bg-[#FFF2F6] hover:bg-[#FBCADD] text-gray-800 rounded-full text-sm sm:text-base md:text-lg shadow-sm transition"
             >
               {name}
-            </span>
+            </Link>
           ))}
         </div>
 

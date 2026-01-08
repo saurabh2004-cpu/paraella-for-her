@@ -1,10 +1,10 @@
 import { Faqs } from "@/components/Ui/Faqs";
-import { Testimonial } from "@/components/Home/Testimonial";
 import { About } from "@/components/TrainingAcademy/About";
 import { Mentor } from "@/components/TrainingAcademy/Mentor";
 import { Register } from "@/components/TrainingAcademy/Register";
 import { UpComing } from "@/components/TrainingAcademy/UpComing";
 import { PageBanner } from "@/components/Ui/PageBanner";
+import { Testimonial } from "@/components/Ui/Testimonial";
 
 export default function TrainingAcademy() {
   return (

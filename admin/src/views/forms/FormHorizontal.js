@@ -23,23 +23,23 @@ const BCrumb = [
     title: 'Home',
   },
   {
-    title: 'Horizontal Form',
+    title: 'Add Service Form',
   },
 ];
 
 const FormHorizontal = () => {
   return (
-    <PageContainer title="Horizontal Form" description="this is Horizontal Form page">
+    <PageContainer title="Add Service Form" description="this is Add Service Form page">
       {/* breadcrumb */}
-      <Breadcrumb title="Horizontal Form" items={BCrumb} />
+      <Breadcrumb title="Add Service Form" items={BCrumb} />
       {/* end breadcrumb */}
       <Grid container spacing={3}>
         <Grid size={12}>
-          <ParentCard title="Basic Layout" codeModel={<BasicLayoutCode />}>
+          <ParentCard title="Add Service Details" codeModel={<BasicLayoutCode />}>
             <BasicLayout />
           </ParentCard>
         </Grid>
-        <Grid size={12}>
+        {/* <Grid size={12}>
           <ParentCard title="Basic with Icons" codeModel={<BasicIconsCode />}>
             <BasicIcons />
           </ParentCard>
@@ -65,7 +65,7 @@ const FormHorizontal = () => {
             Form with Tabs
           </Typography>
           <FormTabs />
-        </Grid>
+        </Grid> */}
       </Grid>
     </PageContainer>
   );

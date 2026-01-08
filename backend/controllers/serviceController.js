@@ -3,85 +3,9 @@ import { v2 as cloudinary } from "cloudinary";
 import serviceModel from "../models/serviceModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
 import { safeJSON } from "../utils/safeJson.js";
+import subserviceModel from "../models/subserviceModel.js";
 
 // Create a service
-// export const createService = async (req, res) => {
-//   const uploadedCloudinaryIds = [];
-
-//   try {
-//     const {
-//       name,
-//       description,
-//       overview,
-//       whyNeeded,
-//       whyDone,
-//       isActive = true,
-//     } = req.body;
-
-//     const image = req.files?.image?.[0];
-//     const bgImage = req.files?.bgImage?.[0];
-//     const needImage = req.files?.needImage?.[0];
-
-//     if (!name || !description || !image || !bgImage) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "All required fields and images must be provided!",
-//       });
-//     }
-
-//     const exists = await serviceModel.findOne({ name });
-//     if (exists) {
-//       return res.status(409).json({
-//         success: false,
-//         message: `${name} service already exists!`,
-//       });
-//     }
-
-//     // Upload images
-//     const imageData = await uploadImage(image, "services");
-//     uploadedCloudinaryIds.push(imageData.publicId);
-
-//     const bgImageData = await uploadImage(bgImage, "services");
-//     uploadedCloudinaryIds.push(bgImageData.publicId);
-
-//     let needImageData = null;
-
-//     if (needImage) {
-//       needImageData = await uploadImage(needImage, "services");
-//       uploadedCloudinaryIds.push(needImageData.publicId);
-//     }
-
-//     const service = await serviceModel.create({
-//       name,
-//       description,
-//       overview: safeJSON(overview),
-//       whyNeeded: safeJSON(whyNeeded),
-//       whyDone: safeJSON(whyDone),
-//       isActive,
-//       image: imageData,
-//       bgImage: bgImageData,
-//       ...(needImageData && { needImage: needImageData }),
-//     });
-
-//     return res.status(201).json({
-//       success: true,
-//       message: "Service created successfully",
-//       service,
-//     });
-//   } catch (error) {
-//     console.error("Create service error:", error.message);
-
-//     // Rollback Cloudinary uploads
-//     for (const publicId of uploadedCloudinaryIds) {
-//       await cloudinary.uploader.destroy(publicId);
-//     }
-
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
 export const createService = async (req, res) => {
   const uploadedCloudinaryIds = [];
 
@@ -188,10 +112,7 @@ export const getAllService = async (req, res) => {
   }
 };
 
-// import mongoose from "mongoose";
-// import serviceModel from "../models/serviceModel.js";
-// import subserviceModel from "../models/subserviceModel.js";
-
+// Get services with subservices
 export const getServicesWithSubservices = async (req, res) => {
   try {
     const services = await serviceModel.aggregate([
@@ -262,12 +183,11 @@ export const getService = async (req, res) => {
   }
 };
 
-// Fetch a single service + its subservices
+// Get a single service with its subservices
 export const getSingleServiceWithSubservices = async (req, res) => {
   try {
     const { serviceId } = req.params;
 
-    // Validate ID
     if (!mongoose.Types.ObjectId.isValid(serviceId)) {
       return res.status(400).json({
         success: false,
@@ -275,16 +195,15 @@ export const getSingleServiceWithSubservices = async (req, res) => {
       });
     }
 
-    // Aggregate service + its subservices
     const services = await serviceModel.aggregate([
       {
         $match: { _id: new mongoose.Types.ObjectId(serviceId) },
       },
       {
         $lookup: {
-          from: "subservices", // subservice collection
-          localField: "_id", // service _id
-          foreignField: "mainService", // reference in subservice
+          from: "subservices",
+          localField: "_id",
+          foreignField: "mainService",
           as: "subservices",
         },
       },
@@ -299,11 +218,71 @@ export const getSingleServiceWithSubservices = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      service: services[0], // return single service with subservices
+      service: services[0],
     });
   } catch (error) {
     console.error("Get single service error:", error.message);
     res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get a single service either from serviceModel or from subserviceModel
+export const getServiceOrSubservice = async (req, res) => {
+  try {
+    const { serviceId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(serviceId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid ID",
+      });
+    }
+
+    const objectId = new mongoose.Types.ObjectId(serviceId);
+
+    const service = await serviceModel.aggregate([
+      { $match: { _id: objectId } },
+      {
+        $lookup: {
+          from: "subservices",
+          localField: "_id",
+          foreignField: "mainService",
+          as: "subservices",
+        },
+      },
+    ]);
+
+    if (service.length > 0) {
+      return res.status(200).json({
+        success: true,
+        type: "service",
+        service: service[0],
+      });
+    }
+
+    const subservice = await subserviceModel
+      .findById(objectId)
+      .populate("mainService", "title slug")
+      .lean();
+
+    if (subservice) {
+      return res.status(200).json({
+        success: true,
+        type: "subservice",
+        service: subservice,
+      });
+    }
+
+    return res.status(404).json({
+      success: false,
+      message: "Service not found",
+    });
+  } catch (error) {
+    console.error("Get service error:", error.message);
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -344,11 +323,17 @@ export const updateService = async (req, res) => {
     }
 
     if (description !== undefined) service.description = description;
-    // if (overview !== undefined) service.overview = safeJSON(overview);
     if (overview !== undefined) {
       const parsedOverview = safeJSON(overview)
         .map((item) => item.trim())
         .filter(Boolean);
+
+      if (parsedOverview.length === 0) {
+        return res.status(400).json({
+          success: false,
+          message: "At least one overview paragraph is required",
+        });
+      }
 
       if (parsedOverview.length > 4) {
         return res.status(400).json({

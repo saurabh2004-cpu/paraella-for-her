@@ -31,7 +31,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                                 width: 200,
                                 height: 200,
                                 alt: "Background Shape",
-                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto opacity-80   ",
+                                className: "   w-24 sm:w-28 md:w-32 lg:w-40    h-auto   ",
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -44,7 +44,7 @@ function SubHeader({ title, bgImage = "/accets/subheadingbg.png", align = "cente
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-700 font-medium z-10    text-center   ",
+                            className: "   text-lg sm:text-2xl md:text-3xl    text-gray-900 font-normal z-10    text-center   ",
                             children: title
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/SubHeader.tsx",
@@ -1550,7 +1550,7 @@ function Faqs() {
                                             className: "flex justify-between items-center",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-gray-700 text-xl font-medium",
+                                                    className: "text-gray-700 text-xl font-normal",
                                                     children: faq.question
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Ui/Faqs.tsx",
@@ -1704,10 +1704,10 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "z-10 max-w-lg text-white space-y-3 md:ml-6",
+                className: "z-10 max-w-lg text-white space-y-4 md:ml-6",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                        className: "text-3xl sm:text-4xl md:text-5xl font-bold",
+                        className: "text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold",
                         children: title
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
@@ -1719,7 +1719,7 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                         children: description
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 31,
+                        lineNumber: 33,
                         columnNumber: 9
                     }, this)
                 ]

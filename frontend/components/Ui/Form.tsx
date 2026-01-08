@@ -1,5 +1,9 @@
+"use client";
+
 import { div } from "framer-motion/client";
 import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { toast } from "react-toastify";
 
 interface FormProps {
   isRgister?: boolean;
@@ -12,8 +16,81 @@ export function Form({
   space,
   btnText = "Send Message",
 }: FormProps) {
+  const [loading, setLoading] = useState(false);
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    specialization: "",
+    hospitalName: "",
+    preferredCourse: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const { firstName, lastName, email, phone, message } = formData;
+
+    if (!firstName || !lastName || !email || !phone || !message) {
+      toast.error("Please fill all required fields");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/form/create`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Something went wrong");
+      }
+
+      toast.success("Form submitted successfully");
+
+      // reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        specialization: "",
+        hospitalName: "",
+        preferredCourse: "",
+        message: "",
+      });
+    } catch (error: any) {
+      toast.error(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <form
+      onSubmit={handleSubmit}
       className={`bg-[#FFC7DA] rounded-2xl space-y-8 ${
         space ? "p-6 sm:p-8 lg:py-12 lg:px-24" : "p-6 sm:p-8"
       }
@@ -26,7 +103,10 @@ export function Form({
           </label>
           <input
             type="text"
+            required
             id="firstName"
+            value={formData.firstName}
+            onChange={handleChange}
             className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
           />
         </div>
@@ -38,6 +118,9 @@ export function Form({
           <input
             type="text"
             id="lastName"
+            required
+            value={formData.lastName}
+            onChange={handleChange}
             className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
           />
         </div>
@@ -49,8 +132,11 @@ export function Form({
             Email
           </label>
           <input
-            type="email"
             id="email"
+            type="email"
+            required
+            value={formData.email}
+            onChange={handleChange}
             className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
           />
         </div>
@@ -60,8 +146,10 @@ export function Form({
             Phone
           </label>
           <input
-            type="text"
             id="phone"
+            required
+            value={formData.phone}
+            onChange={handleChange}
             className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
           />
         </div>
@@ -78,8 +166,10 @@ export function Form({
                 Specialization
               </label>
               <input
-                type="text"
                 id="specialization"
+                required
+                value={formData.specialization}
+                onChange={handleChange}
                 className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
               />
             </div>
@@ -89,8 +179,10 @@ export function Form({
                 Hospital Name
               </label>
               <input
-                type="text"
                 id="hospitalName"
+                required
+                value={formData.hospitalName}
+                onChange={handleChange}
                 className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
               />
             </div>
@@ -103,25 +195,21 @@ export function Form({
             >
               Preferred Course
             </label>
-
             <div className="relative">
               <select
                 id="preferredCourse"
-                defaultValue=""
-                className="w-full mt-1 bg-white rounded-full px-4 py-2 pr-10 outline-none cursor-pointer appearance-none"
+                required
+                value={formData.preferredCourse}
+                onChange={handleChange}
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 pr-10 outline-none appearance-none"
               >
-                <option value="" disabled>
-                  Select a course
-                </option>
+                <option value="">Select a course</option>
                 <option value="course1">Course 1</option>
                 <option value="course2">Course 2</option>
                 <option value="course3">Course 3</option>
-                <option value="course4">Course 4</option>
-                <option value="course5">Course 5</option>
               </select>
-
-              <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-gray-700">
-                <ChevronDown size={24} />
+              <span className="absolute inset-y-0 right-4 flex items-center">
+                <ChevronDown size={22} />
               </span>
             </div>
           </div>
@@ -134,15 +222,19 @@ export function Form({
         </label>
         <textarea
           id="message"
+          required
+          value={formData.message}
+          onChange={handleChange}
           className="w-full mt-1 bg-white rounded-2xl px-4 py-3 h-28 outline-none resize-none"
         />
       </div>
 
       <button
         type="submit"
+        disabled={loading}
         className="w-fit bg-[#CA0958] text-white py-2 px-12 rounded-full text-lg font-medium hover:opacity-90 transition cursor-pointer"
       >
-        {btnText}
+        {loading ? "Sending..." : btnText}
       </button>
     </form>
   );

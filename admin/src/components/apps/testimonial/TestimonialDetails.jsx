@@ -19,11 +19,11 @@ import BlankCard from '../../shared/BlankCard';
 import { IconPencil, IconTrash, IconDeviceFloppy, IconX } from '@tabler/icons-react';
 import emailIcon from 'src/assets/images/breadcrumb/emailSv.png';
 import { MyContext } from '../../../context/MyContext';
-import TestimonialUpdate from './TestimonialUpdate';
+import { useNavigate } from 'react-router';
 
 const TestimonialDetails = () => {
   const theme = useTheme();
-  const [isEditMode, setIsEditMode] = useState(false);
+  const navigate = useNavigate();
 
   const {
     selectedTestimonial,
@@ -36,7 +36,8 @@ const TestimonialDetails = () => {
   const warningColor = theme.palette.warning.main;
 
   const handleEditClick = () => {
-    setIsEditMode(!isEditMode);
+    if (!selectedTestimonial?._id) return;
+    navigate(`/apps/testimonial/update`);
   };
 
   const handleDelete = () => {
@@ -58,16 +59,12 @@ const TestimonialDetails = () => {
           <Box p={3} py={2} display={'flex'} alignItems="center">
             <Typography variant="h5">Testimonial Details</Typography>
             <Stack gap={0} direction="row" ml={'auto'}>
-              <Tooltip title={!isEditMode ? 'Edit' : 'Cancel'}>
+              <Tooltip title="Edit">
                 <IconButton onClick={handleEditClick}>
-                  {!isEditMode ? (
-                    <IconPencil size="18" stroke={1.3} />
-                  ) : (
-                    // <IconDeviceFloppy size="18" stroke={1.3} />
-                    <IconX size="18" stroke={1.3} />
-                  )}
+                  <IconPencil size="18" stroke={1.3} />
                 </IconButton>
               </Tooltip>
+
               <Tooltip title="Delete">
                 <IconButton onClick={handleDelete}>
                   <IconTrash size="18" stroke={1.3} />
@@ -78,79 +75,65 @@ const TestimonialDetails = () => {
           <Divider />
           {/* Service Table Part */}
           <Box sx={{ overflow: 'auto' }}>
-            {!isEditMode ? (
-              <Box>
-                <Grid container>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 6,
-                      xs: 12,
-                    }}
-                  >
-                    <Box display="flex" alignItems="center" sx={{ m: 2, ml: 3 }}>
-                      <Typography variant="h6" mb={1}>
-                        Name :{' '}
-                      </Typography>
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        {testimonialDetails.name}
-                      </Typography>
-                    </Box>
-                    <Box display="flex" alignItems="center" sx={{ m: 2, ml: 3 }}>
-                      <Typography variant="h6" mb={1}>
-                        Location :{' '}
-                      </Typography>
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        {testimonialDetails.location}
-                      </Typography>
-                    </Box>
-                    <Box display="" alignItems="left" sx={{ m: 2, ml: 3 }}>
-                      <Typography variant="h6" mb={1}>
-                        Content :{' '}
-                      </Typography>
-                      <Typography variant="subtitle1" fontWeight={600} mb={1}>
-                        {testimonialDetails.content}
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid
-                    mt={4}
-                    size={{
-                      lg: 6,
-                      xs: 12,
-                    }}
-                  >
-                    <Avatar
-                      variant="rounded"
-                      src={testimonialDetails?.image?.url}
-                      sx={{ width: '100%', height: 220 }}
-                    />
-                  </Grid>
+            <Box>
+              <Grid container>
+                <Grid
+                  mt={4}
+                  size={{
+                    lg: 6,
+                    xs: 12,
+                  }}
+                >
+                  <Box display="flex" alignItems="center" sx={{ m: 2, ml: 3 }}>
+                    <Typography variant="h6" mb={1}>
+                      Name :{' '}
+                    </Typography>
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      {testimonialDetails.name}
+                    </Typography>
+                  </Box>
+                  <Box display="flex" alignItems="center" sx={{ m: 2, ml: 3 }}>
+                    <Typography variant="h6" mb={1}>
+                      Location :{' '}
+                    </Typography>
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      {testimonialDetails.location}
+                    </Typography>
+                  </Box>
+                  <Box display="" alignItems="left" sx={{ m: 2, ml: 3 }}>
+                    <Typography variant="h6" mb={1}>
+                      Content :{' '}
+                    </Typography>
+                    <Typography variant="subtitle1" fontWeight={600} mb={1}>
+                      {testimonialDetails.content}
+                    </Typography>
+                  </Box>
                 </Grid>
+                <Grid
+                  mt={4}
+                  size={{
+                    lg: 6,
+                    xs: 12,
+                  }}
+                >
+                  <Avatar
+                    variant="rounded"
+                    src={testimonialDetails?.image?.url}
+                    sx={{ width: '100%', height: 220 }}
+                  />
+                </Grid>
+              </Grid>
 
-                <Divider />
-                <Box p={3} gap={1} display="flex">
-                  <Button
-                    color="primary"
-                    variant="contained"
-                    size="small"
-                    onClick={handleEditClick}
-                  >
-                    Edit
-                  </Button>
-                  <Button color="error" variant="contained" size="small" onClick={handleDelete}>
-                    Delete
-                  </Button>
-                </Box>
+              <Divider />
+              <Box p={3} gap={1} display="flex">
+                <Button color="primary" variant="contained" size="small" onClick={handleEditClick}>
+                  Edit
+                </Button>
+                <Button color="error" variant="contained" size="small" onClick={handleDelete}>
+                  Delete
+                </Button>
               </Box>
-            ) : (
-              <TestimonialUpdate
-                isEditMode={isEditMode}
-                setIsEditMode={setIsEditMode}
-                fetchTestimonialList={fetchTestimonialList}
-                fetchTestimonialDetails={fetchTestimonialDetails}
-              />
-            )}
+            </Box>
           </Box>
         </>
       ) : (

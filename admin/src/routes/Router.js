@@ -13,12 +13,28 @@ const ModernDash = Loadable(lazy(() => import('../views/dashboard/Modern')));
 
 /* ****Apps***** */
 const Service = Loadable(lazy(() => import('../views/apps/service/Service')));
+const ServiceCreate = Loadable(lazy(() => import('../components/apps/service/ServiceCreate')));
+const ServiceUpdate = Loadable(lazy(() => import('../components/apps/service/ServiceUpdate')));
 const SubService = Loadable(lazy(() => import('../views/apps/subservice/SubService')));
+const SubServiceCreate = Loadable(
+  lazy(() => import('../components/apps/subservice/SubServiceCreate')),
+);
+const SubServiceUpdate = Loadable(
+  lazy(() => import('../components/apps/subservice/SubServiceUpdate')),
+);
 const WhyNeed = Loadable(lazy(() => import('../views/apps/whyneed/WhyNeed')));
 const WhyDone = Loadable(lazy(() => import('../views/apps/whydone/WhyDone')));
 const Faqs = Loadable(lazy(() => import('../views/apps/faqs/Faqs')));
 const Podcast = Loadable(lazy(() => import('../views/apps/podcast/Podcast')));
+const PodcastCreate = Loadable(lazy(() => import('../components/apps/podcast/PodcastCreate')));
+const PodcastUpdate = Loadable(lazy(() => import('../components/apps/podcast/PodcastUpdate')));
 const Testimonial = Loadable(lazy(() => import('../views/apps/testimonial/Testimonial')));
+const TestimonialCreate = Loadable(
+  lazy(() => import('../components/apps/testimonial/TestimonialCreate')),
+);
+const TestimonialUpdate = Loadable(
+  lazy(() => import('../components/apps/testimonial/TestimonialUpdate')),
+);
 const Form = Loadable(lazy(() => import('../views/apps/form/Form')));
 
 // authentication
@@ -37,12 +53,20 @@ const Router = [
       { path: '/', element: <Navigate to="/dashboards/modern" /> },
       { path: '/dashboards/modern', exact: true, element: <ModernDash /> },
       { path: '/apps/service', element: <Service /> },
+      { path: '/apps/service/create', element: <ServiceCreate /> },
+      { path: '/apps/service/update', element: <ServiceUpdate /> },
       { path: '/apps/subservice', element: <SubService /> },
+      { path: '/apps/subservice/create', element: <SubServiceCreate /> },
+      { path: '/apps/subservice/update', element: <SubServiceUpdate /> },
       { path: '/apps/whyneed', element: <WhyNeed /> },
       { path: '/apps/whydone', element: <WhyDone /> },
       { path: '/apps/faqs', element: <Faqs /> },
       { path: '/apps/podcast', element: <Podcast /> },
+      { path: '/apps/podcast/create', element: <PodcastCreate /> },
+      { path: '/apps/podcast/update', element: <PodcastUpdate /> },
       { path: '/apps/testimonial', element: <Testimonial /> },
+      { path: '/apps/testimonial/create', element: <TestimonialCreate /> },
+      { path: '/apps/testimonial/update', element: <TestimonialUpdate /> },
       { path: '/apps/form', element: <Form /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],
