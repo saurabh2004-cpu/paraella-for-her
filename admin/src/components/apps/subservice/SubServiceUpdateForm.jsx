@@ -21,12 +21,20 @@ const SubServiceUpdateForm = () => {
     name: '',
     description: '',
     overview: [''],
+    whyNeeded: [],
+    whyDone: [],
     isSurgical: false,
     mainService: '',
   });
 
+  const [faqs, setFaqs] = useState([]);
+  const [deletedFaqIds, setDeletedFaqIds] = useState([]);
+
+  const [deletedWhyIds, setDeletedWhyIds] = useState([]);
+  const [deletedWhyDoneIds, setDeletedWhyDoneIds] = useState([]);
   const [image, setImage] = useState(null);
   const [bgImage, setBgImage] = useState(null);
+  const [needImage, setNeedImage] = useState(null);
   const [loading, setLoading] = useState(false);
 
   //  Initial data
@@ -36,9 +44,27 @@ const SubServiceUpdateForm = () => {
         name: selectedSubService.name || '',
         description: selectedSubService.description || '',
         overview: selectedSubService.overview?.map((o) => o.paragraph) || [''],
+        whyNeeded:
+          selectedSubService.whyNeeded?.map((w) => ({
+            _id: w._id,
+            text: w.text,
+          })) || [],
+        whyDone:
+          selectedSubService.whyDone?.map((w) => ({
+            _id: w._id,
+            text: w.text,
+          })) || [],
+
         isSurgical: selectedSubService.isSurgical || false,
         mainService: selectedSubService.mainService || '',
       });
+      setFaqs(
+        selectedSubService.faqs?.map((f) => ({
+          _id: f._id,
+          question: f.question,
+          answer: f.answer,
+        })) || [],
+      );
     }
   }, [selectedSubService]);
 
@@ -61,6 +87,81 @@ const SubServiceUpdateForm = () => {
     }));
   };
 
+  // Why Needed handlers
+  const handleWhyChange = (index, value) => {
+    const updated = [...values.whyNeeded];
+    updated[index].text = value;
+    setValues((p) => ({ ...p, whyNeeded: updated }));
+  };
+
+  const addWhy = () => {
+    if (values.whyNeeded.length >= 10) return;
+    setValues((p) => ({
+      ...p,
+      whyNeeded: [...p.whyNeeded, { text: '' }],
+    }));
+  };
+
+  const removeWhy = (index) => {
+    const item = values.whyNeeded[index];
+    if (item?._id) {
+      setDeletedWhyIds((p) => [...p, item._id]);
+    }
+
+    setValues((p) => ({
+      ...p,
+      whyNeeded: p.whyNeeded.filter((_, i) => i !== index),
+    }));
+  };
+
+  // Why Done handlers
+  const handleWhyDoneChange = (index, value) => {
+    const updated = [...values.whyDone];
+    updated[index].text = value;
+    setValues((p) => ({ ...p, whyDone: updated }));
+  };
+
+  const addWhyDone = () => {
+    if (values.whyDone.length >= 10) return;
+    setValues((p) => ({
+      ...p,
+      whyDone: [...p.whyDone, { text: '' }],
+    }));
+  };
+
+  const removeWhyDone = (index) => {
+    const item = values.whyDone[index];
+
+    if (item?._id) {
+      setDeletedWhyDoneIds((p) => [...p, item._id]);
+    }
+
+    setValues((p) => ({
+      ...p,
+      whyDone: p.whyDone.filter((_, i) => i !== index),
+    }));
+  };
+
+  // Faqs handlers
+  const handleFaqChange = (index, field, value) => {
+    const updated = [...faqs];
+    updated[index][field] = value;
+    setFaqs(updated);
+  };
+
+  const addFaq = () => {
+    if (faqs.length >= 4) return;
+    setFaqs((p) => [...p, { question: '', answer: '' }]);
+  };
+
+  const removeFaq = (index) => {
+    const item = faqs[index];
+    if (item?._id) {
+      setDeletedFaqIds((p) => [...p, item._id]);
+    }
+    setFaqs((p) => p.filter((_, i) => i !== index));
+  };
+
   //  Submit (UPDATE)
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -71,6 +172,27 @@ const SubServiceUpdateForm = () => {
     }
 
     const overviewArray = values.overview.map((o) => o.trim()).filter(Boolean);
+    const whyPayload = values.whyNeeded
+      .map((w) => ({
+        ...(w._id && { _id: w._id }),
+        text: w.text.trim(),
+      }))
+      .filter((w) => w.text);
+
+    const whyDonePayload = values.whyDone
+      .map((w) => ({
+        ...(w._id && { _id: w._id }),
+        text: w.text.trim(),
+      }))
+      .filter((w) => w.text);
+
+    const faqPayload = faqs
+      .map((f) => ({
+        ...(f._id && { _id: f._id }),
+        question: f.question.trim(),
+        answer: f.answer.trim(),
+      }))
+      .filter((f) => f.question && f.answer);
 
     if (
       !values.name.trim() ||
@@ -78,12 +200,27 @@ const SubServiceUpdateForm = () => {
       overviewArray.length === 0 ||
       !values.mainService
     ) {
-      toast.error('All required fields must be filled');
+      toast.error('Name, description, overview and main service required');
       return;
     }
 
     if (overviewArray.length > 4) {
       toast.error('Maximum 4 overview paragraphs allowed');
+      return;
+    }
+
+    if (whyPayload.length > 10) {
+      toast.error('Maximum 10 Why Needed points allowed');
+      return;
+    }
+
+    if (whyDonePayload.length > 10) {
+      toast.error('Maximum 10 Why Done points allowed');
+      return;
+    }
+
+    if (faqPayload.length > 4) {
+      toast.error('Maximum 4 FAQs allowed');
       return;
     }
 
@@ -94,8 +231,33 @@ const SubServiceUpdateForm = () => {
     formData.append('isSurgical', values.isSurgical);
     formData.append('mainService', values.mainService);
 
+    if (whyPayload.length) {
+      formData.append('whyNeeded', JSON.stringify(whyPayload));
+    }
+
+    if (deletedWhyIds.length) {
+      formData.append('whyDeletedIds', JSON.stringify(deletedWhyIds));
+    }
+
+    if (whyDonePayload.length) {
+      formData.append('whyDone', JSON.stringify(whyDonePayload));
+    }
+
+    if (deletedWhyDoneIds.length) {
+      formData.append('whyDoneDeletedIds', JSON.stringify(deletedWhyDoneIds));
+    }
+
+    if (faqPayload.length) {
+      formData.append('faqs', JSON.stringify(faqPayload));
+    }
+
+    if (deletedFaqIds.length) {
+      formData.append('faqDeletedIds', JSON.stringify(deletedFaqIds));
+    }
+
     if (image) formData.append('image', image);
     if (bgImage) formData.append('bgImage', bgImage);
+    if (needImage) formData.append('needImage', needImage);
 
     try {
       setLoading(true);
@@ -110,7 +272,6 @@ const SubServiceUpdateForm = () => {
 
       fetchSubServiceList?.();
       fetchSubServiceDetails?.(selectedSubService._id);
-
       window.history.back();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Update failed');
@@ -124,6 +285,32 @@ const SubServiceUpdateForm = () => {
   return (
     <form onSubmit={handleSubmit}>
       <Grid container spacing={3}>
+        {/* Main Image */}
+        <Grid size={{ xs: 12, sm: 3 }}>
+          <CustomFormLabel>Main Image</CustomFormLabel>
+        </Grid>
+        <Grid size={{ xs: 12, sm: 9 }}>
+          <Avatar
+            variant="rounded"
+            src={selectedSubService.image?.url}
+            sx={{ width: 120, height: 80, mb: 1 }}
+          />
+          <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} />
+        </Grid>
+
+        {/* BG Image */}
+        <Grid size={{ xs: 12, sm: 3 }}>
+          <CustomFormLabel>Background Image</CustomFormLabel>
+        </Grid>
+        <Grid size={{ xs: 12, sm: 9 }}>
+          <Avatar
+            variant="rounded"
+            src={selectedSubService.bgImage?.url}
+            sx={{ width: 120, height: 80, mb: 1 }}
+          />
+          <input type="file" accept="image/*" onChange={(e) => setBgImage(e.target.files[0])} />
+        </Grid>
+
         {/* Name */}
         <Grid size={{ xs: 12, sm: 3 }}>
           <CustomFormLabel>Name</CustomFormLabel>
@@ -214,30 +401,106 @@ const SubServiceUpdateForm = () => {
           </Stack>
         </Grid>
 
-        {/* Main Image */}
+        {/* WHY NEEDED (OPTIONAL) */}
         <Grid size={{ xs: 12, sm: 3 }}>
-          <CustomFormLabel>Main Image</CustomFormLabel>
+          <CustomFormLabel>Why Needed</CustomFormLabel>
         </Grid>
         <Grid size={{ xs: 12, sm: 9 }}>
-          <Avatar
-            variant="rounded"
-            src={selectedSubService.image?.url}
-            sx={{ width: 120, height: 80, mb: 1 }}
-          />
-          <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} />
+          <Stack spacing={2}>
+            {values.whyNeeded.map((item, index) => (
+              <Stack direction="row" spacing={1} key={index}>
+                <CustomTextField
+                  fullWidth
+                  value={item.text}
+                  onChange={(e) => handleWhyChange(index, e.target.value)}
+                />
+                <IconButton color="error" onClick={() => removeWhy(index)}>
+                  <DeleteIcon />
+                </IconButton>
+              </Stack>
+            ))}
+            {values.whyNeeded.length < 10 && (
+              <Button variant="outlined" onClick={addWhy}>
+                + Add Why Needed
+              </Button>
+            )}
+          </Stack>
         </Grid>
 
-        {/* BG Image */}
+        {/* WHY IMAGE */}
         <Grid size={{ xs: 12, sm: 3 }}>
-          <CustomFormLabel>Background Image</CustomFormLabel>
+          <CustomFormLabel>Why Needed Image</CustomFormLabel>
         </Grid>
         <Grid size={{ xs: 12, sm: 9 }}>
-          <Avatar
-            variant="rounded"
-            src={selectedSubService.bgImage?.url}
-            sx={{ width: 120, height: 80, mb: 1 }}
-          />
-          <input type="file" accept="image/*" onChange={(e) => setBgImage(e.target.files[0])} />
+          {selectedSubService.needImage?.url && (
+            <Avatar
+              variant="rounded"
+              src={selectedSubService.needImage.url}
+              sx={{ width: 120, height: 80, mb: 1 }}
+            />
+          )}
+          <input type="file" accept="image/*" onChange={(e) => setNeedImage(e.target.files[0])} />
+        </Grid>
+
+        {/* WHY DONE (OPTIONAL) */}
+        <Grid size={{ xs: 12, sm: 3 }}>
+          <CustomFormLabel>Why Done</CustomFormLabel>
+        </Grid>
+        <Grid size={{ xs: 12, sm: 9 }}>
+          <Stack spacing={2}>
+            {values.whyDone.map((item, index) => (
+              <Stack direction="row" spacing={1} key={index}>
+                <CustomTextField
+                  fullWidth
+                  value={item.text}
+                  onChange={(e) => handleWhyDoneChange(index, e.target.value)}
+                />
+                <IconButton color="error" onClick={() => removeWhyDone(index)}>
+                  <DeleteIcon />
+                </IconButton>
+              </Stack>
+            ))}
+            {values.whyDone.length < 10 && (
+              <Button variant="outlined" onClick={addWhyDone}>
+                + Add Why Done
+              </Button>
+            )}
+          </Stack>
+        </Grid>
+
+        {/* FAQs */}
+        <Grid size={{ xs: 12, sm: 3 }}>
+          <CustomFormLabel>FAQs</CustomFormLabel>
+        </Grid>
+        <Grid size={{ xs: 12, sm: 9 }}>
+          <Stack spacing={2}>
+            {faqs.map((item, index) => (
+              <Stack spacing={1} key={index}>
+                <CustomTextField
+                  fullWidth
+                  value={item.question}
+                  placeholder={`Question ${index + 1}`}
+                  onChange={(e) => handleFaqChange(index, 'question', e.target.value)}
+                />
+                <CustomTextField
+                  fullWidth
+                  multiline
+                  value={item.answer}
+                  placeholder="Answer"
+                  onChange={(e) => handleFaqChange(index, 'answer', e.target.value)}
+                />
+                <IconButton color="error" onClick={() => removeFaq(index)}>
+                  <DeleteIcon />
+                </IconButton>
+              </Stack>
+            ))}
+
+            {faqs.length < 10 && (
+              <Button variant="outlined" onClick={addFaq}>
+                + Add FAQ
+              </Button>
+            )}
+          </Stack>
         </Grid>
 
         {/* Actions */}
