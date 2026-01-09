@@ -74,6 +74,48 @@ export interface Testimonial {
   };
 }
 
+export interface BlogContent {
+  _id: string;
+  paragraph: string;
+}
+
+export interface Blog {
+  _id: string;
+  name: string;
+  image?: {
+    url: string;
+  };
+  bgImage?: {
+    url: string;
+  };
+  author: string;
+  category: string;
+  isMain: boolean;
+  createdAt: string;
+  content: BlogContent[];
+}
+
+export interface RecipeContent {
+  heading: string;
+  list: string[];
+}
+
+export interface Recipe {
+  _id: string;
+  name: string;
+  description: string;
+  image?: {
+    url: string;
+  };
+  bgImage?: {
+    url: string;
+  };
+  author: string;
+  category: string;
+  content: RecipeContent[];
+  createdAt: string;
+}
+
 export interface MyUserContextType {
   backendUrl: string;
 
@@ -85,6 +127,10 @@ export interface MyUserContextType {
   fetchSubServiceByService: (serviceId: string) => Promise<void>;
   fetchPodcastList: () => Promise<void>;
   fetchtestimonialList: () => Promise<void>;
+  fetchblogList: () => Promise<void>;
+  fetchBlogDetails: (blogId: string) => Promise<void>;
+  fetchRecipeList: () => Promise<void>;
+  fetchRecipeDetails: (recipeId: string) => Promise<void>;
 
   serviceWithSubserviceList: Service[];
   serviceList: Service[];
@@ -93,6 +139,10 @@ export interface MyUserContextType {
   relatedSubserviceList: SubService[];
   podcastList: Podcast[];
   testimonialList: Testimonial[];
+  blogList: Blog[];
+  blogDetails: Blog | null;
+  recipeList: Recipe[];
+  recipeDetails: Recipe | null;
 }
 
 export const MyUserContext = createContext<MyUserContextType | null>(null);
@@ -116,6 +166,10 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
   >([]);
   const [podcastList, setPodcastList] = useState<Podcast[]>([]);
   const [testimonialList, setTestimonialList] = useState<Testimonial[]>([]);
+  const [blogList, setBlogList] = useState<Blog[]>([]);
+  const [blogDetails, setBlogDetails] = useState<Blog | null>(null);
+  const [recipeList, setRecipeList] = useState<Recipe[]>([]);
+  const [recipeDetails, setRecipeDetails] = useState<Recipe | null>(null);
 
   // Oprations for service
   const fetchServiceWithSubserviceList = async () => {
@@ -255,11 +309,73 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     }
   };
 
+  // Oprations for blog
+  const fetchblogList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/blog/all`);
+      if (response.data.success) {
+        const blog = response.data.blogs;
+        setBlogList(blog);
+        console.log("My Bloglist:", blog);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchBlogDetails = async (blogId: string) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/blog/${blogId}`);
+      if (response.data.success) {
+        const blog = response.data.blog;
+        setBlogDetails(blog);
+        console.log("My Blog Details:", blog);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Oprations for recipe
+  const fetchRecipeList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/receipe/all`);
+      if (response.data.success) {
+        const recipes = response.data.recipes;
+        setRecipeList(recipes);
+        console.log("My Recipelist:", recipes);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchRecipeDetails = async (recipeId: string) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/receipe/${recipeId}`);
+      if (response.data.success) {
+        const recipe = response.data.recipe;
+        setRecipeDetails(recipe);
+        console.log("My Recipe Details:", recipe);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
   useEffect(() => {
     fetchServiceWithSubserviceList();
     fetchServiceList();
     fetchPodcastList();
     fetchtestimonialList();
+    fetchblogList();
+    fetchRecipeList();
   }, []);
 
   const value: MyUserContextType = {
@@ -272,6 +388,10 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     fetchSubServiceByService,
     fetchPodcastList,
     fetchtestimonialList,
+    fetchblogList,
+    fetchBlogDetails,
+    fetchRecipeList,
+    fetchRecipeDetails,
 
     serviceWithSubserviceList,
     serviceList,
@@ -280,6 +400,10 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     relatedSubserviceList,
     podcastList,
     testimonialList,
+    blogList,
+    blogDetails,
+    recipeList,
+    recipeDetails,
   };
 
   return (

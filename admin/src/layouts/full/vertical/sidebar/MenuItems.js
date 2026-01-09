@@ -10,6 +10,8 @@ import {
   IconAperture,
   IconHelp,
   IconFileCheck,
+  IconArticle,
+  IconChefHat,
 } from '@tabler/icons-react';
 
 const Menuitems = [
@@ -86,6 +88,20 @@ const Menuitems = [
     icon: IconFileCheck,
     chipColor: 'secondary',
     href: '/apps/form',
+  },
+  {
+    id: uniqueId(),
+    title: 'Blogs',
+    icon: IconArticle,
+    chipColor: 'secondary',
+    href: '/apps/blogs',
+  },
+  {
+    id: uniqueId(),
+    title: 'Recipe',
+    icon: IconChefHat,
+    chipColor: 'secondary',
+    href: '/apps/recipe',
   },
 ];
 

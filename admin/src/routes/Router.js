@@ -37,6 +37,10 @@ const TestimonialUpdate = Loadable(
 );
 const Form = Loadable(lazy(() => import('../views/apps/form/Form')));
 
+const Blogs = Loadable(lazy(() => import('../views/apps/blogs/Blogs')));
+const BlogsCreate = Loadable(lazy(() => import('../components/apps/blogs/BlogsCreate')));
+const BlogsUpdate = Loadable(lazy(() => import('../components/apps/blogs/BlogsUpdate')));
+
 // authentication
 const Login = Loadable(lazy(() => import('../views/authentication/auth1/Login')));
 const Error = Loadable(lazy(() => import('../views/authentication/Error')));
@@ -67,6 +71,9 @@ const Router = [
       { path: '/apps/testimonial', element: <Testimonial /> },
       { path: '/apps/testimonial/create', element: <TestimonialCreate /> },
       { path: '/apps/testimonial/update', element: <TestimonialUpdate /> },
+      { path: '/apps/blogs', element: <Blogs /> },
+      { path: '/apps/blogs/create', element: <BlogsCreate /> },
+      { path: '/apps/blogs/update', element: <BlogsUpdate /> },
       { path: '/apps/form', element: <Form /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],

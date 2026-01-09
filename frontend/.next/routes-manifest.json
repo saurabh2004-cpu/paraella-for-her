@@ -21,6 +21,22 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/blogs/[slug]",
+      "regex": "^/blogs/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blogs/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/nutrition/[slug]",
+      "regex": "^/nutrition/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/nutrition/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/services/[slug]",
       "regex": "^/services/([^/]+?)(?:/)?$",
       "routeKeys": {

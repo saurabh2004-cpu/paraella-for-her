@@ -5,28 +5,16 @@ import { SubHeader } from "../Ui/SubHeader";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Images } from "@/public/accets/assets";
+import { useContext } from "react";
+import { MyUserContext } from "@/context/MyUserContext";
 
 export function BlogPost() {
-  const list = [
-    {
-      image: Images.doctor2,
-      title: "Understanding IVF A Step-by-Step Guide for Beginners",
-      btnText: "Read more",
-      btnUrl: "/blogs",
-    },
-    {
-      image: Images.doctor2,
-      title: "Understanding IVF A Step-by-Step Guide for Beginners",
-      btnText: "Read more",
-      btnUrl: "/blogs",
-    },
-    {
-      image: Images.doctor2,
-      title: "Understanding IVF A Step-by-Step Guide for Beginners",
-      btnText: "Read more",
-      btnUrl: "/blogs",
-    },
-  ];
+  const context = useContext(MyUserContext);
+  if (!context) return null;
+
+  const { blogList } = context;
+
+  const mainList = blogList.filter((blog) => blog.isMain === true).slice(0, 3);
 
   return (
     <section className="relative w-full py-8 px-0 bg-white overflow-hidden">
@@ -60,26 +48,26 @@ export function BlogPost() {
           </h3>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-x-16">
-          {list.map((item, index) => (
+          {mainList.map((item, index) => (
             <div key={index} className="text-left space-y-2">
               <div className="">
                 <Image
-                  src={item.image}
-                  alt={item.title}
+                  src={item?.image?.url || "/placeholder.png"}
+                  alt={item?.name || "Recipe image"}
                   width={300}
                   height={300}
-                  className="w-full h-auto rounded-lg"
+                  className="w-full h-auto rounded-lg object-cover"
                   priority
                 />
               </div>
               <h3 className="text-gray-900 text-sm sm:text-base md:text-lg lg:text-xl font-medium">
-                {item.title}
+                {item.name}
               </h3>
               <Link
                 className="flex justify-start items-center gap-2 text-[#F558A4] text-base sm:text-lg font-medium"
-                href={item.btnUrl}
+                href={`/blogs/${item._id}`}
               >
-                <span className="">{item.btnText}</span>
+                <span className="">Read more</span>
                 <ArrowUpRight size={20} />
               </Link>
             </div>

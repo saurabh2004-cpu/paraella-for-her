@@ -52,6 +52,11 @@ export const MyContextProvider = ({ children }) => {
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
   const [testimonialDetails, setTestimonialDetails] = useState(null);
 
+  const [blogsList, setBlogsList] = useState([]);
+  const [filteredBlogsList, setFilteredBlogsList] = useState([]);
+  const [selectedBlogs, setSelectedBlogs] = useState(null);
+  const [blogsDetails, setBlogsDetails] = useState(null);
+
   const [formList, setFormList] = useState([]);
   const [filteredFormList, setFilteredFormList] = useState([]);
   const [selectedForm, setSelectedForm] = useState(null);
@@ -464,6 +469,65 @@ export const MyContextProvider = ({ children }) => {
     }
   };
 
+  // Oprations for blogs
+  const fetchBlogsList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/blog/all`);
+      if (response.data.success) {
+        const blogs = response.data.blogs;
+        setBlogsList(blogs);
+        setFilteredBlogsList(blogs);
+        console.log('My Blogslist:', blogs);
+        if (blogs.length > 0) {
+          selectBlogs(blogs[0]);
+        }
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchBlogsDetails = async (blogId) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/blog/${blogId}`);
+      if (response.data.success) {
+        setBlogsDetails(response.data.blog);
+        console.log('My Blog Details:', response.data.blog);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const selectBlogs = (blog) => {
+    if (!blog?._id) return;
+    setSelectedBlogs(blog);
+    fetchBlogsDetails(blog._id);
+  };
+
+  const deleteBlogs = async (blogId) => {
+    if (!blogId) return;
+    try {
+      const response = await axios.delete(`${backendUrl}/api/blog/${blogId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success) {
+        toast.success(response.data.message || 'Testimonial deleted successfully');
+        setSelectedBlogs(null);
+        setBlogsDetails(null);
+        await fetchBlogsList();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
   const value = {
     backendUrl,
     token,
@@ -548,6 +612,17 @@ export const MyContextProvider = ({ children }) => {
     fetchFormDetails,
     selectForm,
     deleteForm,
+
+    blogsList,
+    filteredBlogsList,
+    setFilteredBlogsList,
+    selectedBlogs,
+    setSelectedBlogs,
+    blogsDetails,
+    fetchBlogsList,
+    fetchBlogsDetails,
+    selectBlogs,
+    deleteBlogs,
   };
 
   return <MyContext.Provider value={value}>{children}</MyContext.Provider>;
