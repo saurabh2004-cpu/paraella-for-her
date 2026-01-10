@@ -41,6 +41,10 @@ const Blogs = Loadable(lazy(() => import('../views/apps/blogs/Blogs')));
 const BlogsCreate = Loadable(lazy(() => import('../components/apps/blogs/BlogsCreate')));
 const BlogsUpdate = Loadable(lazy(() => import('../components/apps/blogs/BlogsUpdate')));
 
+const Recipe = Loadable(lazy(() => import('../views/apps/recipe/Recipe')));
+const RecipeCreate = Loadable(lazy(() => import('../components/apps/recipe/RecipeCreate')));
+const RecipeUpdate = Loadable(lazy(() => import('../components/apps/recipe/RecipeUpdate')));
+
 // authentication
 const Login = Loadable(lazy(() => import('../views/authentication/auth1/Login')));
 const Error = Loadable(lazy(() => import('../views/authentication/Error')));
@@ -74,6 +78,9 @@ const Router = [
       { path: '/apps/blogs', element: <Blogs /> },
       { path: '/apps/blogs/create', element: <BlogsCreate /> },
       { path: '/apps/blogs/update', element: <BlogsUpdate /> },
+      { path: '/apps/recipe', element: <Recipe /> },
+      { path: '/apps/recipe/create', element: <RecipeCreate /> },
+      { path: '/apps/recipe/update', element: <RecipeUpdate /> },
       { path: '/apps/form', element: <Form /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],

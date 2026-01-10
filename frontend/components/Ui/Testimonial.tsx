@@ -17,6 +17,9 @@ export function Testimonial() {
 
   const { testimonialList } = context;
 
+  const truncate = (text: string, limit = 60) =>
+    text.length > limit ? text.slice(0, limit) + "..." : text;
+
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white">
       <div className="max-w-7xl mx-auto space-y-8 overflow-hidden">
@@ -65,7 +68,7 @@ export function Testimonial() {
                   />
 
                   <p className="text-lg font-medium text-gray-900 mb-12">
-                    {item.content}
+                    {truncate(item.content)}
                   </p>
 
                   <div className="flex items-center justify-between">

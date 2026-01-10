@@ -330,72 +330,6 @@ const ArticleContent = ({ title, content, recommendedBlogs = [] })=>{
     }, ("TURBOPACK compile-time value", void 0));
 };
 const __TURBOPACK__default__export__ = ArticleContent;
- // import { MessageSquare } from "lucide-react";
- // import Image from "next/image";
- // import { title } from "process";
- // type RecommendedBlog = {
- //   id: number;
- //   image: string;
- //   title?: string;
- // };
- // type ArticleContentProps = {
- //   content: string[];
- //   recommendedBlogs: RecommendedBlog[];
- // };
- // const ArticleContent = ({ content, recommendedBlogs }: ArticleContentProps) => {
- //   return (
- //     <section className="w-full py-8 px-0 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
- //       <div className="max-w-7xl mx-auto px-4 lg:px-0 space-y-16 relative z-10">
- //         {/* Article Content */}
- //         <div className="space-y-6">
- //           <h3 className="text-xl sm:text-2xl md:text-3xl font-normal text-gray-900">
- //             Understanding IVF A Step-by-Step Guide for Beginners:
- //           </h3>
- //           {content.map((para, index) => (
- //             <p
- //               key={index}
- //               className="text-gray-700 text-sm sm:text-base md:text-lg text-justify leading-relaxed max-w-4xl"
- //             >
- //               {para}
- //             </p>
- //           ))}
- //         </div>
- //         <div className="space-y-6">
- //           {/* Recommended Blogs */}
- //           <div className="space-y-8">
- //             <h3 className="text-xl font-normal text-gray-900">
- //               Recommended Blogs
- //             </h3>
- //             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
- //               {recommendedBlogs.map((blog) => (
- //                 <div
- //                   key={blog.id}
- //                   className="relative w-full h-[240px] overflow-hidden cursor-pointer group"
- //                 >
- //                   <Image
- //                     src={blog.image}
- //                     alt={blog.title || "Recommended blog"}
- //                     fill
- //                     className="object-cover group-hover:scale-105 transition-transform duration-300"
- //                   />
- //                 </div>
- //               ))}
- //             </div>
- //           </div>
- //           {/* Add Comment */}
- //           <div className="border-b border-gray-600 pt-12 pb-4 flex items-center justify-start">
- //             <div className="flex items-center gap-6 text-xl font-normal text-gray-900">
- //               <span className="">Add comment</span>
- //               <MessageSquare size={16} />
- //               <span className="text-xs text-gray-600">0 Comments</span>
- //             </div>
- //           </div>
- //         </div>
- //       </div>
- //     </section>
- //   );
- // };
- // export default ArticleContent;
 }),
 "[project]/app/blogs/[slug]/page.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
@@ -443,7 +377,7 @@ function BlogDetailPage() {
             columnNumber: 12
         }, this);
     }
-    const recommendedBlogs = blogList.filter((blog)=>blog.category === `${blogDetails.category}`).slice(0, 3);
+    const recommendedBlogs = blogList.filter((blog)=>blog.category === blogDetails.category && blog._id !== blogDetails._id).slice(0, 3);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Blogs$2f$ArticleCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -453,7 +387,7 @@ function BlogDetailPage() {
                 date: blogDetails.createdAt
             }, void 0, false, {
                 fileName: "[project]/app/blogs/[slug]/page.tsx",
-                lineNumber: 37,
+                lineNumber: 40,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Blogs$2f$ArticleContent$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -462,7 +396,7 @@ function BlogDetailPage() {
                 recommendedBlogs: recommendedBlogs
             }, void 0, false, {
                 fileName: "[project]/app/blogs/[slug]/page.tsx",
-                lineNumber: 43,
+                lineNumber: 46,
                 columnNumber: 7
             }, this)
         ]

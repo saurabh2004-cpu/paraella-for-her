@@ -17,7 +17,7 @@ const BCrumb = [
   },
 ];
 
-const TestimonialUpdate = () => {
+const BlogsUpdate = () => {
   return (
     <PageContainer title="Update Blog Form" description="this is Add Blog Form page">
       {/* breadcrumb */}
@@ -34,4 +34,4 @@ const TestimonialUpdate = () => {
   );
 };
 
-export default TestimonialUpdate;
+export default BlogsUpdate;

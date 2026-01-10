@@ -52,15 +52,20 @@ export const MyContextProvider = ({ children }) => {
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
   const [testimonialDetails, setTestimonialDetails] = useState(null);
 
+  const [formList, setFormList] = useState([]);
+  const [filteredFormList, setFilteredFormList] = useState([]);
+  const [selectedForm, setSelectedForm] = useState(null);
+  const [formDetails, setFormDetails] = useState(null);
+
   const [blogsList, setBlogsList] = useState([]);
   const [filteredBlogsList, setFilteredBlogsList] = useState([]);
   const [selectedBlogs, setSelectedBlogs] = useState(null);
   const [blogsDetails, setBlogsDetails] = useState(null);
 
-  const [formList, setFormList] = useState([]);
-  const [filteredFormList, setFilteredFormList] = useState([]);
-  const [selectedForm, setSelectedForm] = useState(null);
-  const [formDetails, setFormDetails] = useState(null);
+  const [recipeList, setRecipeList] = useState([]);
+  const [filteredRecipeList, setFilteredRecipeList] = useState([]);
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [recipeDetails, setRecipeDetails] = useState(null);
 
   const [token, setToken] = useState(
     localStorage.getItem('token') ? localStorage.getItem('token') : '',
@@ -518,10 +523,69 @@ export const MyContextProvider = ({ children }) => {
         },
       });
       if (response.data.success) {
-        toast.success(response.data.message || 'Testimonial deleted successfully');
+        toast.success(response.data.message || 'Blog deleted successfully');
         setSelectedBlogs(null);
         setBlogsDetails(null);
         await fetchBlogsList();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // Oprations for recipe
+  const fetchRecipeList = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/receipe/all`);
+      if (response.data.success) {
+        const recipe = response.data.recipes;
+        setRecipeList(recipe);
+        setFilteredRecipeList(recipe);
+        console.log('My Recipelist:', recipe);
+        if (recipe.length > 0) {
+          selectRecipe(recipe[0]);
+        }
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const fetchRecipeDetails = async (recipeId) => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/receipe/${recipeId}`);
+      if (response.data.success) {
+        setRecipeDetails(response.data.recipe);
+        console.log('My Recipe Details:', response.data.recipe);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const selectRecipe = (recipe) => {
+    if (!recipe?._id) return;
+    setSelectedRecipe(recipe);
+    fetchRecipeDetails(recipe._id);
+  };
+
+  const deleteRecipe = async (recipeId) => {
+    if (!recipeId) return;
+    try {
+      const response = await axios.delete(`${backendUrl}/api/receipe/${recipeId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success) {
+        toast.success(response.data.message || 'Recipe deleted successfully');
+        setSelectedRecipe(null);
+        setRecipeDetails(null);
+        await fetchRecipeList();
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
@@ -623,6 +687,17 @@ export const MyContextProvider = ({ children }) => {
     fetchBlogsDetails,
     selectBlogs,
     deleteBlogs,
+
+    recipeList,
+    filteredRecipeList,
+    setFilteredRecipeList,
+    selectedRecipe,
+    setSelectedRecipe,
+    recipeDetails,
+    fetchRecipeList,
+    fetchRecipeDetails,
+    selectRecipe,
+    deleteRecipe,
   };
 
   return <MyContext.Provider value={value}>{children}</MyContext.Provider>;

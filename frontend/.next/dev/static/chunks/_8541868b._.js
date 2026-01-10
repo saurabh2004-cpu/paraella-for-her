@@ -1705,8 +1705,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$imag
 ;
 ;
 function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24",
+    return(// <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
+    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        className: "relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "absolute inset-0",
@@ -1718,19 +1719,19 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                     priority: true
                 }, void 0, false, {
                     fileName: "[project]/components/Ui/PageBanner.tsx",
-                    lineNumber: 19,
+                    lineNumber: 20,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 18,
+                lineNumber: 19,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "absolute inset-0 bg-black/25"
             }, void 0, false, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 27,
+                lineNumber: 28,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1741,7 +1742,7 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                         children: title
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 30,
+                        lineNumber: 31,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1749,21 +1750,21 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                         children: description
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 33,
+                        lineNumber: 34,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 29,
+                lineNumber: 30,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Ui/PageBanner.tsx",
-        lineNumber: 17,
+        lineNumber: 18,
         columnNumber: 5
-    }, this);
+    }, this));
 }
 _c = PageBanner;
 var _c;
@@ -1788,6 +1789,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$mo
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$modules$2f$pagination$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Pagination$3e$__ = __turbopack_context__.i("[project]/node_modules/swiper/modules/pagination.mjs [app-client] (ecmascript) <export default as Pagination>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeader$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/Ui/SubHeader.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/public/accets/assets.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/context/MyUserContext.tsx [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
 "use client";
 ;
 ;
@@ -1799,30 +1804,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2
 ;
 ;
 ;
+;
 function Testimonial() {
-    const testimonials = [
-        {
-            id: 1,
-            message: "Dr. Gyenco listened carefully, explained my options clearly, and made me feel comfortable. I’m so glad I chose her.",
-            name: "Leena-",
-            country: "USA 1",
-            img: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].client1
-        },
-        {
-            id: 2,
-            message: "Dr. Gyenco listened carefully, explained my options clearly, and made me feel comfortable. I’m so glad I chose her.",
-            name: "Leena-",
-            country: "USA 2",
-            img: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].client1
-        },
-        {
-            id: 3,
-            message: "Dr. Gyenco is incredibly supportive and kind. The experience was amazing!",
-            name: "Aisha-",
-            country: "Dubai 3",
-            img: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].client1
-        }
-    ];
+    _s();
+    const context = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(__TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MyUserContext"]);
+    if (!context) return null;
+    const { testimonialList } = context;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "w-full py-8 px-4 sm:px-6 lg:px-16 bg-white",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1835,7 +1822,7 @@ function Testimonial() {
                             title: "Testimonials"
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 44,
+                            lineNumber: 24,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1846,7 +1833,7 @@ function Testimonial() {
                                     children: "Hear from Families Who Trust Para ella"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 46,
+                                    lineNumber: 26,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1857,19 +1844,19 @@ function Testimonial() {
                                     className: "w-16 -ml-4 -mb-6"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 49,
+                                    lineNumber: 29,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 45,
+                            lineNumber: 25,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                    lineNumber: 43,
+                    lineNumber: 23,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1898,7 +1885,7 @@ function Testimonial() {
                                 }
                             },
                             className: "max-w-5xl",
-                            children: testimonials.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$swiper$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SwiperSlide"], {
+                            children: testimonialList.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$swiper$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SwiperSlide"], {
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "jsx-5e1c6b3b3b872e4e" + " " + "bg-white mb-4 p-8 rounded-2xl shadow-lg h-full flex flex-col justify-between relative cursor-grab",
                                         children: [
@@ -1910,15 +1897,15 @@ function Testimonial() {
                                                 className: "mb-12"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 79,
+                                                lineNumber: 59,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "jsx-5e1c6b3b3b872e4e" + " " + "text-lg font-medium text-gray-900 mb-12",
-                                                children: item.message
+                                                children: item.content
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 87,
+                                                lineNumber: 67,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1928,14 +1915,14 @@ function Testimonial() {
                                                         className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center gap-3",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                                src: item.img,
+                                                                src: item.image?.url || "/accets/client1.png",
                                                                 width: 45,
                                                                 height: 45,
                                                                 alt: item.name,
                                                                 className: "rounded-full"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                lineNumber: 93,
+                                                                lineNumber: 73,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1946,27 +1933,27 @@ function Testimonial() {
                                                                         children: item.name
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                        lineNumber: 101,
+                                                                        lineNumber: 82,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                         className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm font-normal text-gray-900",
-                                                                        children: item.country
+                                                                        children: item.location
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                        lineNumber: 104,
+                                                                        lineNumber: 85,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                lineNumber: 100,
+                                                                lineNumber: 81,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                        lineNumber: 92,
+                                                        lineNumber: 72,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1977,42 +1964,42 @@ function Testimonial() {
                                                         className: "rotate-180"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                        lineNumber: 110,
+                                                        lineNumber: 91,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 91,
+                                                lineNumber: 71,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                        lineNumber: 78,
+                                        lineNumber: 58,
                                         columnNumber: 17
                                     }, this)
-                                }, item.id, false, {
+                                }, index, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 77,
+                                    lineNumber: 57,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 60,
+                            lineNumber: 40,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "jsx-5e1c6b3b3b872e4e" + " " + "custom-swiper-pagination flex justify-center cursor-pointer"
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 122,
+                            lineNumber: 103,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                    lineNumber: 59,
+                    lineNumber: 39,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2022,15 +2009,16 @@ function Testimonial() {
             ]
         }, void 0, true, {
             fileName: "[project]/components/Ui/Testimonial.tsx",
-            lineNumber: 42,
+            lineNumber: 22,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Ui/Testimonial.tsx",
-        lineNumber: 41,
+        lineNumber: 21,
         columnNumber: 5
     }, this);
 }
+_s(Testimonial, "b9L3QQ+jgeyIrH0NfHrJ8nn7VMU=");
 _c = Testimonial;
 var _c;
 __turbopack_context__.k.register(_c, "Testimonial");

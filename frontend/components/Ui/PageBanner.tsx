@@ -14,7 +14,8 @@ export function PageBanner({
   image = "/accets/aboutbg.png",
 }: PageBannerProps) {
   return (
-    <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
+    // <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
+    <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24">
       <div className="absolute inset-0">
         <Image
           src={image}

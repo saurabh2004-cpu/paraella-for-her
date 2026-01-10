@@ -9,7 +9,8 @@ export function Hero() {
     // <section className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 pt-28">
     <>
       <section className="">
-        <div className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
+        {/* <div className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24"> */}
+        <div className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24">
           <div className="absolute inset-0">
             <Image
               src={Images.homebg.src}

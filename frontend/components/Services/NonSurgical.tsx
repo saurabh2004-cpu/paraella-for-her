@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import React from "react";
 import { SubHeader } from "../Ui/SubHeader";
-import Link from "next/link";
 import { LinkBtn } from "../Ui/LinkBtn";
-import { Modal } from "../Ui/Modal";
-import { Form } from "../Ui/Form";
+// import { Modal } from "../Ui/Modal";
+// import { Form } from "../Ui/Form";
 import { SubService } from "@/context/MyUserContext";
 
 interface NonSurgicalProps {
@@ -15,7 +14,7 @@ interface NonSurgicalProps {
 }
 
 export const NonSurgical = ({ heading, list = [] }: NonSurgicalProps) => {
-  const [openModal, setOpenModal] = useState(false);
+  // const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden">
       <SubHeader title={heading} />
@@ -33,12 +32,12 @@ export const NonSurgical = ({ heading, list = [] }: NonSurgicalProps) => {
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
               {item.description}
             </p>
-            <LinkBtn text="Contact us" onClick={() => setOpenModal(true)} />
+            <LinkBtn text="Read More" href={`/services/${item._id}`} />
           </div>
 
-          <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+          {/* <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
             <Form />
-          </Modal>
+          </Modal> */}
 
           <div className="relative w-full min-h-[200px] md:min-h-[280px] lg:min-h-[320px]">
             {item.image?.url && (

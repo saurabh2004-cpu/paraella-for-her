@@ -25,6 +25,7 @@ const Modern = () => {
     fetchFormList,
     formList,
     fetchBlogsList,
+    fetchRecipeList,
   } = useContext(MyContext);
 
   useEffect(() => {
@@ -35,6 +36,7 @@ const Modern = () => {
     fetchTestimonialList();
     fetchFormList();
     fetchBlogsList();
+    fetchRecipeList();
   }, []);
 
   const topCartData = [

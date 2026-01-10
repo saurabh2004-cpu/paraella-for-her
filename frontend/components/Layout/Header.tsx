@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
@@ -13,6 +13,7 @@ export function Header() {
     { name: "Services", href: "/services" },
     { name: "MindCraft", href: "/mindcraft" },
     { name: "Nutrition", href: "/nutrition" },
+    { name: "Academy", href: "/training-academy" },
     { name: "Blogs", href: "/blogs" },
     { name: "Podcast", href: "/podcast" },
     { name: "Contact", href: "/contact" },
@@ -20,6 +21,9 @@ export function Header() {
 
   const [open, setOpen] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+
+  const [scrolled, setScrolled] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const toggleMenu = () => {
     setOpen((prev) => !prev);
@@ -29,9 +33,29 @@ export function Header() {
     setOpen(false);
   };
 
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    // <header className="fixed top-0 left-0 w-full z-50 bg-transparent">
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#FBCADD]">
+    // <header className="fixed top-0 left-0 w-full z-50 bg-[#FBCADD]">
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300
+     ${
+       isMobile || scrolled
+         ? "bg-[#FBCADD] drop-shadow-xl/25"
+         : "bg-transparent"
+     }`}
+    >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 lg:px-0">
         <Link href="/" onClick={closeMenu} className="flex items-center">
           <Image
@@ -60,7 +84,6 @@ export function Header() {
           className="hidden lg:block bg-[#E8F5DB] hover:bg-[#d3edc8] text-[17px] text-gray-700 hover:text-gray-900 font-medium px-8 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer"
           onClick={() => setOpenModal(true)}
         >
-          {/* Book Appointment */}
           Book Consultation
         </button>
 
@@ -117,7 +140,7 @@ export function Header() {
               className="bg-[#E8F5DB] hover:bg-[#d3edc8] text-[17px] text-gray-900 font-medium px-8 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer"
               onClick={() => setOpenModal(true)}
             >
-              Book Appointment
+              Book Consultation
             </motion.button>
           </motion.div>
         )}

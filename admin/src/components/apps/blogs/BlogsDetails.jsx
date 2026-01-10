@@ -87,6 +87,16 @@ const BlogsDetails = () => {
                     <Typography variant="h6" mb={1}>
                       {selectedBlogs.name}
                     </Typography>
+                    <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
+                      Author: {selectedBlogs.author}
+                    </Typography>
+
+                    <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
+                      Category: {selectedBlogs.category}
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
+                      IsMain: {selectedBlogs.isMain ? 'Yes' : 'No'}
+                    </Typography>
                   </Box>
                 </Box>
 

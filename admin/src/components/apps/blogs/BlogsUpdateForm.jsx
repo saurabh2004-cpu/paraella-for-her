@@ -18,6 +18,7 @@ const BlogsUpdateForm = () => {
     author: '',
     content: [''],
     isMain: false,
+    // isActive: true,
   });
 
   const [image, setImage] = useState(null);
@@ -29,7 +30,7 @@ const BlogsUpdateForm = () => {
   const imageRef = useRef(null);
   const bgImageRef = useRef(null);
 
-  /* ---------------- Initial Data ---------------- */
+  // Initial Data
   useEffect(() => {
     if (selectedBlogs) {
       setValues({
@@ -38,6 +39,7 @@ const BlogsUpdateForm = () => {
         author: selectedBlogs.author || '',
         content: selectedBlogs.content?.map((c) => c.paragraph) || [''],
         isMain: selectedBlogs.isMain || false,
+        // isActive: selectedBlogs.isActive ?? true,
       });
 
       setPreview(selectedBlogs.image?.url || '');
@@ -45,7 +47,7 @@ const BlogsUpdateForm = () => {
     }
   }, [selectedBlogs]);
 
-  /* ---------------- Content handlers ---------------- */
+  // Content handlers
   const handleContentChange = (index, value) => {
     const updated = [...values.content];
     updated[index] = value;
@@ -64,7 +66,7 @@ const BlogsUpdateForm = () => {
     }));
   };
 
-  /* ---------------- Submit (UPDATE) ---------------- */
+  //  Submit (UPDATE)
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -84,7 +86,8 @@ const BlogsUpdateForm = () => {
     formData.append('name', values.name.trim());
     formData.append('category', values.category);
     formData.append('author', values.author);
-    formData.append('isMain', values.isMain);
+    formData.append('isMain', String(values.isMain));
+    // formData.append('isActive', String(values.isActive));
     formData.append('content', JSON.stringify(cleanedContent));
 
     if (image) formData.append('image', image);
@@ -167,6 +170,18 @@ const BlogsUpdateForm = () => {
           />
         </Grid>
 
+        {/* Author */}
+        <Grid size={{ xs: 12, sm: 3 }}>
+          <CustomFormLabel>Author</CustomFormLabel>
+        </Grid>
+        <Grid size={{ xs: 12, sm: 9 }}>
+          <CustomTextField
+            fullWidth
+            value={values.author}
+            onChange={(e) => setValues((p) => ({ ...p, author: e.target.value }))}
+          />
+        </Grid>
+
         {/* Category */}
         <Grid size={{ xs: 12, sm: 3 }}>
           <CustomFormLabel>Category</CustomFormLabel>
@@ -232,6 +247,15 @@ const BlogsUpdateForm = () => {
               />{' '}
               Is Main Blog
             </label>
+
+            {/* <label>
+              <input
+                type="checkbox"
+                checked={values.isActive}
+                onChange={(e) => setValues((p) => ({ ...p, isActive: e.target.checked }))}
+              />{' '}
+              Active
+            </label> */}
           </Stack>
         </Grid>
 

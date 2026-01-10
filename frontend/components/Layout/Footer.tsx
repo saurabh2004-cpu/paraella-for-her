@@ -16,7 +16,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-0 mb-32 z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-10 md:gap-8">
           <div className="flex sm:block justify-center sm:justify-start">
             <Link href="/" className="flex items-center">
               <Image
@@ -41,6 +41,39 @@ export default function Footer() {
               </a>
               <a href="/services" className="text-pink-600 hover:text-pink-700">
                 Services
+              </a>
+              <a
+                href="/nutrition"
+                className="text-pink-600 hover:text-pink-700"
+              >
+                Nutrition
+              </a>
+              <a href="/contact" className="text-pink-600 hover:text-pink-700">
+                Contact
+              </a>
+            </nav>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Our Clinic</h3>
+            <nav className="flex flex-col gap-3">
+              <a
+                href="/mindcraft"
+                className="text-pink-600 hover:text-pink-700"
+              >
+                Mindcraft
+              </a>
+              <a
+                href="/training-academy"
+                className="text-pink-600 hover:text-pink-700"
+              >
+                Academy
+              </a>
+              <a href="/blogs" className="text-pink-600 hover:text-pink-700">
+                Blog
+              </a>
+              <a href="/podcast" className="text-pink-600 hover:text-pink-700">
+                Podcast
               </a>
               <a href="/contact" className="text-pink-600 hover:text-pink-700">
                 Appointment
@@ -109,10 +142,10 @@ export default function Footer() {
             <h3 className="font-semibold text-gray-900 mb-4">Contact Us</h3>
             <div className="flex flex-col gap-3 text-sm text-gray-700">
               <a
-                href="tel:+911245789930"
+                href="tel:+918983933579"
                 className="hover:text-[#CA0958] transition-colors"
               >
-                +91 1245789930
+                +91-8983933579
               </a>
               <a
                 href="mailto:info@paraella.com"
@@ -121,12 +154,14 @@ export default function Footer() {
                 info@paraella.com
               </a>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=456+Healing+Abc+Mumbai+Maharashtra"
+                href="https://maps.app.goo.gl/xCqbaRC33zwP6ZxeA"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#CA0958] transition-colors"
               >
-                456, Healing Abc Mumbai, Maharashtra
+                2nd Floor, Siddhi Arcade, Darga Rd, Kalda Corner, Shreya Nagar
+                Old, New Usmanpura, Chhatrapati Sambhaji Nagar, Maharashtra
+                431005
               </a>
             </div>
           </div>

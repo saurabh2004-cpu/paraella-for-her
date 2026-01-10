@@ -1857,7 +1857,7 @@ function Hero() {
             className: "",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24",
+                    className: "relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "absolute inset-0",
@@ -1869,12 +1869,12 @@ function Hero() {
                                 className: "object-cover object-top"
                             }, void 0, false, {
                                 fileName: "[project]/components/Home/Hero.tsx",
-                                lineNumber: 14,
+                                lineNumber: 15,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Hero.tsx",
-                            lineNumber: 13,
+                            lineNumber: 14,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1887,7 +1887,7 @@ function Hero() {
                                         children: "Not just for her, but because of her."
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 25,
+                                        lineNumber: 26,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -1901,14 +1901,14 @@ function Hero() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/Home/Hero.tsx",
-                                                lineNumber: 31,
+                                                lineNumber: 32,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {
                                                 className: "hidden sm:block"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Hero.tsx",
-                                                lineNumber: 35,
+                                                lineNumber: 36,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1916,13 +1916,13 @@ function Hero() {
                                                 children: "Sexual Medicine Experts"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Home/Hero.tsx",
-                                                lineNumber: 36,
+                                                lineNumber: 37,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 30,
+                                        lineNumber: 31,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1930,7 +1930,7 @@ function Hero() {
                                         children: "We are dedicated to addressing the full spectrum of women’s health - ranging from general gynecological concerns to overlooked intimate issues."
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 41,
+                                        lineNumber: 42,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LinkBtn"], {
@@ -1943,31 +1943,31 @@ function Hero() {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/components/Home/Hero.tsx",
-                                        lineNumber: 50,
+                                        lineNumber: 51,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Home/Hero.tsx",
-                                lineNumber: 24,
+                                lineNumber: 25,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Home/Hero.tsx",
-                            lineNumber: 23,
+                            lineNumber: 24,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Home/Hero.tsx",
-                    lineNumber: 12,
+                    lineNumber: 13,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "relative z-10 -mt-38 h-[300px] w-full mx-auto bg-gradient-to-b from-transparent via-[#FBCADD] to-[#F3C0D233]"
                 }, void 0, false, {
                     fileName: "[project]/components/Home/Hero.tsx",
-                    lineNumber: 62,
+                    lineNumber: 63,
                     columnNumber: 9
                 }, this)
             ]
@@ -2277,6 +2277,7 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 ;
 ;
 ;
+const truncate = (text, limit = 18)=>text.length > limit ? text.slice(0, limit) + "..." : text;
 function ServiceCard({ item, index, total, scrollYProgress }) {
     _s();
     const start = index / total;
@@ -2286,7 +2287,7 @@ function ServiceCard({ item, index, total, scrollYProgress }) {
         end
     ], [
         1,
-        0
+        0.25
     ]);
     const scale = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$transform$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTransform"])(scrollYProgress, [
         start,
@@ -2302,50 +2303,66 @@ function ServiceCard({ item, index, total, scrollYProgress }) {
         0,
         -100
     ]);
+    const surgical = item.subservices?.filter((s)=>s.isSurgical).slice(0, 6);
+    const nonSurgical = item.subservices?.filter((s)=>!s.isSurgical).slice(0, 6);
+    const visibleSubservices = [
+        ...surgical,
+        ...nonSurgical
+    ];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
         style: {
             opacity,
             scale,
             y
         },
-        className: "sticky top-24 mb-24 bg-white rounded-2xl shadow-xl p-6 grid grid-cols-1 lg:grid-cols-3 gap-8",
+        className: "relative md:sticky md:top-24 mb-16 md:mb-24    bg-white rounded-2xl shadow-xl    p-4 sm:p-5 md:p-6    grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8",
         children: [
             item.image?.url && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 src: item.image.url,
                 width: 500,
                 height: 500,
                 alt: item.name,
-                className: "w-full h-auto rounded-2xl object-cover"
+                className: "w-full h-[220px] sm:h-[260px] md:h-full    rounded-xl md:rounded-2xl object-cover"
             }, void 0, false, {
                 fileName: "[project]/components/Home/OurServices.tsx",
-                lineNumber: 37,
+                lineNumber: 53,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "lg:col-span-2 space-y-6",
+                className: "lg:col-span-2 space-y-5 sm:space-y-6",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                        className: "text-2xl sm:text-3xl font-medium text-gray-900",
+                        className: "text-xl sm:text-2xl md:text-3xl font-medium text-gray-900",
                         children: item.name
                     }, void 0, false, {
                         fileName: "[project]/components/Home/OurServices.tsx",
-                        lineNumber: 47,
+                        lineNumber: 64,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-wrap gap-3",
-                        children: item.subservices.map(({ _id, name })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                        className: "flex flex-wrap gap-2 sm:gap-3",
+                        children: visibleSubservices.map(({ _id, name })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 href: `/services/${_id}`,
-                                className: "px-5 py-2 bg-[#FFF2F6] hover:bg-[#FBCADD] text-gray-800 rounded-full text-sm sm:text-base md:text-lg shadow-sm transition",
-                                children: name
-                            }, _id, false, {
+                                className: "relative group    px-3 sm:px-4 md:px-5    py-1.5 sm:py-2    bg-[#FFF2F6] hover:bg-[#FBCADD]    text-gray-800 rounded-full    text-xs sm:text-sm md:text-base    shadow-sm transition",
+                                children: [
+                                    truncate(name),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "hidden md:group-hover:block    absolute left-1/2 -translate-x-1/2 top-full mt-2    whitespace-nowrap    bg-[#FBCADD] text-gray-800    text-xs px-3 py-1 rounded-lg    shadow-lg z-50",
+                                        children: name
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/Home/OurServices.tsx",
+                                        lineNumber: 84,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, _id, true, {
                                 fileName: "[project]/components/Home/OurServices.tsx",
-                                lineNumber: 53,
+                                lineNumber: 70,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/Home/OurServices.tsx",
-                        lineNumber: 51,
+                        lineNumber: 68,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LinkBtn"], {
@@ -2353,19 +2370,19 @@ function ServiceCard({ item, index, total, scrollYProgress }) {
                         href: `/services/${item._id}`
                     }, void 0, false, {
                         fileName: "[project]/components/Home/OurServices.tsx",
-                        lineNumber: 63,
+                        lineNumber: 98,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Home/OurServices.tsx",
-                lineNumber: 46,
+                lineNumber: 63,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Home/OurServices.tsx",
-        lineNumber: 32,
+        lineNumber: 45,
         columnNumber: 5
     }, this);
 }
@@ -2390,267 +2407,57 @@ function OurService() {
             "end end"
         ]
     });
+    const SERVICE_SEQUENCE = [
+        "Sexual Medicine",
+        "Urogynecology",
+        "Reconstructive & Cosmetic Gynecology"
+    ];
+    const MainServiceList = SERVICE_SEQUENCE.length > 0 ? SERVICE_SEQUENCE.map((name)=>serviceWithSubserviceList.find((s)=>s.name === name)).filter(Boolean) : serviceWithSubserviceList.slice(0, 3);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         ref: containerRef,
-        className: "relative w-full py-16 px-4 sm:px-6 lg:px-16 bg-[#F3C0D233]",
+        className: "relative w-full    py-12 sm:py-16    px-4 sm:px-6 lg:px-16    bg-[#F3C0D233]",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "max-w-6xl mx-auto space-y-16",
+            className: "max-w-6xl mx-auto space-y-12 sm:space-y-16",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeader$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubHeader"], {
                     title: "Our Services"
                 }, void 0, false, {
                     fileName: "[project]/components/Home/OurServices.tsx",
-                    lineNumber: 87,
+                    lineNumber: 138,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "relative h-[300vh]",
-                    children: serviceWithSubserviceList.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ServiceCard, {
+                    className: "relative",
+                    style: {
+                        height: ("TURBOPACK compile-time value", "object") !== "undefined" && window.innerWidth < 768 ? "auto" : `${MainServiceList.length * 100}vh`
+                    },
+                    children: MainServiceList.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ServiceCard, {
                             item: item,
                             index: index,
-                            total: serviceWithSubserviceList.length,
+                            total: MainServiceList.length,
                             scrollYProgress: scrollYProgress
-                        }, index, false, {
+                        }, item._id, false, {
                             fileName: "[project]/components/Home/OurServices.tsx",
-                            lineNumber: 91,
+                            lineNumber: 150,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/Home/OurServices.tsx",
-                    lineNumber: 89,
+                    lineNumber: 140,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Home/OurServices.tsx",
-            lineNumber: 86,
+            lineNumber: 137,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Home/OurServices.tsx",
-        lineNumber: 82,
+        lineNumber: 130,
         columnNumber: 5
     }, this);
-} // "use client";
- // import Image from "next/image";
- // import { SubHeader } from "../Ui/SubHeader";
- // import { LinkBtn } from "../Ui/LinkBtn";
- // import { Images } from "@/public/accets/assets";
- // import { motion, useScroll, useTransform } from "framer-motion";
- // import { useContext, useRef } from "react";
- // import { MyUserContext } from "@/context/MyUserContext";
- // export default function OurService() {
- //   const context = useContext(MyUserContext);
- //   if (!context) return null;
- //   const { serviceList } = context;
- //   const containerRef = useRef<HTMLDivElement>(null);
- //   // const servicesData = [
- //   //   {
- //   //     title: "Urogynecology",
- //   //     image: Images.service1,
- //   //     href: "/services/urogynecology",
- //   //     tags: [
- //   //       "Comprehensive Pelvic Exam",
- //   //       "Pelvic Organ Prolapse",
- //   //       "Fistula Repair",
- //   //       "Urinary Incontinence Treatment",
- //   //       "Fecal Incontinence",
- //   //       "Pelvic Floor Dysfunction",
- //   //       "Minimally Invasive Pelvic",
- //   //       "Urodynamic Testing",
- //   //       "Postpartum Pelvic Floor",
- //   //     ],
- //   //   },
- //   //   {
- //   //     title: "Sexual Medicine",
- //   //     image: Images.service2,
- //   //     href: "/services/sexual-medicine",
- //   //     tags: [
- //   //       "Hormone Therapy",
- //   //       "Female Sexual Dysfunction Evaluation",
- //   //       "Vaginal Rejuvenation",
- //   //       "Pelvic Floor Therapy",
- //   //       "Urodynamic Testing",
- //   //       "Sexual Counseling & Psychosexual Therapy",
- //   //       "Management of Genitourinary Syndrome",
- //   //     ],
- //   //   },
- //   //   {
- //   //     title: "Reconstructive & Cosmetic Gynecology",
- //   //     image: Images.service3,
- //   //     href: "/services/reconstructive-cosmetic-gynecology",
- //   //     tags: [
- //   //       "Pelvic Organ Prolapse Repair",
- //   //       "Perineal Reconstruction",
- //   //       "Monsplasty",
- //   //       "Vaginal Wall Repair",
- //   //       "Fistula Repair Surgery",
- //   //       "Vaginal Stenosis Treatment",
- //   //       "Labiaplasty",
- //   //       "Vaginoplasty",
- //   //       "Radiofrequency Vaginal Rejuvenation",
- //   //       "G-Spot Augmentation",
- //   //     ],
- //   //   },
- //   // ];
- //   const { scrollYProgress } = useScroll({
- //     target: containerRef,
- //     offset: ["start start", "end end"],
- //   });
- //   return (
- //     <section
- //       ref={containerRef}
- //       className="relative w-full py-16 px-4 sm:px-6 lg:px-16 bg-[#F3C0D233]"
- //     >
- //       <div className="max-w-6xl mx-auto space-y-16">
- //         <SubHeader title="Our Services" />
- //         {/* Scroll Space */}
- //         <div className="relative h-[300vh]">
- //           {serviceList.map((item, index) => {
- //             const start = index / serviceList.length;
- //             const end = (index + 1) / serviceList.length;
- //             const opacity = useTransform(scrollYProgress, [start, end], [1, 0]);
- //             const scale = useTransform(
- //               scrollYProgress,
- //               [start, end],
- //               [1, 0.94]
- //             );
- //             const y = useTransform(scrollYProgress, [start, end], [0, -100]);
- //             return (
- //               <motion.div
- //                 key={index}
- //                 style={{ opacity, scale, y }}
- //                 className="sticky top-24 mb-24 bg-white rounded-2xl shadow-xl p-6 grid grid-cols-1 lg:grid-cols-3 gap-8"
- //               >
- //                 <Image
- //                   src={item.image?.url}
- //                   width={500}
- //                   height={500}
- //                   alt={item.name}
- //                   className="w-full h-auto rounded-2xl object-cover"
- //                 />
- //                 <div className="lg:col-span-2 space-y-6">
- //                   <h2 className="text-2xl sm:text-3xl font-medium text-gray-900">
- //                     {item.name}
- //                   </h2>
- //                   {/* <div className="flex flex-wrap gap-3">
- //                     {item.tags.map((tag, i) => (
- //                       <span
- //                         key={i}
- //                         className="px-5 py-2 bg-[#FFF2F6] hover:bg-[#FBCADD] text-gray-800 rounded-full text-sm sm:text-base md:text-lg shadow-sm transition"
- //                       >
- //                         {tag}
- //                       </span>
- //                     ))}
- //                   </div> */}
- //                   <LinkBtn text="Read more" href={`/services`} />
- //                 </div>
- //               </motion.div>
- //             );
- //           })}
- //         </div>
- //       </div>
- //     </section>
- //   );
- // }
- // import Image from "next/image";
- // import { SubHeader } from "../Ui/SubHeader";
- // import { LinkBtn } from "../Ui/LinkBtn";
- // import { Images } from "@/public/accets/assets";
- // export default function OurService() {
- //   const servicesData = [
- //     {
- //       title: "Urogynecology",
- //       // image: "/accets/ser1.png",
- //       image: Images.service1,
- //       href: "/services/urogynecology",
- //       tags: [
- //         "Comprehensive Pelvic Exam",
- //         "Pelvic Organ Prolapse",
- //         "Fistula Repair",
- //         "Urinary Incontinence Treatment",
- //         "Fecal Incontinence",
- //         "Pelvic Floor Dysfunction",
- //         "Minimally Invasive Pelvic",
- //         "Urodynamic Testing",
- //         "Postpartum Pelvic Floor",
- //       ],
- //     },
- //     {
- //       title: "Sexual Medicine",
- //       image: Images.service2,
- //       href: "/services/sexual-medicine",
- //       tags: [
- //         "Hormone Therapy",
- //         "Female Sexual Dysfunction Evaluation",
- //         "Vaginal Rejuvenation",
- //         "Pelvic Floor Therapy",
- //         "Urodynamic Testing",
- //         "Sexual Counseling & Psychosexual Therapy",
- //         "Urodynamic Testing",
- //         "Management of Genitourinary Syndrome",
- //       ],
- //     },
- //     {
- //       title: "Reconstructive & Cosmetic Gynecology",
- //       image: Images.service3,
- //       href: "/services/reconstructive-cosmetic-gynecology",
- //       tags: [
- //         "Pelvic Organ Prolapse Repair",
- //         "Perineal Reconstruction",
- //         "Monsplasty",
- //         "Vaginal Wall Repair",
- //         "Fistula Repair Surgery",
- //         "Vaginal Stenosis Treatment",
- //         "Labiaplasty",
- //         "Vaginoplasty",
- //         "Radiofrequency Vaginal Rejuvenation",
- //         "MonG-Spot Augmentationsplasty",
- //       ],
- //     },
- //   ];
- //   return (
- //     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#F3C0D233] overflow-hidden">
- //       <div className="max-w-6xl mx-auto space-y-8">
- //         <SubHeader title="Our Services" />
- //         <div className="space-y-12">
- //           {servicesData.map((item, index) => (
- //             <div
- //               key={index}
- //               className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 rounded-2xl shadow-xl bg-white"
- //             >
- //               <div>
- //                 <Image
- //                   src={item.image}
- //                   width={500}
- //                   height={500}
- //                   alt={item.title}
- //                   className="w-full h-auto rounded-2xl object-cover"
- //                 />
- //               </div>
- //               <div className="col-span-1 lg:col-span-2 space-y-6">
- //                 <h2 className="text-2xl sm:text-3xl font-medium text-gray-900">
- //                   {item.title}
- //                 </h2>
- //                 <div className="flex flex-wrap gap-3">
- //                   {item.tags.map((tag, i) => (
- //                     <span
- //                       key={i}
- //                       className="px-5 py-2 bg-[#FFF2F6] hover:bg-[#FBCADD] text-gray-800 rounded-full text-sm sm:text-base md:text-lg shadow-sm transition"
- //                     >
- //                       {tag}
- //                     </span>
- //                   ))}
- //                 </div>
- //                 <LinkBtn text="Read more" href={item.href} />
- //               </div>
- //             </div>
- //           ))}
- //         </div>
- //       </div>
- //     </section>
- //   );
- // }
+}
 _s1(OurService, "sUSzDGyBjPeLhB/vWwS18XZu2fI=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$scroll$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useScroll"]
@@ -2837,6 +2644,7 @@ function Testimonial() {
     const context = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(__TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MyUserContext"]);
     if (!context) return null;
     const { testimonialList } = context;
+    const truncate = (text, limit = 60)=>text.length > limit ? text.slice(0, limit) + "..." : text;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "w-full py-8 px-4 sm:px-6 lg:px-16 bg-white",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2849,7 +2657,7 @@ function Testimonial() {
                             title: "Testimonials"
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 24,
+                            lineNumber: 27,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2860,7 +2668,7 @@ function Testimonial() {
                                     children: "Hear from Families Who Trust Para ella"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 26,
+                                    lineNumber: 29,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2871,19 +2679,19 @@ function Testimonial() {
                                     className: "w-16 -ml-4 -mb-6"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 29,
+                                    lineNumber: 32,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 25,
+                            lineNumber: 28,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                    lineNumber: 23,
+                    lineNumber: 26,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2924,15 +2732,15 @@ function Testimonial() {
                                                 className: "mb-12"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 59,
+                                                lineNumber: 62,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "jsx-5e1c6b3b3b872e4e" + " " + "text-lg font-medium text-gray-900 mb-12",
-                                                children: item.content
+                                                children: truncate(item.content)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 67,
+                                                lineNumber: 70,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2949,7 +2757,7 @@ function Testimonial() {
                                                                 className: "rounded-full"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                lineNumber: 73,
+                                                                lineNumber: 76,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2960,7 +2768,7 @@ function Testimonial() {
                                                                         children: item.name
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                        lineNumber: 82,
+                                                                        lineNumber: 85,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2968,19 +2776,19 @@ function Testimonial() {
                                                                         children: item.location
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                        lineNumber: 85,
+                                                                        lineNumber: 88,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                lineNumber: 81,
+                                                                lineNumber: 84,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                        lineNumber: 72,
+                                                        lineNumber: 75,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2991,42 +2799,42 @@ function Testimonial() {
                                                         className: "rotate-180"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                        lineNumber: 91,
+                                                        lineNumber: 94,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 71,
+                                                lineNumber: 74,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                        lineNumber: 58,
+                                        lineNumber: 61,
                                         columnNumber: 17
                                     }, this)
                                 }, index, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 57,
+                                    lineNumber: 60,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 40,
+                            lineNumber: 43,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "jsx-5e1c6b3b3b872e4e" + " " + "custom-swiper-pagination flex justify-center cursor-pointer"
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 103,
+                            lineNumber: 106,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                    lineNumber: 39,
+                    lineNumber: 42,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3036,12 +2844,12 @@ function Testimonial() {
             ]
         }, void 0, true, {
             fileName: "[project]/components/Ui/Testimonial.tsx",
-            lineNumber: 22,
+            lineNumber: 25,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Ui/Testimonial.tsx",
-        lineNumber: 21,
+        lineNumber: 24,
         columnNumber: 5
     }, this);
 }
