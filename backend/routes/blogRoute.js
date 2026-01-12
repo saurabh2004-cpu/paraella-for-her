@@ -5,9 +5,9 @@ import {
   createBlog,
   deleteBlog,
   getAllBlogs,
-  getBlogDetails,
   updateBlog,
 } from "../controllers/blogCOntroller.js";
+// import { createBlog } from "../controllers/blogController.js";
 
 const blogRouter = express.Router();
 
