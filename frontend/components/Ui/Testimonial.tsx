@@ -27,7 +27,7 @@ export function Testimonial() {
           <SubHeader title="Testimonials" />
           <div className="flex items-center justify-center">
             <h3 className="text-gray-900 text-md sm:text-lg md:text-xl lg:text-2xl font-medium">
-              Hear from Families Who Trust Para ella
+              Hear from Families Who Trust Para Ella - For Her
             </h3>
             <Image
               src={Images.leaf}

@@ -27,7 +27,7 @@ export default function Contact() {
 
           <h2 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-900 leading-snug">
             {/* Start Your Journey with Para ella Today */}
-            Start Your Journey With Para Ella Today!
+            Start Your Journey With Para Ella - For Her Today!
           </h2>
 
           <p className="text-gray-600 max-w-lg leading-relaxed">
