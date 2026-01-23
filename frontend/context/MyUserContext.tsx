@@ -13,6 +13,7 @@ import { toast } from "react-toastify";
 export interface SubService {
   _id: string;
   name: string;
+  slug: string;
   description?: string;
   image?: {
     url: string;
@@ -41,6 +42,7 @@ export interface ServiceFaq {
 export interface Service {
   _id: string;
   name: string;
+  slug: string;
   description: string;
   overview?: ServiceOverview[];
   image?: {
@@ -82,6 +84,7 @@ export interface BlogContent {
 export interface Blog {
   _id: string;
   name: string;
+  slug: string;
   image?: {
     url: string;
   };
@@ -103,6 +106,7 @@ export interface RecipeContent {
 export interface Recipe {
   _id: string;
   name: string;
+  slug: string;
   description: string;
   image?: {
     url: string;
@@ -122,6 +126,7 @@ export interface MyUserContextType {
   fetchServiceWithSubserviceList: () => Promise<void>;
   fetchServiceList: () => Promise<void>;
   fetchServiceDetails: (serviceId: string) => Promise<void>;
+  fetchSubserviceDetails: (serviceId: string) => Promise<void>;
   fetchSubServiceList: () => Promise<void>;
   // fetchSubServiceDetails: (subserviceId: string) => Promise<void>;
   fetchSubServiceByService: (serviceId: string) => Promise<void>;
@@ -175,7 +180,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
   const fetchServiceWithSubserviceList = async () => {
     try {
       const response = await axios.get(
-        `${backendUrl}/api/service/allwithsubservice`
+        `${backendUrl}/api/service/allwithsubservice`,
       );
       if (response.data.success) {
         const services = response.data.services;
@@ -204,27 +209,10 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     }
   };
 
-  // const fetchServiceDetails = async (serviceId: string) => {
-  //   try {
-  //     const response = await axios.get(
-  //       `${backendUrl}/api/service/singlewithsubservice/${serviceId}`
-  //     );
-  //     if (response.data.success) {
-  //       const service = response.data.service;
-  //       setServiceDetails(service);
-  //       console.log("My Service Details:", service);
-  //     } else {
-  //       toast.error(response.data.message);
-  //     }
-  //   } catch (error: any) {
-  //     toast.error(error.response?.data?.message || error.message);
-  //   }
-  // };
-
-  const fetchServiceDetails = async (serviceId: string) => {
+  const fetchServiceDetails = async (slug: string) => {
     try {
       const response = await axios.get(
-        `${backendUrl}/api/service/fromboth/${serviceId}`
+        `${backendUrl}/api/service/slug/${slug}`,
       );
       if (response.data.success) {
         const service = response.data.service;
@@ -237,6 +225,40 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       toast.error(error.response?.data?.message || error.message);
     }
   };
+
+  const fetchSubserviceDetails = async (slug: string) => {
+    try {
+      const response = await axios.get(
+        `${backendUrl}/api/subservice/slug/${slug}`,
+      );
+      if (response.data.success) {
+        const service = response.data.service;
+        setServiceDetails(service);
+        console.log("My Service Details:", service);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  // const fetchServiceDetails = async (serviceId: string) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `${backendUrl}/api/service/fromboth/${serviceId}`
+  //     );
+  //     if (response.data.success) {
+  //       const service = response.data.service;
+  //       setServiceDetails(service);
+  //       console.log("My Service Details:", service);
+  //     } else {
+  //       toast.error(response.data.message);
+  //     }
+  //   } catch (error: any) {
+  //     toast.error(error.response?.data?.message || error.message);
+  //   }
+  // };
 
   // Oprations for subservice
   const fetchSubServiceList = async () => {
@@ -271,7 +293,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
   const fetchSubServiceByService = async (serviceId: string) => {
     try {
       const { data } = await axios.get(
-        `${backendUrl}/api/subservice/all/${serviceId}`
+        `${backendUrl}/api/subservice/all/${serviceId}`,
       );
       if (data.success) {
         setRelatedSubServiceList(data.subservices);
@@ -325,7 +347,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
 
   const fetchBlogDetails = async (blogId: string) => {
     try {
-      const response = await axios.get(`${backendUrl}/api/blog/${blogId}`);
+      const response = await axios.get(`${backendUrl}/api/blog/slug/${blogId}`);
       if (response.data.success) {
         const blog = response.data.blog;
         setBlogDetails(blog);
@@ -337,6 +359,20 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       toast.error(error.response?.data?.message || error.message);
     }
   };
+  // const fetchBlogDetails = async (blogId: string) => {
+  //   try {
+  //     const response = await axios.get(`${backendUrl}/api/blog/${blogId}`);
+  //     if (response.data.success) {
+  //       const blog = response.data.blog;
+  //       setBlogDetails(blog);
+  //       console.log("My Blog Details:", blog);
+  //     } else {
+  //       toast.error(response.data.message);
+  //     }
+  //   } catch (error: any) {
+  //     toast.error(error.response?.data?.message || error.message);
+  //   }
+  // };
 
   // Oprations for recipe
   const fetchRecipeList = async () => {
@@ -356,7 +392,9 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
 
   const fetchRecipeDetails = async (recipeId: string) => {
     try {
-      const response = await axios.get(`${backendUrl}/api/receipe/${recipeId}`);
+      const response = await axios.get(
+        `${backendUrl}/api/receipe/slug/${recipeId}`,
+      );
       if (response.data.success) {
         const recipe = response.data.recipe;
         setRecipeDetails(recipe);
@@ -368,6 +406,20 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       toast.error(error.response?.data?.message || error.message);
     }
   };
+  // const fetchRecipeDetails = async (recipeId: string) => {
+  //   try {
+  //     const response = await axios.get(`${backendUrl}/api/receipe/${recipeId}`);
+  //     if (response.data.success) {
+  //       const recipe = response.data.recipe;
+  //       setRecipeDetails(recipe);
+  //       console.log("My Recipe Details:", recipe);
+  //     } else {
+  //       toast.error(response.data.message);
+  //     }
+  //   } catch (error: any) {
+  //     toast.error(error.response?.data?.message || error.message);
+  //   }
+  // };
 
   useEffect(() => {
     fetchServiceWithSubserviceList();
@@ -383,6 +435,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
     fetchServiceWithSubserviceList,
     fetchServiceList,
     fetchServiceDetails,
+    fetchSubserviceDetails,
     fetchSubServiceList,
     // fetchSubServiceDetails,
     fetchSubServiceByService,

@@ -18,6 +18,12 @@ const recipeSchema = new mongoose.Schema(
       unique: true,
     },
 
+    slug: {
+      type: String,
+      trim: true,
+      unique: true,
+    },
+
     description: {
       type: String,
       required: true,
@@ -56,7 +62,7 @@ const recipeSchema = new mongoose.Schema(
 
     isActive: { type: Boolean, default: true },
   },
-  { timestamps: true, minimize: false }
+  { timestamps: true, minimize: false },
 );
 
 // Model

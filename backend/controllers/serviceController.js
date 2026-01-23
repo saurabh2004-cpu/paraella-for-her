@@ -4,6 +4,7 @@ import serviceModel from "../models/serviceModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
 import { safeJSON } from "../utils/safeJson.js";
 import subserviceModel from "../models/subserviceModel.js";
+import { generateSlug } from "../utils/generateSlug.js";
 
 // Create a service
 // export const createService = async (req, res) => {
@@ -359,6 +360,8 @@ export const createService = async (req, res) => {
         message: `${name} service already exists!`,
       });
     }
+    //  AUTO-GENERATE SLUG
+    const slug = await generateSlug(name);
 
     // ---------- OVERVIEW ----------
     const parsedOverview = safeJSON(overview);
@@ -471,6 +474,7 @@ export const createService = async (req, res) => {
     // ---------- CREATE ----------
     const service = await serviceModel.create({
       name,
+      slug,
       description,
       overview: formattedOverview,
       image: imageData,
@@ -642,6 +646,44 @@ export const getSingleServiceWithSubservices = async (req, res) => {
   } catch (error) {
     console.error("Get single service error:", error.message);
     res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const getServiceFullDetails = async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    const service = await serviceModel.aggregate([
+      {
+        $match: { slug }, // only match SERVICE by slug
+      },
+      {
+        $lookup: {
+          from: "subservices",
+          localField: "_id",
+          foreignField: "mainService", // link by service _id
+          as: "subservices",
+        },
+      },
+    ]);
+
+    if (!service || service.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      service: service[0], // includes subservices array
+    });
+  } catch (error) {
+    console.error("Get service error:", error.message);
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -1059,16 +1101,23 @@ export const updateService = async (req, res) => {
     }
 
     /* ================= BASIC UPDATE ================= */
-
     if (name && name !== service.name) {
-      const exists = await serviceModel.findOne({ name });
+      const exists = await serviceModel.findOne({
+        name,
+        _id: { $ne: service._id },
+      });
+
       if (exists) {
         return res.status(409).json({
           success: false,
           message: "Service name already exists",
         });
       }
+
       service.name = name;
+
+      // AUTO-REGENERATE SLUG (SAFE)
+      service.slug = await generateSlug(name, service._id);
     }
 
     if (description !== undefined) {
@@ -1095,7 +1144,7 @@ export const updateService = async (req, res) => {
     if (whyDeletedIds) {
       const deletedIds = JSON.parse(whyDeletedIds);
       service.whyNeeded = service.whyNeeded.filter(
-        (w) => !deletedIds.includes(w._id.toString())
+        (w) => !deletedIds.includes(w._id.toString()),
       );
     }
 
@@ -1109,7 +1158,7 @@ export const updateService = async (req, res) => {
       }
 
       const textSet = new Set(
-        service.whyNeeded.map((w) => w.text.trim().toLowerCase())
+        service.whyNeeded.map((w) => w.text.trim().toLowerCase()),
       );
 
       for (const item of parsedWhyNeeded) {
@@ -1156,7 +1205,7 @@ export const updateService = async (req, res) => {
     if (whyDoneDeletedIds) {
       const deletedIds = JSON.parse(whyDoneDeletedIds);
       service.whyDone = service.whyDone?.filter(
-        (w) => !deletedIds.includes(w._id.toString())
+        (w) => !deletedIds.includes(w._id.toString()),
       );
     }
 
@@ -1172,7 +1221,7 @@ export const updateService = async (req, res) => {
       service.whyDone = service.whyDone || [];
 
       const textSet = new Set(
-        service.whyDone.map((w) => w.text.trim().toLowerCase())
+        service.whyDone.map((w) => w.text.trim().toLowerCase()),
       );
 
       for (const item of parsedWhyDone) {
@@ -1221,7 +1270,7 @@ export const updateService = async (req, res) => {
     if (faqDeletedIds) {
       const deletedIds = JSON.parse(faqDeletedIds);
       service.faqs = service.faqs.filter(
-        (f) => !deletedIds.includes(f._id.toString())
+        (f) => !deletedIds.includes(f._id.toString()),
       );
     }
 
@@ -1235,7 +1284,7 @@ export const updateService = async (req, res) => {
       }
 
       const questionSet = new Set(
-        service.faqs.map((f) => f.question.trim().toLowerCase())
+        service.faqs.map((f) => f.question.trim().toLowerCase()),
       );
 
       for (const f of parsedFaqs) {

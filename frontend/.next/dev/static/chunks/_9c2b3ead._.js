@@ -126,7 +126,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$
 ;
 ;
 ;
-const NonSurgical = ({ heading, list = [] })=>{
+const NonSurgical = ({ heading, list = [], parentSlug })=>{
     // const [openModal, setOpenModal] = useState(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden",
@@ -135,7 +135,7 @@ const NonSurgical = ({ heading, list = [] })=>{
                 title: heading
             }, void 0, false, {
                 fileName: "[project]/components/Services/NonSurgical.tsx",
-                lineNumber: 20,
+                lineNumber: 25,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             list.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -149,7 +149,7 @@ const NonSurgical = ({ heading, list = [] })=>{
                                     children: item.name
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/NonSurgical.tsx",
-                                    lineNumber: 29,
+                                    lineNumber: 34,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -157,21 +157,21 @@ const NonSurgical = ({ heading, list = [] })=>{
                                     children: item.description
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/NonSurgical.tsx",
-                                    lineNumber: 32,
+                                    lineNumber: 37,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LinkBtn"], {
-                                    text: "Read More",
-                                    href: `/services/${item._id}`
+                                    text: "Read more",
+                                    href: `/services/${parentSlug}/${item.slug}`
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/NonSurgical.tsx",
-                                    lineNumber: 35,
+                                    lineNumber: 41,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Services/NonSurgical.tsx",
-                            lineNumber: 26,
+                            lineNumber: 31,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -184,24 +184,24 @@ const NonSurgical = ({ heading, list = [] })=>{
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/components/Services/NonSurgical.tsx",
-                                lineNumber: 44,
+                                lineNumber: 53,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/components/Services/NonSurgical.tsx",
-                            lineNumber: 42,
+                            lineNumber: 51,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, index, true, {
                     fileName: "[project]/components/Services/NonSurgical.tsx",
-                    lineNumber: 22,
+                    lineNumber: 27,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)))
         ]
     }, void 0, true, {
         fileName: "[project]/components/Services/NonSurgical.tsx",
-        lineNumber: 19,
+        lineNumber: 24,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -597,7 +597,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$
 ;
 ;
 ;
-const Surgical = ({ heading, list = [] })=>{
+const Surgical = ({ heading, list = [], parentSlug })=>{
     // const [openModal, setOpenModal] = useState(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden",
@@ -606,7 +606,7 @@ const Surgical = ({ heading, list = [] })=>{
                 title: heading
             }, void 0, false, {
                 fileName: "[project]/components/Services/Surgical.tsx",
-                lineNumber: 20,
+                lineNumber: 21,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             list.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -620,7 +620,7 @@ const Surgical = ({ heading, list = [] })=>{
                                     children: item.name
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/Surgical.tsx",
-                                    lineNumber: 29,
+                                    lineNumber: 30,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -628,21 +628,21 @@ const Surgical = ({ heading, list = [] })=>{
                                     children: item.description
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/Surgical.tsx",
-                                    lineNumber: 32,
+                                    lineNumber: 33,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LinkBtn"], {
-                                    text: "Read More",
-                                    href: `/services/${item._id}`
+                                    text: "Read more",
+                                    href: `/services/${parentSlug}/${item.slug}`
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/Surgical.tsx",
-                                    lineNumber: 35,
+                                    lineNumber: 37,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Services/Surgical.tsx",
-                            lineNumber: 26,
+                            lineNumber: 27,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -655,24 +655,24 @@ const Surgical = ({ heading, list = [] })=>{
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/components/Services/Surgical.tsx",
-                                lineNumber: 44,
+                                lineNumber: 49,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/components/Services/Surgical.tsx",
-                            lineNumber: 42,
+                            lineNumber: 47,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, index, true, {
                     fileName: "[project]/components/Services/Surgical.tsx",
-                    lineNumber: 22,
+                    lineNumber: 23,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)))
         ]
     }, void 0, true, {
         fileName: "[project]/components/Services/Surgical.tsx",
-        lineNumber: 19,
+        lineNumber: 20,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -2424,6 +2424,7 @@ function SubServicePage() {
             }, this),
             surgicalList && surgicalList.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$Surgical$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Surgical"], {
                 heading: "Surgical Treatments",
+                parentSlug: serviceDetails.slug,
                 list: surgicalList
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
@@ -2432,21 +2433,22 @@ function SubServicePage() {
             }, this),
             nonsurgicalList && nonsurgicalList.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$NonSurgical$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NonSurgical"], {
                 heading: "Non-Surgical Treatments",
-                list: nonsurgicalList
+                list: nonsurgicalList,
+                parentSlug: serviceDetails.slug
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 71,
+                lineNumber: 75,
                 columnNumber: 9
             }, this),
             !serviceFaqs || serviceFaqs.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$Faqs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Faqs"], {}, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 75,
+                lineNumber: 83,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$ServiceFaqs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ServiceFaqs"], {
                 list: serviceFaqs
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 77,
+                lineNumber: 85,
                 columnNumber: 9
             }, this)
         ]

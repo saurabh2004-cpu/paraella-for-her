@@ -3,6 +3,7 @@ import { v2 as cloudinary } from "cloudinary";
 import blogModel, { BLOG_CATEGORIES } from "../models/blogModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
 import { safeJSON } from "../utils/safeJson.js";
+import { generateBlogSlug } from "../utils/generateSlug.js";
 
 export const createBlog = async (req, res) => {
   const uploadedCloudinaryIds = [];
@@ -43,6 +44,9 @@ export const createBlog = async (req, res) => {
       });
     }
 
+    //  AUTO-GENERATE SLUG
+    const slug = await generateBlogSlug(name);
+
     const parsedContent = safeJSON(content);
 
     if (
@@ -68,6 +72,7 @@ export const createBlog = async (req, res) => {
 
     const blog = await blogModel.create({
       name: name.trim(),
+      slug,
       content: formattedContent,
       category,
       isMain,
@@ -143,6 +148,30 @@ export const getBlogDetails = async (req, res) => {
     });
   }
 };
+export const getBlogDetails2 = async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    const blog = await blogModel.findOne({ slug }).lean();
+
+    if (!blog) {
+      return res.status(404).json({
+        success: false,
+        message: "Blog not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      blog,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 export const updateBlog = async (req, res) => {
   const uploadedCloudinaryIds = [];
@@ -176,7 +205,7 @@ export const updateBlog = async (req, res) => {
     if (name && name.trim() !== blog.name) {
       const nameExists = await blogModel.findOne({
         name: name.trim(),
-        _id: { $ne: blogId },
+        _id: { $ne: blog._id },
       });
 
       if (nameExists) {
@@ -185,6 +214,10 @@ export const updateBlog = async (req, res) => {
           message: "Blog with this name already exists",
         });
       }
+      blog.name = name;
+
+      // AUTO-REGENERATE SLUG (SAFE)
+      blog.slug = await generateBlogSlug(name, blog._id);
     }
 
     if (content) {

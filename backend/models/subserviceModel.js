@@ -16,6 +16,12 @@ const subserviceSchema = new mongoose.Schema(
       unique: true,
     },
 
+    slug: {
+      type: String,
+      trim: true,
+      unique: true,
+    },
+
     image: {
       type: imageSchema,
       required: true,
@@ -72,7 +78,7 @@ const subserviceSchema = new mongoose.Schema(
 
     isActive: { type: Boolean, default: true },
   },
-  { timestamps: true, minimize: false }
+  { timestamps: true, minimize: false },
 );
 
 // Model

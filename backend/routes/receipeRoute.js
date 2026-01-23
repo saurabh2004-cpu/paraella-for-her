@@ -6,6 +6,7 @@ import {
   deleteRecipe,
   getAllRecipes,
   getRecipeDetails,
+  getRecipeDetails2,
   updateRecipe,
 } from "../controllers/receipeController.js";
 
@@ -13,8 +14,9 @@ const receipeRouter = express.Router();
 
 receipeRouter.post("/create", isAdmin, serviceUpload, createRecipe);
 receipeRouter.get("/all", getAllRecipes);
-receipeRouter.get("/:recipeId", getRecipeDetails);
+receipeRouter.get("/slug/:slug", getRecipeDetails2);
 receipeRouter.put("/update/:recipeId", isAdmin, serviceUpload, updateRecipe);
+receipeRouter.get("/:recipeId", getRecipeDetails);
 receipeRouter.delete("/:recipeId", isAdmin, deleteRecipe);
 
 export default receipeRouter;

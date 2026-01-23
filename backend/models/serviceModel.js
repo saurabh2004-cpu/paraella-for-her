@@ -16,6 +16,13 @@ const serviceSchema = new mongoose.Schema(
       // index: true,
     },
 
+    slug: {
+      type: String,
+      trim: true,
+      unique: true,
+      // index: true,
+    },
+
     image: {
       type: imageSchema,
       required: true,
@@ -64,7 +71,7 @@ const serviceSchema = new mongoose.Schema(
 
     isActive: { type: Boolean, default: true },
   },
-  { timestamps: true, minimize: false }
+  { timestamps: true, minimize: false },
 );
 
 // Model

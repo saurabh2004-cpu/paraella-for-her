@@ -53,7 +53,7 @@ export function Recipes() {
               </h3>
 
               <Link
-                href={`/nutrition/${item._id}`}
+                href={`/nutrition/${item.slug}`}
                 className="flex items-center gap-1 text-base text-[#5C9331] font-medium hover:gap-2 transition-all cursor-pointer"
               >
                 Read More

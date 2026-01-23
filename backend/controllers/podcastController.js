@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import podcastModel from "../models/podcastModel.js";
+import { generatePodcastSlug } from "../utils/generateSlug.js";
 
 // Add a podcast
 export const addPodcast = async (req, res) => {
@@ -24,7 +25,10 @@ export const addPodcast = async (req, res) => {
       });
     }
 
-    const podcast = await podcastModel.create({ name, source });
+    //  AUTO-GENERATE SLUG
+    const slug = await generatePodcastSlug(name);
+
+    const podcast = await podcastModel.create({ name, slug, source });
 
     return res.status(201).json({
       success: true,
@@ -118,7 +122,10 @@ export const updatePodcast = async (req, res) => {
     source = source?.trim();
 
     if (name && name !== podcast.name) {
-      const exists = await podcastModel.findOne({ name });
+      const exists = await podcastModel.findOne({
+        name: name.trim(),
+        _id: { $ne: podcast._id },
+      });
       if (exists) {
         return res.status(409).json({
           success: false,
@@ -126,6 +133,9 @@ export const updatePodcast = async (req, res) => {
         });
       }
       podcast.name = name;
+
+      // AUTO-REGENERATE SLUG (SAFE)
+      blog.slug = await generatePodcastSlug(name, blog._id);
     }
 
     if (source !== undefined) {

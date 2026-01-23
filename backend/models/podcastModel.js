@@ -9,6 +9,12 @@ const podcastSchema = new mongoose.Schema(
       unique: true,
     },
 
+    slug: {
+      type: String,
+      trim: true,
+      unique: true,
+    },
+
     source: {
       type: String,
       required: true,
@@ -18,7 +24,7 @@ const podcastSchema = new mongoose.Schema(
 
     isActive: { type: Boolean, default: true },
   },
-  { timestamps: true, minimize: false }
+  { timestamps: true, minimize: false },
 );
 
 // Model

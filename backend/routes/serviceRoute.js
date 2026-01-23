@@ -6,6 +6,7 @@ import {
   deleteService,
   getAllService,
   getService,
+  getServiceFullDetails,
   getServiceOrSubservice,
   getServicesWithSubservices,
   getSingleServiceWithSubservices,
@@ -22,10 +23,11 @@ serviceRouter.get("/allwithsubservice", getServicesWithSubservices);
 serviceRouter.get("/fromboth/:serviceId", getServiceOrSubservice);
 serviceRouter.get(
   "/singlewithsubservice/:serviceId",
-  getSingleServiceWithSubservices
+  getSingleServiceWithSubservices,
 );
 serviceRouter.patch("/deactivate/:serviceId", isAdmin, deactivateService);
 serviceRouter.patch("/activate/:serviceId", isAdmin, activateService);
+serviceRouter.get("/slug/:slug", getServiceFullDetails);
 serviceRouter.get("/:serviceId", getService);
 serviceRouter.put("/:serviceId", isAdmin, serviceUpload, updateService);
 serviceRouter.delete("/:serviceId", isAdmin, deleteService);

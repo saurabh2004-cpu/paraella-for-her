@@ -66,10 +66,10 @@ function ServiceCard({
         </h2>
 
         <div className="flex flex-wrap gap-2 sm:gap-3">
-          {visibleSubservices.map(({ _id, name }: any) => (
+          {visibleSubservices.map(({ slug, name }: any) => (
             <Link
-              key={_id}
-              href={`/services/${_id}`}
+              key={slug}
+              href={`/services/${item.slug}/${slug}`}
               className="relative group 
                          px-3 sm:px-4 md:px-5 
                          py-1.5 sm:py-2 
@@ -95,7 +95,8 @@ function ServiceCard({
           ))}
         </div>
 
-        <LinkBtn text="Read more" href={`/services/${item._id}`} />
+        {/* <LinkBtn text="Read more" href={`/services/${item._id}`} /> */}
+        <LinkBtn text="Read more" href={`/services/${item.slug}`} />
       </div>
     </motion.div>
   );
@@ -122,7 +123,7 @@ export default function OurService() {
   const MainServiceList =
     SERVICE_SEQUENCE.length > 0
       ? SERVICE_SEQUENCE.map((name) =>
-          serviceWithSubserviceList.find((s) => s.name === name)
+          serviceWithSubserviceList.find((s) => s.name === name),
         ).filter(Boolean)
       : serviceWithSubserviceList.slice(0, 3);
 

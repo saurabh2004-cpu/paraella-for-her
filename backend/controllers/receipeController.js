@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { v2 as cloudinary } from "cloudinary";
 import recipeModel, { RECEIPE_CATEGORIES } from "../models/receipeModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
+import { generateReceipeSlug } from "../utils/generateSlug.js";
 
 export const createRecipe = async (req, res) => {
   const uploadedCloudinaryIds = [];
@@ -33,6 +34,9 @@ export const createRecipe = async (req, res) => {
         message: `${name} recipe already exists!`,
       });
     }
+
+    //  AUTO-GENERATE SLUG
+    const slug = await generateReceipeSlug(name);
 
     if (!RECEIPE_CATEGORIES.includes(category)) {
       return res.status(400).json({
@@ -76,6 +80,7 @@ export const createRecipe = async (req, res) => {
 
     const recipe = await recipeModel.create({
       name: name.trim(),
+      slug,
       description,
       author,
       content,
@@ -141,6 +146,24 @@ export const getRecipeDetails = async (req, res) => {
   }
 };
 
+export const getRecipeDetails2 = async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    const recipe = await recipeModel.findOne({ slug }).lean();
+
+    if (!recipe) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Recipe not found" });
+    }
+
+    return res.status(200).json({ success: true, recipe });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 export const updateRecipe = async (req, res) => {
   const uploadedCloudinaryIds = [];
 
@@ -173,7 +196,7 @@ export const updateRecipe = async (req, res) => {
     if (name && name.trim() !== recipe.name) {
       const duplicate = await recipeModel.findOne({
         name: name.trim(),
-        _id: { $ne: recipeId },
+        _id: { $ne: recipe._id },
       });
 
       if (duplicate) {
@@ -182,6 +205,10 @@ export const updateRecipe = async (req, res) => {
           message: "Another recipe with this name already exists",
         });
       }
+      recipe.name = name;
+
+      // AUTO-REGENERATE SLUG (SAFE)
+      recipe.slug = await generateReceipeSlug(name, recipe._id);
     }
 
     if (content && Array.isArray(content)) {

@@ -6,6 +6,7 @@ import {
   deleteSubservice,
   getAllSubservice,
   getSubservice,
+  getSubserviceFullDetails,
   getSubservicesByService,
   updateSubservice,
 } from "../controllers/subserviceController.js";
@@ -23,6 +24,7 @@ subserviceRouter.patch(
   deactivateSubservice
 );
 subserviceRouter.patch("/activate/:subserviceId", isAdmin, activateSubservice);
+subserviceRouter.get("/slug/:slug", getSubserviceFullDetails);
 subserviceRouter.get("/:subserviceId", getSubservice);
 subserviceRouter.put(
   "/:subserviceId",

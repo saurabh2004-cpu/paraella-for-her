@@ -35,11 +35,11 @@ export default function SubServicePage() {
   }
 
   const surgicalList = serviceDetails.subservices?.filter(
-    (service) => service.isSurgical === true
+    (service) => service.isSurgical === true,
   );
 
   const nonsurgicalList = serviceDetails.subservices?.filter(
-    (service) => service.isSurgical === false
+    (service) => service.isSurgical === false,
   );
 
   const serviceFaqs = serviceDetails.faqs;
@@ -64,11 +64,19 @@ export default function SubServicePage() {
         list={serviceDetails.whyDone}
       />
       {surgicalList && surgicalList.length > 0 && (
-        <Surgical heading="Surgical Treatments" list={surgicalList} />
+        <Surgical
+          heading="Surgical Treatments"
+          parentSlug={serviceDetails.slug}
+          list={surgicalList}
+        />
       )}
 
       {nonsurgicalList && nonsurgicalList.length > 0 && (
-        <NonSurgical heading="Non-Surgical Treatments" list={nonsurgicalList} />
+        <NonSurgical
+          heading="Non-Surgical Treatments"
+          list={nonsurgicalList}
+          parentSlug={serviceDetails.slug}
+        />
       )}
 
       {!serviceFaqs || serviceFaqs.length === 0 ? (

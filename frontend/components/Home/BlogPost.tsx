@@ -65,7 +65,7 @@ export function BlogPost() {
               </h3>
               <Link
                 className="flex justify-start items-center gap-2 text-[#F558A4] text-base sm:text-lg font-medium"
-                href={`/blogs/${item._id}`}
+                href={`/blogs/${item.slug}`}
               >
                 <span className="">Read more</span>
                 <ArrowUpRight size={20} />

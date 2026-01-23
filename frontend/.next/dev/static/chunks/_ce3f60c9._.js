@@ -891,10 +891,38 @@ const MyUserContextProvider = ({ children })=>{
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
         }
     };
+    const fetchServiceDetails = async (slug)=>{
+        try {
+            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/service/slug/${slug}`);
+            if (response.data.success) {
+                const service = response.data.service;
+                setServiceDetails(service);
+                console.log("My Service Details:", service);
+            } else {
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
+            }
+        } catch (error) {
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
+        }
+    };
+    const fetchSubserviceDetails = async (slug)=>{
+        try {
+            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/subservice/slug/${slug}`);
+            if (response.data.success) {
+                const service = response.data.service;
+                setServiceDetails(service);
+                console.log("My Service Details:", service);
+            } else {
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
+            }
+        } catch (error) {
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
+        }
+    };
     // const fetchServiceDetails = async (serviceId: string) => {
     //   try {
     //     const response = await axios.get(
-    //       `${backendUrl}/api/service/singlewithsubservice/${serviceId}`
+    //       `${backendUrl}/api/service/fromboth/${serviceId}`
     //     );
     //     if (response.data.success) {
     //       const service = response.data.service;
@@ -907,20 +935,6 @@ const MyUserContextProvider = ({ children })=>{
     //     toast.error(error.response?.data?.message || error.message);
     //   }
     // };
-    const fetchServiceDetails = async (serviceId)=>{
-        try {
-            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/service/fromboth/${serviceId}`);
-            if (response.data.success) {
-                const service = response.data.service;
-                setServiceDetails(service);
-                console.log("My Service Details:", service);
-            } else {
-                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
-            }
-        } catch (error) {
-            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
-        }
-    };
     // Oprations for subservice
     const fetchSubServiceList = async ()=>{
         try {
@@ -1000,7 +1014,7 @@ const MyUserContextProvider = ({ children })=>{
     };
     const fetchBlogDetails = async (blogId)=>{
         try {
-            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/blog/${blogId}`);
+            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/blog/slug/${blogId}`);
             if (response.data.success) {
                 const blog = response.data.blog;
                 setBlogDetails(blog);
@@ -1012,6 +1026,20 @@ const MyUserContextProvider = ({ children })=>{
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
         }
     };
+    // const fetchBlogDetails = async (blogId: string) => {
+    //   try {
+    //     const response = await axios.get(`${backendUrl}/api/blog/${blogId}`);
+    //     if (response.data.success) {
+    //       const blog = response.data.blog;
+    //       setBlogDetails(blog);
+    //       console.log("My Blog Details:", blog);
+    //     } else {
+    //       toast.error(response.data.message);
+    //     }
+    //   } catch (error: any) {
+    //     toast.error(error.response?.data?.message || error.message);
+    //   }
+    // };
     // Oprations for recipe
     const fetchRecipeList = async ()=>{
         try {
@@ -1029,7 +1057,7 @@ const MyUserContextProvider = ({ children })=>{
     };
     const fetchRecipeDetails = async (recipeId)=>{
         try {
-            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/receipe/${recipeId}`);
+            const response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].get(`${backendUrl}/api/receipe/slug/${recipeId}`);
             if (response.data.success) {
                 const recipe = response.data.recipe;
                 setRecipeDetails(recipe);
@@ -1041,6 +1069,20 @@ const MyUserContextProvider = ({ children })=>{
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
         }
     };
+    // const fetchRecipeDetails = async (recipeId: string) => {
+    //   try {
+    //     const response = await axios.get(`${backendUrl}/api/receipe/${recipeId}`);
+    //     if (response.data.success) {
+    //       const recipe = response.data.recipe;
+    //       setRecipeDetails(recipe);
+    //       console.log("My Recipe Details:", recipe);
+    //     } else {
+    //       toast.error(response.data.message);
+    //     }
+    //   } catch (error: any) {
+    //     toast.error(error.response?.data?.message || error.message);
+    //   }
+    // };
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "MyUserContextProvider.useEffect": ()=>{
             fetchServiceWithSubserviceList();
@@ -1056,6 +1098,7 @@ const MyUserContextProvider = ({ children })=>{
         fetchServiceWithSubserviceList,
         fetchServiceList,
         fetchServiceDetails,
+        fetchSubserviceDetails,
         fetchSubServiceList,
         // fetchSubServiceDetails,
         fetchSubServiceByService,
@@ -1082,7 +1125,7 @@ const MyUserContextProvider = ({ children })=>{
         children: children
     }, void 0, false, {
         fileName: "[project]/context/MyUserContext.tsx",
-        lineNumber: 410,
+        lineNumber: 463,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

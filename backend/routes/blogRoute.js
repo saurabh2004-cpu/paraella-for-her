@@ -6,6 +6,7 @@ import {
   deleteBlog,
   getAllBlogs,
   getBlogDetails,
+  getBlogDetails2,
   updateBlog,
 } from "../controllers/blogsController.js";
 
@@ -13,8 +14,9 @@ const blogRouter = express.Router();
 
 blogRouter.post("/create", isAdmin, serviceUpload, createBlog);
 blogRouter.get("/all", getAllBlogs);
-blogRouter.get("/:blogId", getBlogDetails);
+blogRouter.get("/slug/:slug", getBlogDetails2);
 blogRouter.put("/update/:blogId", isAdmin, serviceUpload, updateBlog);
+blogRouter.get("/:blogId", getBlogDetails);
 blogRouter.delete("/:blogId", isAdmin, deleteBlog);
 
 export default blogRouter;

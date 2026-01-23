@@ -10,10 +10,15 @@ import { SubService } from "@/context/MyUserContext";
 
 interface NonSurgicalProps {
   heading: string;
+  parentSlug?: string;
   list?: SubService[];
 }
 
-export const NonSurgical = ({ heading, list = [] }: NonSurgicalProps) => {
+export const NonSurgical = ({
+  heading,
+  list = [],
+  parentSlug,
+}: NonSurgicalProps) => {
   // const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden">
@@ -32,7 +37,11 @@ export const NonSurgical = ({ heading, list = [] }: NonSurgicalProps) => {
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
               {item.description}
             </p>
-            <LinkBtn text="Read More" href={`/services/${item._id}`} />
+            {/* <LinkBtn text="Read More" href={`/services/${item._id}`} /> */}
+            <LinkBtn
+              text="Read more"
+              href={`/services/${parentSlug}/${item.slug}`}
+            />
           </div>
 
           {/* <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>

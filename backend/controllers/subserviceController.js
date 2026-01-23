@@ -4,6 +4,7 @@ import subserviceModel from "../models/subserviceModel.js";
 import { uploadImage } from "../utils/uploadImage.js";
 import { safeJSON } from "../utils/safeJson.js";
 import serviceModel from "../models/serviceModel.js";
+import { generateSubSlug } from "../utils/generateSlug.js";
 
 // Create a subservice
 // export const createSubservice = async (req, res) => {
@@ -447,6 +448,9 @@ export const createSubservice = async (req, res) => {
       });
     }
 
+    //  AUTO-GENERATE SLUG
+    const slug = await generateSubSlug(name);
+
     if (!mongoose.Types.ObjectId.isValid(mainService)) {
       return res.status(400).json({
         success: false,
@@ -568,6 +572,7 @@ export const createSubservice = async (req, res) => {
     /* ---------- CREATE ---------- */
     const subservice = await subserviceModel.create({
       name: name.trim(),
+      slug,
       description: description.trim(),
       overview: formattedOverview,
       isSurgical,
@@ -676,6 +681,35 @@ export const getSubservice = async (req, res) => {
   } catch (error) {
     console.error("Get single subservice error:", error.message);
     res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const getSubserviceFullDetails = async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    const subservice = await subserviceModel
+      .findOne({ slug })
+      .populate("mainService", "name slug")
+      .lean();
+
+    if (!subservice) {
+      return res.status(404).json({
+        success: false,
+        message: "Subservice not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      service: subservice,
+    });
+  } catch (error) {
+    console.error("Get subservice error:", error.message);
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -1219,9 +1253,11 @@ export const updateSubservice = async (req, res) => {
     }
 
     /* ---------- BASIC UPDATE ---------- */
-
     if (name && name !== subservice.name) {
-      const exists = await subserviceModel.findOne({ name });
+      const exists = await subserviceModel.findOne({
+        name,
+        _id: { $ne: subservice._id },
+      });
       if (exists) {
         return res.status(409).json({
           success: false,
@@ -1260,7 +1296,7 @@ export const updateSubservice = async (req, res) => {
     if (whyDeletedIds) {
       const deletedIds = JSON.parse(whyDeletedIds);
       subservice.whyNeeded = subservice.whyNeeded.filter(
-        (w) => !deletedIds.includes(w._id.toString())
+        (w) => !deletedIds.includes(w._id.toString()),
       );
     }
 
@@ -1268,7 +1304,7 @@ export const updateSubservice = async (req, res) => {
       const parsed = JSON.parse(whyNeeded);
 
       const textSet = new Set(
-        subservice.whyNeeded.map((w) => w.text.toLowerCase())
+        subservice.whyNeeded.map((w) => w.text.toLowerCase()),
       );
 
       for (const item of parsed) {
@@ -1314,7 +1350,7 @@ export const updateSubservice = async (req, res) => {
     if (whyDoneDeletedIds) {
       const deletedIds = JSON.parse(whyDoneDeletedIds);
       subservice.whyDone = subservice.whyDone?.filter(
-        (w) => !deletedIds.includes(w._id.toString())
+        (w) => !deletedIds.includes(w._id.toString()),
       );
     }
 
@@ -1323,7 +1359,7 @@ export const updateSubservice = async (req, res) => {
       const parsed = JSON.parse(whyDone);
 
       const textSet = new Set(
-        subservice.whyDone.map((w) => w.text.toLowerCase())
+        subservice.whyDone.map((w) => w.text.toLowerCase()),
       );
 
       for (const item of parsed) {
@@ -1371,7 +1407,7 @@ export const updateSubservice = async (req, res) => {
     if (faqDeletedIds) {
       const deletedIds = JSON.parse(faqDeletedIds);
       subservice.faqs = subservice.faqs.filter(
-        (f) => !deletedIds.includes(f._id.toString())
+        (f) => !deletedIds.includes(f._id.toString()),
       );
     }
 
@@ -1386,7 +1422,7 @@ export const updateSubservice = async (req, res) => {
       }
 
       const questionSet = new Set(
-        subservice.faqs.map((f) => f.question.toLowerCase())
+        subservice.faqs.map((f) => f.question.toLowerCase()),
       );
 
       for (const f of parsedFaqs) {

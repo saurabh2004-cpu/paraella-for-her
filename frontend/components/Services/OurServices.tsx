@@ -44,7 +44,8 @@ export default function OurService() {
                   {item.description}
                 </p>
 
-                <LinkBtn text="Read more" href={`/services/${item._id}`} />
+                {/* <LinkBtn text="Read more" href={`/services/${item._id}`} /> */}
+                <LinkBtn text="Read more" href={`/services/${item.slug}`} />
               </div>
             </div>
           ))}
