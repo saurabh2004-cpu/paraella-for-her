@@ -10,7 +10,7 @@ export default function MindCraft() {
       <PageBanner
         title="MindCraft"
         description="We’re here to listen, guide, and support you. Reach out to us with your questions or appointments."
-        image="/accets/mindcraftbg.png"
+        image="/accets/mindcraftbg.jpeg"
       />
       <MindIntro />
       <MindPara />

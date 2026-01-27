@@ -5,30 +5,57 @@ import { MessageCircle, Heart, ClipboardList, Smile } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
 
 export function HowItWorks() {
+  // const steps = [
+  //   {
+  //     icon: <MessageCircle className="w-8 h-8 text-[#F558A4]" />,
+  //     title: "Schedule Consultation",
+  //     description:
+  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+  //   },
+  //   {
+  //     icon: <Heart className="w-8 h-8 text-[#F558A4]" />,
+  //     title: "Diagnostic Testing",
+  //     description:
+  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+  //   },
+  //   {
+  //     icon: <ClipboardList className="w-8 h-8 text-[#F558A4]" />,
+  //     title: "Customized Plan",
+  //     description:
+  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+  //   },
+  //   {
+  //     icon: <Smile className="w-8 h-8 text-[#F558A4]" />,
+  //     title: "Begin Treatment",
+  //     description:
+  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+  //   },
+  // ];
+
   const steps = [
     {
       icon: <MessageCircle className="w-8 h-8 text-[#F558A4]" />,
-      title: "Schedule Consultation",
+      title: "Expert Consultation",
       description:
-        "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+        "A safe, confidential consultation to understand concerns related to sexual health, pelvic floor symptoms, hormonal changes, or intimacy issues.",
     },
     {
       icon: <Heart className="w-8 h-8 text-[#F558A4]" />,
-      title: "Diagnostic Testing",
+      title: "Detailed Evaluation",
       description:
-        "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+        "Thorough medical, hormonal, and pelvic assessments to identify conditions such as PCOS, fibroids, endometriosis, or menopause changes.",
     },
     {
       icon: <ClipboardList className="w-8 h-8 text-[#F558A4]" />,
-      title: "Customized Plan",
+      title: "Personalized Care Plan",
       description:
-        "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+        "An individualized, holistic treatment plan combining medical therapy, counseling, pelvic floor care, and advanced non-surgical options.",
     },
     {
       icon: <Smile className="w-8 h-8 text-[#F558A4]" />,
-      title: "Begin Treatment",
+      title: "Treatment & Support",
       description:
-        "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+        "Ongoing treatment with regular follow-ups focused on improving comfort, confidence, intimacy, and long-term overall well-being.",
     },
   ];
 
@@ -44,11 +71,13 @@ export function HowItWorks() {
                 How ParaElla Works for You..
               </h2>
             </div>
-            <div className="lg:pt-8">
+            {/* <div className="lg:pt-8"> */}
+            <div>
               <p className="max-w-xl lg:ml-40 text-gray-500 text-xl leading-relaxed">
-                Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis
-                ligula, sed ultricies lectus elit et eros. Curabitur malesuada
-                arcu vitae vehicula malesuada.
+                Para Ella - For Her empowers women by improving their intimate,
+                sexual, and overall health through world-class, holistic
+                gynecological care. Where women’s health, intimacy, and
+                confidence come first.
               </p>
             </div>
           </div>

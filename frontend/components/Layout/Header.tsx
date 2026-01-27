@@ -6,14 +6,15 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
+import { usePathname } from "next/navigation";
 
 export function Header() {
   const navLinks = [
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "MindCraft", href: "/mindcraft" },
-    { name: "Nutrition", href: "/nutrition" },
-    { name: "Academy", href: "/training-academy" },
+    // { name: "Nutrition", href: "/nutrition" },
+    // { name: "Academy", href: "/training-academy" },
     { name: "Blogs", href: "/blogs" },
     { name: "Podcast", href: "/podcast" },
     { name: "Contact", href: "/contact" },
@@ -24,6 +25,9 @@ export function Header() {
 
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   const toggleMenu = () => {
     setOpen((prev) => !prev);
@@ -49,12 +53,25 @@ export function Header() {
   return (
     // <header className="fixed top-0 left-0 w-full z-50 bg-[#FBCADD]">
     <header
+      //  ${
+      //    isMobile || scrolled
+      //      ? //  ? "bg-[#FBCADD] drop-shadow-xl/25"
+      //        "bg-[#FBCADD]/95 shadow-lg backdrop-blur-md"
+      //      : //  : "bg-transparent"
+      //        "bg-white/5 backdrop-blur-md"
+      //  }
       className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300
-     ${
-       isMobile || scrolled
-         ? "bg-[#FBCADD] drop-shadow-xl/25"
-         : "bg-transparent"
-     }`}
+        ${
+          isMobile || scrolled
+            ? isHome
+              ? "bg-[#FBCADD]/95 shadow-lg"
+              : "bg-[#FBCADD]/95 shadow-lg backdrop-blur-md"
+            : isHome
+              ? "bg-transparent"
+              : "bg-white/5 backdrop-blur-md"
+        }
+
+     `}
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 lg:px-0">
         <Link href="/" onClick={closeMenu} className="flex items-center">
@@ -68,7 +85,12 @@ export function Header() {
           />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-8 text-[17px] text-gray-700 font-normal">
+        {/* <div className="hidden lg:flex items-center gap-8 text-[17px] text-gray-700 font-normal"> */}
+        <div
+          className={`hidden lg:flex items-center gap-8 text-[17px] font-normal transition-colors
+            ${scrolled ? "text-gray-700" : "text-gray-900"}
+            `}
+        >
           {navLinks.map((item, index) => (
             <Link
               key={index}

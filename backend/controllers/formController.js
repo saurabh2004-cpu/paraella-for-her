@@ -14,9 +14,10 @@ export const createForm = async (req, res) => {
       hospitalName,
       preferredCourse,
       message,
+      pageUrl,
     } = req.body || {};
 
-    if (!firstName || !lastName || !email || !phone || !message) {
+    if (!firstName || !lastName || !email || !phone || !message || !pageUrl) {
       return res.status(400).json({
         success: false,
         message: "Required fields are missing!",
@@ -32,10 +33,11 @@ export const createForm = async (req, res) => {
       hospitalName: hospitalName?.trim(),
       preferredCourse: preferredCourse?.trim(),
       message: message.trim(),
+      pageUrl: pageUrl.trim(),
     });
 
     sendAdminEmail(form).catch((err) =>
-      console.error("Email sending failed:", err.message)
+      console.error("Email sending failed:", err.message),
     );
 
     return res.status(201).json({

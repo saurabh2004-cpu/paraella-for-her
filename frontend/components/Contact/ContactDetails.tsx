@@ -20,18 +20,10 @@ export function ContactDetails() {
 
             <span className="block w-full h-[1.2px] bg-gray-300" />
 
-            <div className="text-lg text-gray-600 space-y-1">
+            <div className="text-md text-gray-600 space-y-1">
               <p className="flex justify-between">
-                <span>Monday - Thursday</span>
-                <span>08:00 - 18:00</span>
-              </p>
-              <p className="flex justify-between">
-                <span>Monday - Thursday</span>
-                <span>08:00 - 18:00</span>
-              </p>
-              <p className="flex justify-between">
-                <span>Monday - Thursday</span>
-                <span>08:00 - 18:00</span>
+                <span>Monday - Saturday</span>
+                <span>08:00 am - 07:00 pm</span>
               </p>
             </div>
           </div>
@@ -44,12 +36,13 @@ export function ContactDetails() {
 
             <span className="block w-full h-[1.2px] bg-gray-300" />
 
-            <p className="text-base opacity-90">
+            {/* <p className="text-base opacity-90">
               Providing expert IVF care locally technology
-            </p>
+            </p> */}
 
-            <p className="text-lg leading-relaxed">
-              123 Ipsum Road Loremton Dolorshire LO1 2RM United Kingdom
+            <p className="text-md leading-relaxed">
+              2nd Floor, Siddhi Arcade, Darga Rd, Kalda Corner, Shreya Nagar
+              Old, New Usmanpura, Chhatrapati Sambhajinagar, Maharashtra 431005
             </p>
           </div>
 
@@ -61,16 +54,22 @@ export function ContactDetails() {
 
             <span className="block w-full h-[1.2px] bg-gray-300" />
 
-            <p className="text-base text-gray-600">
+            {/* <p className="text-base text-gray-600">
               Reach out for personalized IVF support.
-            </p>
+            </p> */}
 
             <div className="text-lg text-gray-700 space-y-1">
-              <a href="tel:+91123456788" className="block hover:underline">
-                +91 123456788
+              <a href="tel:+917030242211" className="block hover:underline">
+                +91 7030242211
               </a>
-              <a href="mailto:info@gmail.com" className="block hover:underline">
-                info@gmail.com
+              <a href="tel:+918983933533" className="block hover:underline">
+                +91 8983933533
+              </a>
+              <a
+                href="mailto:care@paraellaforher.com"
+                className="block hover:underline"
+              >
+                care@paraellaforher.com
               </a>
             </div>
           </div>

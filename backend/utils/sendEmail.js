@@ -29,6 +29,8 @@ export const sendAdminEmail = async (formData) => {
       }</p>
       <p><strong>Message:</strong></p>
       <p>${formData.message}</p>
+      <p><strong>Page URL:</strong></p>
+      <p>${formData.pageUrl}</p>
     `,
   };
 

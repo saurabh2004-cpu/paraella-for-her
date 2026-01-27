@@ -13,7 +13,7 @@ export default function Home() {
       <Hero />
       <OurStory />
       <OurService />
-      <NutriHer />
+      {/* <NutriHer /> */}
       <BlogPost />
       <Contact />
       <Testimonial />

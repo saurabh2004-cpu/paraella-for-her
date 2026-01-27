@@ -25,6 +25,10 @@ export function PageBanner({
           priority
         />
       </div>
+
+      {/* <div className="absolute top-0 left-0 right-0 h-24 bg-black/30 backdrop-blur-md z-20" /> */}
+      <div className="hidden lg:block absolute top-0 left-0 right-0 h-24 bg-white/30 backdrop-blur-md z-20" />
+
       <div className="absolute inset-0 bg-black/25"></div>
 
       <div className="z-10 max-w-lg text-white space-y-4 md:ml-6">

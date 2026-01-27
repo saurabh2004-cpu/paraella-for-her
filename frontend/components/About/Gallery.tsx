@@ -13,13 +13,13 @@ export function Gallery() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         {/* Left Image Grid */}
         <div className="grid grid-cols-1 gap-6">
-          <ImageBlock src="/accets/gallery1.png" />
-          <ImageBlock src="/accets/gallery2.png" />
+          <ImageBlock src="/accets/gallery1.jpeg" />
+          <ImageBlock src="/accets/gallery2.jpeg" />
         </div>
 
         <div className="grid grid-cols-1 gap-6">
-          <ImageBlock src="/accets/gallery3.png" />
-          <ImageBlock src="/accets/gallery4.png" />
+          <ImageBlock src="/accets/gallery3.jpeg" />
+          <ImageBlock src="/accets/gallery4.jpeg" />
         </div>
 
         {/* Right CTA Card */}

@@ -1379,7 +1379,7 @@ function Cta() {
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 className: "text-base sm:text-lg text-white/90 leading-relaxed",
-                                children: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula, sed ultricies lectus elit et eros. Curabitur malesuada arcu vitae vehicula malesuada."
+                                children: "Book a confidential consultation with our specialists and take the first step toward better intimate, hormonal, and overall well-being."
                             }, void 0, false, {
                                 fileName: "[project]/components/Services/Cta.tsx",
                                 lineNumber: 35,
@@ -1473,50 +1473,76 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeade
 ;
 ;
 function HowItWorks() {
+    // const steps = [
+    //   {
+    //     icon: <MessageCircle className="w-8 h-8 text-[#F558A4]" />,
+    //     title: "Schedule Consultation",
+    //     description:
+    //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+    //   },
+    //   {
+    //     icon: <Heart className="w-8 h-8 text-[#F558A4]" />,
+    //     title: "Diagnostic Testing",
+    //     description:
+    //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+    //   },
+    //   {
+    //     icon: <ClipboardList className="w-8 h-8 text-[#F558A4]" />,
+    //     title: "Customized Plan",
+    //     description:
+    //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+    //   },
+    //   {
+    //     icon: <Smile className="w-8 h-8 text-[#F558A4]" />,
+    //     title: "Begin Treatment",
+    //     description:
+    //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
+    //   },
+    // ];
     const steps = [
         {
             icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$message$2d$circle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__MessageCircle$3e$__["MessageCircle"], {
                 className: "w-8 h-8 text-[#F558A4]"
             }, void 0, false, {
                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                lineNumber: 10,
+                lineNumber: 37,
                 columnNumber: 13
             }, this),
-            title: "Schedule Consultation",
-            description: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula"
+            title: "Expert Consultation",
+            description: "A safe, confidential consultation to understand concerns related to sexual health, pelvic floor symptoms, hormonal changes, or intimacy issues."
         },
         {
             icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$heart$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Heart$3e$__["Heart"], {
                 className: "w-8 h-8 text-[#F558A4]"
             }, void 0, false, {
                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                lineNumber: 16,
+                lineNumber: 43,
                 columnNumber: 13
             }, this),
-            title: "Diagnostic Testing",
-            description: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula"
+            title: "Detailed Evaluation",
+            description: "Thorough medical, hormonal, and pelvic assessments to identify conditions such as PCOS, fibroids, endometriosis, or menopause changes."
         },
         {
             icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clipboard$2d$list$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ClipboardList$3e$__["ClipboardList"], {
                 className: "w-8 h-8 text-[#F558A4]"
             }, void 0, false, {
                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                lineNumber: 22,
+                lineNumber: 49,
                 columnNumber: 13
             }, this),
-            title: "Customized Plan",
-            description: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula"
+            title: "Personalized Care Plan",
+            description: "An individualized, holistic treatment plan combining medical therapy, counseling, pelvic floor care, and advanced non-surgical options."
         },
         {
             icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$smile$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Smile$3e$__["Smile"], {
                 className: "w-8 h-8 text-[#F558A4]"
             }, void 0, false, {
                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                lineNumber: 28,
+                lineNumber: 55,
                 columnNumber: 13
             }, this),
-            title: "Begin Treatment",
-            description: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula"
+            title: "Treatment & Support",
+            description: "Ongoing treatment with regular follow-ups focused on improving comfort, confidence, intimacy, and long-term overall well-being."
         }
     ];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1537,7 +1563,7 @@ function HowItWorks() {
                                         align: "start"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Services/HowItWorks.tsx",
-                                        lineNumber: 41,
+                                        lineNumber: 68,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1545,44 +1571,43 @@ function HowItWorks() {
                                         children: "How ParaElla Works for You.."
                                     }, void 0, false, {
                                         fileName: "[project]/components/Services/HowItWorks.tsx",
-                                        lineNumber: 43,
+                                        lineNumber: 70,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                                lineNumber: 40,
+                                lineNumber: 67,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "lg:pt-8",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                     className: "max-w-xl lg:ml-40 text-gray-500 text-xl leading-relaxed",
-                                    children: "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula, sed ultricies lectus elit et eros. Curabitur malesuada arcu vitae vehicula malesuada."
+                                    children: "Para Ella - For Her empowers women by improving their intimate, sexual, and overall health through world-class, holistic gynecological care. Where women’s health, intimacy, and confidence come first."
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/HowItWorks.tsx",
-                                    lineNumber: 48,
+                                    lineNumber: 76,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                                lineNumber: 47,
+                                lineNumber: 75,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Services/HowItWorks.tsx",
-                        lineNumber: 39,
+                        lineNumber: 66,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/Services/HowItWorks.tsx",
-                    lineNumber: 38,
+                    lineNumber: 65,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                lineNumber: 37,
+                lineNumber: 64,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1602,7 +1627,7 @@ function HowItWorks() {
                                                 children: step.icon
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                                                lineNumber: 67,
+                                                lineNumber: 96,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1610,13 +1635,13 @@ function HowItWorks() {
                                                 children: step.title
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                                                lineNumber: 71,
+                                                lineNumber: 100,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Services/HowItWorks.tsx",
-                                        lineNumber: 66,
+                                        lineNumber: 95,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1624,34 +1649,34 @@ function HowItWorks() {
                                         children: step.description
                                     }, void 0, false, {
                                         fileName: "[project]/components/Services/HowItWorks.tsx",
-                                        lineNumber: 76,
+                                        lineNumber: 105,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, index, true, {
                                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                                lineNumber: 62,
+                                lineNumber: 91,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/Services/HowItWorks.tsx",
-                        lineNumber: 60,
+                        lineNumber: 89,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/Services/HowItWorks.tsx",
-                    lineNumber: 59,
+                    lineNumber: 88,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Services/HowItWorks.tsx",
-                lineNumber: 58,
+                lineNumber: 87,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Services/HowItWorks.tsx",
-        lineNumber: 36,
+        lineNumber: 63,
         columnNumber: 5
     }, this);
 }
@@ -1700,6 +1725,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$
 ;
 ;
 ;
+const truncateText = (text, wordLimit = 70)=>{
+    if (!text) return "";
+    const words = text.split(" ");
+    if (words.length <= wordLimit) return text;
+    return words.slice(0, wordLimit).join(" ") + " ...";
+};
 function OurService() {
     const context = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useContext"])(__TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MyUserContext"]);
     if (!context) return null;
@@ -1713,7 +1744,7 @@ function OurService() {
                     title: "Our Services"
                 }, void 0, false, {
                     fileName: "[project]/components/Services/OurServices.tsx",
-                    lineNumber: 18,
+                    lineNumber: 27,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1730,12 +1761,12 @@ function OurService() {
                                         className: "w-full h-auto rounded-2xl object-cover"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Services/OurServices.tsx",
-                                        lineNumber: 28,
+                                        lineNumber: 37,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/Services/OurServices.tsx",
-                                    lineNumber: 26,
+                                    lineNumber: 35,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1746,15 +1777,15 @@ function OurService() {
                                             children: item.name
                                         }, void 0, false, {
                                             fileName: "[project]/components/Services/OurServices.tsx",
-                                            lineNumber: 39,
+                                            lineNumber: 48,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "text-gray-700 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed",
-                                            children: item.description
+                                            children: truncateText(item.description)
                                         }, void 0, false, {
                                             fileName: "[project]/components/Services/OurServices.tsx",
-                                            lineNumber: 43,
+                                            lineNumber: 52,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$LinkBtn$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LinkBtn"], {
@@ -1762,35 +1793,35 @@ function OurService() {
                                             href: `/services/${item.slug}`
                                         }, void 0, false, {
                                             fileName: "[project]/components/Services/OurServices.tsx",
-                                            lineNumber: 48,
+                                            lineNumber: 58,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/Services/OurServices.tsx",
-                                    lineNumber: 38,
+                                    lineNumber: 47,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, index, true, {
                             fileName: "[project]/components/Services/OurServices.tsx",
-                            lineNumber: 22,
+                            lineNumber: 31,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/Services/OurServices.tsx",
-                    lineNumber: 20,
+                    lineNumber: 29,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Services/OurServices.tsx",
-            lineNumber: 17,
+            lineNumber: 26,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Services/OurServices.tsx",
-        lineNumber: 16,
+        lineNumber: 25,
         columnNumber: 5
     }, this);
 }
@@ -1831,10 +1862,17 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "hidden lg:block absolute top-0 left-0 right-0 h-24 bg-white/30 backdrop-blur-md z-20"
+            }, void 0, false, {
+                fileName: "[project]/components/Ui/PageBanner.tsx",
+                lineNumber: 30,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "absolute inset-0 bg-black/25"
             }, void 0, false, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 28,
+                lineNumber: 32,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1845,7 +1883,7 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                         children: title
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 31,
+                        lineNumber: 35,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1853,13 +1891,13 @@ function PageBanner({ title, description, image = "/accets/aboutbg.png" }) {
                         children: description
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 34,
+                        lineNumber: 38,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 30,
+                lineNumber: 34,
                 columnNumber: 7
             }, this)
         ]
@@ -1891,9 +1929,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$PageBann
 ;
 ;
 function Services() {
-    // useEffect(() => {
-    //   fetchServiceList();
-    // }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$PageBanner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PageBanner"], {
@@ -1902,27 +1937,27 @@ function Services() {
                 image: "/accets/servicebg.png"
             }, void 0, false, {
                 fileName: "[project]/app/services/page.tsx",
-                lineNumber: 20,
+                lineNumber: 12,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$OurServices$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                 fileName: "[project]/app/services/page.tsx",
-                lineNumber: 25,
+                lineNumber: 17,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$HowItWorks$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HowItWorks"], {}, void 0, false, {
                 fileName: "[project]/app/services/page.tsx",
-                lineNumber: 26,
+                lineNumber: 18,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$Cta$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Cta"], {}, void 0, false, {
                 fileName: "[project]/app/services/page.tsx",
-                lineNumber: 27,
+                lineNumber: 19,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$Faqs$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Faqs"], {}, void 0, false, {
                 fileName: "[project]/app/services/page.tsx",
-                lineNumber: 28,
+                lineNumber: 20,
                 columnNumber: 7
             }, this)
         ]

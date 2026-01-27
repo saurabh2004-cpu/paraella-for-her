@@ -7,6 +7,15 @@ import { LinkBtn } from "../Ui/LinkBtn";
 import { useContext, useEffect } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
 
+const truncateText = (text: string, wordLimit: number = 70): string => {
+  if (!text) return "";
+
+  const words = text.split(" ");
+  if (words.length <= wordLimit) return text;
+
+  return words.slice(0, wordLimit).join(" ") + " ...";
+};
+
 export default function OurService() {
   const context = useContext(MyUserContext);
   if (!context) return null;
@@ -41,7 +50,8 @@ export default function OurService() {
                 </h2>
 
                 <p className="text-gray-700 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed">
-                  {item.description}
+                  {/* {item.description} */}
+                  {truncateText(item.description)}
                 </p>
 
                 {/* <LinkBtn text="Read more" href={`/services/${item._id}`} /> */}

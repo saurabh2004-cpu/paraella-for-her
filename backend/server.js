@@ -27,7 +27,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // app.use(cors());
 const allowedOrigins = process.env.CLIENT_URLS?.split(",").map((origin) =>
-  origin.trim()
+  origin.trim(),
 );
 app.use(
   cors({
@@ -42,7 +42,7 @@ app.use(
     },
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
-  })
+  }),
 );
 
 // api end points
@@ -64,5 +64,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () =>
-  console.log("Server started on PORT : http://localhost:" + port)
+  console.log("Server started on PORT : http://localhost:" + port),
 );

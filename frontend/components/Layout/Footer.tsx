@@ -31,7 +31,7 @@ export default function Footer() {
           </div>
 
           <div className="text-center sm:text-left">
-            <h3 className="font-semibold text-gray-900 mb-4">Our Clinic</h3>
+            <h3 className="font-semibold text-gray-900 mb-4">Quick Links</h3>
             <nav className="flex flex-col gap-3">
               <a href="/" className="text-pink-600 hover:text-pink-700">
                 Home
@@ -42,12 +42,12 @@ export default function Footer() {
               <a href="/services" className="text-pink-600 hover:text-pink-700">
                 Services
               </a>
-              <a
+              {/* <a
                 href="/nutrition"
                 className="text-pink-600 hover:text-pink-700"
               >
                 Nutrition
-              </a>
+              </a> */}
               <a href="/contact" className="text-pink-600 hover:text-pink-700">
                 Contact
               </a>
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
 
           <div className="text-center sm:text-left">
-            <h3 className="font-semibold text-gray-900 mb-4">Our Clinic</h3>
+            <h3 className="font-semibold text-gray-900 mb-4">Browse Links</h3>
             <nav className="flex flex-col gap-3">
               <a
                 href="/mindcraft"
@@ -63,12 +63,12 @@ export default function Footer() {
               >
                 Mindcraft
               </a>
-              <a
+              {/* <a
                 href="/training-academy"
                 className="text-pink-600 hover:text-pink-700"
               >
                 Academy
-              </a>
+              </a> */}
               <a href="/blogs" className="text-pink-600 hover:text-pink-700">
                 Blog
               </a>
@@ -82,7 +82,7 @@ export default function Footer() {
           </div>
 
           <div className="text-center sm:text-left">
-            <h3 className="font-semibold text-gray-900 mb-4">Other Link</h3>
+            <h3 className="font-semibold text-gray-900 mb-4">Other Links</h3>
             <nav className="flex flex-col gap-3">
               <a
                 href="#"
@@ -115,43 +115,55 @@ export default function Footer() {
             <h3 className="font-semibold text-gray-900 mb-4">Social Media</h3>
             <div className="flex flex-col gap-3">
               <a
-                href="https://www.facebook.com"
+                href="https://www.facebook.com/cosmeticgynecologyandreconstructiveurogynecology/?locale=lv_LV"
                 target="_blank"
                 className="flex items-center justify-center sm:justify-start gap-2 text-gray-700 hover:text-[#CA0958] transition-colors"
               >
                 Facebook
               </a>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/para_ella_for_her?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
                 target="_blank"
                 className="flex items-center justify-center sm:justify-start gap-2 text-gray-700 hover:text-[#CA0958] transition-colors"
               >
                 Instagram
               </a>
               <a
-                href="https://x.com"
+                href="https://www.youtube.com/@para-ella-for-her"
                 target="_blank"
                 className="flex items-center justify-center sm:justify-start gap-2 text-gray-700 hover:text-[#CA0958] transition-colors"
               >
-                Twitter
+                YouTube
               </a>
             </div>
           </div>
 
           <div className="text-center sm:text-left">
             <h3 className="font-semibold text-gray-900 mb-4">Contact Us</h3>
-            <div className="flex flex-col gap-3 text-sm text-gray-700">
+            <div className="flex flex-col gap-3 text-gray-700">
+              <div className="flex gap-3 whitespace-nowrap">
+                <span>
+                  <a
+                    href="tel:+917030242211"
+                    className="hover:text-[#CA0958] transition-colors"
+                  >
+                    +91-7030242211
+                  </a>
+                  /
+                  <a
+                    href="tel:+918983933533"
+                    className="hover:text-[#CA0958] transition-colors"
+                  >
+                    8983933533
+                  </a>
+                </span>
+              </div>
+
               <a
-                href="tel:+918983933579"
+                href="mailto:care@paraellaforher.com"
                 className="hover:text-[#CA0958] transition-colors"
               >
-                +91-8983933579
-              </a>
-              <a
-                href="mailto:info@paraella.com"
-                className="hover:text-[#CA0958] transition-colors"
-              >
-                info@paraella.com
+                care@paraellaforher.com
               </a>
               <a
                 href="https://maps.app.goo.gl/xCqbaRC33zwP6ZxeA"
@@ -159,9 +171,8 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-[#CA0958] transition-colors"
               >
-                2nd Floor, Siddhi Arcade, Darga Rd, Kalda Corner, Shreya Nagar
-                Old, New Usmanpura, Chhatrapati Sambhaji Nagar, Maharashtra
-                431005
+                2nd Floor, Siddhi Arcade, Kalda Corner, Chh. Sambhajinagar,
+                Maharashtra 431005
               </a>
             </div>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram, Youtube } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
 import { Form } from "../Ui/Form";
 import { Images } from "@/public/accets/assets";
@@ -41,7 +41,7 @@ export default function Contact() {
             <p className="text-xl font-medium text-gray-900">Follow Us</p>
 
             <a
-              href="https://www.facebook.com/"
+              href="https://www.facebook.com/cosmeticgynecologyandreconstructiveurogynecology/?locale=lv_LV"
               target="_blank"
               className="p-2 border border-[#F558A4] rounded-full hover:bg-[#fde0eb] transition"
             >
@@ -49,11 +49,18 @@ export default function Contact() {
             </a>
 
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/para_ella_for_her?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
               target="_blank"
               className="p-2 border border-[#F558A4] rounded-full hover:bg-[#fde0eb] transition"
             >
               <Instagram size={20} className="text-[#F558A4]" />
+            </a>
+            <a
+              href="https://www.youtube.com/@para-ella-for-her"
+              target="_blank"
+              className="p-2 border border-[#F558A4] rounded-full hover:bg-[#fde0eb] transition"
+            >
+              <Youtube size={20} className="text-[#F558A4]" />
             </a>
           </div>
 

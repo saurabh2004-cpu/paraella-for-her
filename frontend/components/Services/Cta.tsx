@@ -33,9 +33,9 @@ export function Cta() {
             </h2>
 
             <p className="text-base sm:text-lg text-white/90 leading-relaxed">
-              Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis
-              ligula, sed ultricies lectus elit et eros. Curabitur malesuada
-              arcu vitae vehicula malesuada.
+              Book a confidential consultation with our specialists and take the
+              first step toward better intimate, hormonal, and overall
+              well-being.
             </p>
 
             <Link

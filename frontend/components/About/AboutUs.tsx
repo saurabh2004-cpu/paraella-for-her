@@ -8,8 +8,7 @@ export const AboutUs = () => {
         <SubHeader title="About Us" align="start" />
         <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-900 font-medium leading-relaxed">
           We promise compassionate care, personalized treatments, and unwavering
-          support, ensuring your journey to parenthood safe, healthy, and
-          hopeful.
+          support, ensuring your journey to safe, healthy, and hopeful life.
         </p>
       </div>
     </section>

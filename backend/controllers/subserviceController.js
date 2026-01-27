@@ -1230,11 +1230,8 @@ export const updateSubservice = async (req, res) => {
       isSurgical,
       mainService,
       whyNeeded,
-      whyDeletedIds,
       whyDone,
-      whyDoneDeletedIds,
       faqs,
-      faqDeletedIds,
     } = req.body;
 
     if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
@@ -1283,9 +1280,7 @@ export const updateSubservice = async (req, res) => {
         });
       }
 
-      subservice.overview = parsedOverview.map((p) => ({
-        paragraph: p,
-      }));
+      subservice.overview = parsedOverview.map((p) => ({ paragraph: p }));
     }
 
     if (isSurgical !== undefined) {
@@ -1293,125 +1288,83 @@ export const updateSubservice = async (req, res) => {
     }
 
     /* ---------- WHY NEEDED ---------- */
-    if (whyDeletedIds) {
-      const deletedIds = JSON.parse(whyDeletedIds);
-      subservice.whyNeeded = subservice.whyNeeded.filter(
-        (w) => !deletedIds.includes(w._id.toString()),
-      );
-    }
+    if (whyNeeded !== undefined) {
+      const parsed = safeJSON(whyNeeded);
 
-    if (whyNeeded) {
-      const parsed = JSON.parse(whyNeeded);
-
-      const textSet = new Set(
-        subservice.whyNeeded.map((w) => w.text.toLowerCase()),
-      );
-
-      for (const item of parsed) {
-        const normalized = item.text.trim().toLowerCase();
-
-        if (item._id) {
-          const existing = subservice.whyNeeded.id(item._id);
-          if (!existing) continue;
-
-          textSet.delete(existing.text.toLowerCase());
-
-          if (textSet.has(normalized)) {
-            return res.status(409).json({
-              success: false,
-              message: `Duplicate Why Needed: ${item.text}`,
-            });
-          }
-
-          existing.text = item.text.trim();
-          textSet.add(normalized);
-        } else {
-          if (textSet.has(normalized)) {
-            return res.status(409).json({
-              success: false,
-              message: `Duplicate Why Needed: ${item.text}`,
-            });
-          }
-
-          subservice.whyNeeded.push({ text: item.text.trim() });
-          textSet.add(normalized);
-        }
+      if (!Array.isArray(parsed)) {
+        return res.status(400).json({
+          success: false,
+          message: "Why Needed must be an array",
+        });
       }
 
-      if (subservice.whyNeeded.length > 10) {
+      if (parsed.length > 10) {
         return res.status(400).json({
           success: false,
           message: "Maximum 10 Why Needed points allowed",
         });
       }
+
+      const seen = new Set();
+      subservice.whyNeeded = [];
+
+      for (const text of parsed) {
+        const trimmed = text.trim();
+        if (!trimmed) continue;
+
+        const key = trimmed.toLowerCase();
+        if (seen.has(key)) {
+          return res.status(409).json({
+            success: false,
+            message: `Duplicate Why Needed: ${trimmed}`,
+          });
+        }
+
+        seen.add(key);
+        subservice.whyNeeded.push({ text: trimmed });
+      }
     }
 
     /* ---------- WHY DONE ---------- */
-    if (whyDoneDeletedIds) {
-      const deletedIds = JSON.parse(whyDoneDeletedIds);
-      subservice.whyDone = subservice.whyDone?.filter(
-        (w) => !deletedIds.includes(w._id.toString()),
-      );
-    }
+    if (whyDone !== undefined) {
+      const parsed = safeJSON(whyDone);
 
-    if (whyDone) {
-      subservice.whyDone = subservice.whyDone || [];
-      const parsed = JSON.parse(whyDone);
-
-      const textSet = new Set(
-        subservice.whyDone.map((w) => w.text.toLowerCase()),
-      );
-
-      for (const item of parsed) {
-        const normalized = item.text.trim().toLowerCase();
-
-        if (item._id) {
-          const existing = subservice.whyDone.id(item._id);
-          if (!existing) continue;
-
-          textSet.delete(existing.text.toLowerCase());
-
-          if (textSet.has(normalized)) {
-            return res.status(409).json({
-              success: false,
-              message: `Duplicate Why Done: ${item.text}`,
-            });
-          }
-
-          existing.text = item.text.trim();
-          textSet.add(normalized);
-        } else {
-          if (textSet.has(normalized)) {
-            return res.status(409).json({
-              success: false,
-              message: `Duplicate Why Done: ${item.text}`,
-            });
-          }
-
-          subservice.whyDone.push({ text: item.text.trim() });
-          textSet.add(normalized);
-        }
+      if (!Array.isArray(parsed)) {
+        return res.status(400).json({
+          success: false,
+          message: "Why Done must be an array",
+        });
       }
 
-      if (subservice.whyDone.length > 10) {
+      if (parsed.length > 10) {
         return res.status(400).json({
           success: false,
           message: "Maximum 10 Why Done points allowed",
         });
       }
+
+      const seen = new Set();
+      subservice.whyDone = [];
+
+      for (const text of parsed) {
+        const trimmed = text.trim();
+        if (!trimmed) continue;
+
+        const key = trimmed.toLowerCase();
+        if (seen.has(key)) {
+          return res.status(409).json({
+            success: false,
+            message: `Duplicate Why Done: ${trimmed}`,
+          });
+        }
+
+        seen.add(key);
+        subservice.whyDone.push({ text: trimmed });
+      }
     }
 
-    /* ---------- FAQs (MERGED) ---------- */
-    subservice.faqs = subservice.faqs || [];
-
-    if (faqDeletedIds) {
-      const deletedIds = JSON.parse(faqDeletedIds);
-      subservice.faqs = subservice.faqs.filter(
-        (f) => !deletedIds.includes(f._id.toString()),
-      );
-    }
-
-    if (faqs) {
+    /* ---------- FAQs ---------- */
+    if (faqs !== undefined) {
       const parsedFaqs = safeJSON(faqs);
 
       if (!Array.isArray(parsedFaqs)) {
@@ -1421,53 +1374,30 @@ export const updateSubservice = async (req, res) => {
         });
       }
 
-      const questionSet = new Set(
-        subservice.faqs.map((f) => f.question.toLowerCase()),
-      );
-
-      for (const f of parsedFaqs) {
-        if (!f.question || !f.answer) continue;
-
-        const normalized = f.question.trim().toLowerCase();
-
-        if (f._id) {
-          const existing = subservice.faqs.id(f._id);
-          if (!existing) continue;
-
-          questionSet.delete(existing.question.toLowerCase());
-
-          if (questionSet.has(normalized)) {
-            return res.status(409).json({
-              success: false,
-              message: `Duplicate FAQ: ${f.question}`,
-            });
-          }
-
-          existing.question = f.question.trim();
-          existing.answer = f.answer.trim();
-          questionSet.add(normalized);
-        } else {
-          if (questionSet.has(normalized)) {
-            return res.status(409).json({
-              success: false,
-              message: `Duplicate FAQ: ${f.question}`,
-            });
-          }
-
-          subservice.faqs.push({
-            question: f.question.trim(),
-            answer: f.answer.trim(),
-          });
-
-          questionSet.add(normalized);
-        }
-      }
-
-      if (subservice.faqs.length > 10) {
+      if (parsedFaqs.length > 10) {
         return res.status(400).json({
           success: false,
           message: "Maximum 10 FAQs allowed",
         });
+      }
+
+      const seen = new Set();
+      subservice.faqs = [];
+
+      for (const f of parsedFaqs) {
+        const q = f.question.trim();
+        const a = f.answer.trim();
+        const key = q.toLowerCase();
+
+        if (seen.has(key)) {
+          return res.status(409).json({
+            success: false,
+            message: `Duplicate FAQ: ${q}`,
+          });
+        }
+
+        seen.add(key);
+        subservice.faqs.push({ question: q, answer: a });
       }
     }
 
@@ -1477,12 +1407,16 @@ export const updateSubservice = async (req, res) => {
     const needImage = req.files?.needImage?.[0];
 
     if (image) {
-      await cloudinary.uploader.destroy(subservice.image.publicId);
+      if (subservice.image?.publicId) {
+        await cloudinary.uploader.destroy(subservice.image.publicId);
+      }
       subservice.image = await uploadImage(image, "services");
     }
 
     if (bgImage) {
-      await cloudinary.uploader.destroy(subservice.bgImage.publicId);
+      if (subservice.bgImage?.publicId) {
+        await cloudinary.uploader.destroy(subservice.bgImage.publicId);
+      }
       subservice.bgImage = await uploadImage(bgImage, "services");
     }
 
@@ -1508,6 +1442,295 @@ export const updateSubservice = async (req, res) => {
     });
   }
 };
+
+// export const updateSubservice = async (req, res) => {
+//   try {
+//     const { subserviceId } = req.params;
+//     const {
+//       name,
+//       description,
+//       overview,
+//       isSurgical,
+//       mainService,
+//       whyNeeded,
+//       whyDeletedIds,
+//       whyDone,
+//       whyDoneDeletedIds,
+//       faqs,
+//       faqDeletedIds,
+//     } = req.body;
+
+//     if (!mongoose.Types.ObjectId.isValid(subserviceId)) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Invalid subservice ID",
+//       });
+//     }
+
+//     const subservice = await subserviceModel.findById(subserviceId);
+//     if (!subservice) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Subservice not found",
+//       });
+//     }
+
+//     /* ---------- BASIC UPDATE ---------- */
+//     if (name && name !== subservice.name) {
+//       const exists = await subserviceModel.findOne({
+//         name,
+//         _id: { $ne: subservice._id },
+//       });
+//       if (exists) {
+//         return res.status(409).json({
+//           success: false,
+//           message: "Subservice name already exists",
+//         });
+//       }
+//       subservice.name = name.trim();
+//     }
+
+//     if (description !== undefined) {
+//       subservice.description = description.trim();
+//     }
+
+//     if (overview !== undefined) {
+//       const parsedOverview = safeJSON(overview)
+//         .map((o) => o.trim())
+//         .filter(Boolean);
+
+//       if (parsedOverview.length === 0 || parsedOverview.length > 4) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "Overview must have 1–4 paragraphs",
+//         });
+//       }
+
+//       subservice.overview = parsedOverview.map((p) => ({
+//         paragraph: p,
+//       }));
+//     }
+
+//     if (isSurgical !== undefined) {
+//       subservice.isSurgical = isSurgical === "true" || isSurgical === true;
+//     }
+
+//     /* ---------- WHY NEEDED ---------- */
+//     if (whyDeletedIds) {
+//       const deletedIds = JSON.parse(whyDeletedIds);
+//       subservice.whyNeeded = subservice.whyNeeded.filter(
+//         (w) => !deletedIds.includes(w._id.toString()),
+//       );
+//     }
+
+//     if (whyNeeded) {
+//       const parsed = JSON.parse(whyNeeded);
+
+//       const textSet = new Set(
+//         subservice.whyNeeded.map((w) => w.text.toLowerCase()),
+//       );
+
+//       for (const item of parsed) {
+//         const normalized = item.text.trim().toLowerCase();
+
+//         if (item._id) {
+//           const existing = subservice.whyNeeded.id(item._id);
+//           if (!existing) continue;
+
+//           textSet.delete(existing.text.toLowerCase());
+
+//           if (textSet.has(normalized)) {
+//             return res.status(409).json({
+//               success: false,
+//               message: `Duplicate Why Needed: ${item.text}`,
+//             });
+//           }
+
+//           existing.text = item.text.trim();
+//           textSet.add(normalized);
+//         } else {
+//           if (textSet.has(normalized)) {
+//             return res.status(409).json({
+//               success: false,
+//               message: `Duplicate Why Needed: ${item.text}`,
+//             });
+//           }
+
+//           subservice.whyNeeded.push({ text: item.text.trim() });
+//           textSet.add(normalized);
+//         }
+//       }
+
+//       if (subservice.whyNeeded.length > 10) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "Maximum 10 Why Needed points allowed",
+//         });
+//       }
+//     }
+
+//     /* ---------- WHY DONE ---------- */
+//     if (whyDoneDeletedIds) {
+//       const deletedIds = JSON.parse(whyDoneDeletedIds);
+//       subservice.whyDone = subservice.whyDone?.filter(
+//         (w) => !deletedIds.includes(w._id.toString()),
+//       );
+//     }
+
+//     if (whyDone) {
+//       subservice.whyDone = subservice.whyDone || [];
+//       const parsed = JSON.parse(whyDone);
+
+//       const textSet = new Set(
+//         subservice.whyDone.map((w) => w.text.toLowerCase()),
+//       );
+
+//       for (const item of parsed) {
+//         const normalized = item.text.trim().toLowerCase();
+
+//         if (item._id) {
+//           const existing = subservice.whyDone.id(item._id);
+//           if (!existing) continue;
+
+//           textSet.delete(existing.text.toLowerCase());
+
+//           if (textSet.has(normalized)) {
+//             return res.status(409).json({
+//               success: false,
+//               message: `Duplicate Why Done: ${item.text}`,
+//             });
+//           }
+
+//           existing.text = item.text.trim();
+//           textSet.add(normalized);
+//         } else {
+//           if (textSet.has(normalized)) {
+//             return res.status(409).json({
+//               success: false,
+//               message: `Duplicate Why Done: ${item.text}`,
+//             });
+//           }
+
+//           subservice.whyDone.push({ text: item.text.trim() });
+//           textSet.add(normalized);
+//         }
+//       }
+
+//       if (subservice.whyDone.length > 10) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "Maximum 10 Why Done points allowed",
+//         });
+//       }
+//     }
+
+//     /* ---------- FAQs (MERGED) ---------- */
+//     subservice.faqs = subservice.faqs || [];
+
+//     if (faqDeletedIds) {
+//       const deletedIds = JSON.parse(faqDeletedIds);
+//       subservice.faqs = subservice.faqs.filter(
+//         (f) => !deletedIds.includes(f._id.toString()),
+//       );
+//     }
+
+//     if (faqs) {
+//       const parsedFaqs = safeJSON(faqs);
+
+//       if (!Array.isArray(parsedFaqs)) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "FAQs must be an array",
+//         });
+//       }
+
+//       const questionSet = new Set(
+//         subservice.faqs.map((f) => f.question.toLowerCase()),
+//       );
+
+//       for (const f of parsedFaqs) {
+//         if (!f.question || !f.answer) continue;
+
+//         const normalized = f.question.trim().toLowerCase();
+
+//         if (f._id) {
+//           const existing = subservice.faqs.id(f._id);
+//           if (!existing) continue;
+
+//           questionSet.delete(existing.question.toLowerCase());
+
+//           if (questionSet.has(normalized)) {
+//             return res.status(409).json({
+//               success: false,
+//               message: `Duplicate FAQ: ${f.question}`,
+//             });
+//           }
+
+//           existing.question = f.question.trim();
+//           existing.answer = f.answer.trim();
+//           questionSet.add(normalized);
+//         } else {
+//           if (questionSet.has(normalized)) {
+//             return res.status(409).json({
+//               success: false,
+//               message: `Duplicate FAQ: ${f.question}`,
+//             });
+//           }
+
+//           subservice.faqs.push({
+//             question: f.question.trim(),
+//             answer: f.answer.trim(),
+//           });
+
+//           questionSet.add(normalized);
+//         }
+//       }
+
+//       if (subservice.faqs.length > 10) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "Maximum 10 FAQs allowed",
+//         });
+//       }
+//     }
+
+//     /* ---------- IMAGES ---------- */
+//     const image = req.files?.image?.[0];
+//     const bgImage = req.files?.bgImage?.[0];
+//     const needImage = req.files?.needImage?.[0];
+
+//     if (image) {
+//       await cloudinary.uploader.destroy(subservice.image.publicId);
+//       subservice.image = await uploadImage(image, "services");
+//     }
+
+//     if (bgImage) {
+//       await cloudinary.uploader.destroy(subservice.bgImage.publicId);
+//       subservice.bgImage = await uploadImage(bgImage, "services");
+//     }
+
+//     if (needImage) {
+//       if (subservice.needImage?.publicId) {
+//         await cloudinary.uploader.destroy(subservice.needImage.publicId);
+//       }
+//       subservice.needImage = await uploadImage(needImage, "services");
+//     }
+
+//     const updatedSubservice = await subservice.save();
+
+//     return res.status(200).json({
+//       success: true,
+//       message: "Subservice updated successfully",
+//       subservice: updatedSubservice,
+//     });
+//   } catch (error) {
+//     console.error("Update subservice error:", error.message);
+//     return res.status(500).json({
+//       success: false,
+//       message: error.message,
+//     });
+//   }
+// };
 
 // Deactivate a subservice
 export const deactivateSubservice = async (req, res) => {

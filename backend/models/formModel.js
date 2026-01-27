@@ -47,9 +47,15 @@ const formSchema = new mongoose.Schema(
       trim: true,
     },
 
+    pageUrl: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
     isActive: { type: Boolean, default: true },
   },
-  { timestamps: true, minimize: false }
+  { timestamps: true, minimize: false },
 );
 
 // Model

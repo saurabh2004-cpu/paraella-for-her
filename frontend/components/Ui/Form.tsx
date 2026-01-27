@@ -2,7 +2,8 @@
 
 import { div } from "framer-motion/client";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 interface FormProps {
@@ -16,8 +17,9 @@ export function Form({
   space,
   btnText = "Send Message",
 }: FormProps) {
-  const [loading, setLoading] = useState(false);
+  const pathname = usePathname();
 
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -27,12 +29,28 @@ export function Form({
     hospitalName: "",
     preferredCourse: "",
     message: "",
+    pageUrl: "",
   });
+
+  // useEffect(() => {
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     pageUrl: pathname,
+  //   }));
+  // }, [pathname]);
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setFormData((prev) => ({
+        ...prev,
+        pageUrl: window.location.href,
+      }));
+    }
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
@@ -59,7 +77,7 @@ export function Form({
             "Content-Type": "application/json",
           },
           body: JSON.stringify(formData),
-        }
+        },
       );
 
       const data = await res.json();
@@ -80,6 +98,7 @@ export function Form({
         hospitalName: "",
         preferredCourse: "",
         message: "",
+        pageUrl: "",
       });
     } catch (error: any) {
       toast.error(error.message);

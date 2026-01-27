@@ -6,6 +6,8 @@ import Footer from "@/components/Layout/Footer";
 import { Images } from "@/public/accets/assets";
 import { MyUserContextProvider } from "@/context/MyUserContext";
 import { ToastContainer } from "react-toastify";
+import WhatsAppIcon from "@/components/Layout/WhatsAppIcon";
+import CallIcon from "@/components/Layout/CallIcon";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -54,6 +56,8 @@ export default function RootLayout({
           <ToastContainer />
           <Header />
           {children}
+          <CallIcon />
+          <WhatsAppIcon />
           <Footer />
         </MyUserContextProvider>
       </body>

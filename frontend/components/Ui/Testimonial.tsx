@@ -17,7 +17,7 @@ export function Testimonial() {
 
   const { testimonialList } = context;
 
-  const truncate = (text: string, limit = 60) =>
+  const truncate = (text: string, limit = 100) =>
     text.length > limit ? text.slice(0, limit) + "..." : text;
 
   return (
@@ -74,7 +74,9 @@ export function Testimonial() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <Image
-                        src={item.image?.url || "/accets/client1.png"}
+                        src={
+                          item.image?.url || "/accets/profile-placeholder.avif"
+                        }
                         width={45}
                         height={45}
                         alt={item.name}

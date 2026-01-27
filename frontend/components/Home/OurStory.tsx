@@ -35,11 +35,6 @@ export function OurStory() {
           <div className="max-w-4xl text-center space-y-8">
             <SubHeader title="Our Story" />
             <p className="text-gray-800 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
-              {/* Para ella was born from the idea that every woman deserves
-              something truly special. We believe in timeless elegance,
-              self-expression, and celebrating individuality. Our creations are
-              more than just products - they are a tribute to the strength,
-              beauty, and grace of every woman. */}
               Para Ella–For Her, is a contemporary first-of-its-kind
               Urogynaecology, Sexual Medicine, Reconstructive, and Cosmetic
               Gynecological health Center in India that aims to restore your
@@ -50,17 +45,12 @@ export function OurStory() {
               stigmatized.
             </p>
             <p className="text-gray-800 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
-              {/* We are dedicated to addressing the full spectrum of women’s health
-              - ranging from general gynecological concerns like menstrual
-              disorders, PCOs, fibroids, infections, endometriosis, menopause,
-              congenital conditions, to overlooked intimate issues such as
-              urogynecological conditions (incontinence, prolapse), sexual
-              dysfunctions, post-childbirth changes, hormonal imbalances,
-              menopausal challenges, and aesthetic gynecology. */}
               At Para Ella, we believe in holistic care, which is why we
-              specialize in sexual medicine, helping women overcome sexual
-              dysfunction, pain, vaginismus, sexless marriage, and emotional
-              distress related to intimacy. We create a safe and compassionate
+              comprehensively specialized in Reconstructive,Cosmetic, Uro-
+              Gynecology and Sexual Medicine, helping women overcome sexual
+              concerns (pain, vaginismus, sexless marriage), severe
+              gynecological concerns and emotional distress related to intimacy
+              and quality of life. We create a safe and compassionate
               environment where women feel comfortable discussing their concerns
               and receiving personalized care plans tailored to their specific
               needs. Our team is committed to breaking the barriers of taboo and

@@ -103,6 +103,7 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.js [app-client] (ecmascript) <export default as ChevronDown>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-toastify/dist/index.mjs [app-client] (ecmascript)");
 ;
@@ -111,8 +112,10 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 function Form({ isRgister, space, btnText = "Send Message" }) {
     _s();
+    const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"])();
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [formData, setFormData] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
         firstName: "",
@@ -122,8 +125,27 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
         specialization: "",
         hospitalName: "",
         preferredCourse: "",
-        message: ""
+        message: "",
+        pageUrl: ""
     });
+    // useEffect(() => {
+    //   setFormData((prev) => ({
+    //     ...prev,
+    //     pageUrl: pathname,
+    //   }));
+    // }, [pathname]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "Form.useEffect": ()=>{
+            if ("TURBOPACK compile-time truthy", 1) {
+                setFormData({
+                    "Form.useEffect": (prev)=>({
+                            ...prev,
+                            pageUrl: window.location.href
+                        })
+                }["Form.useEffect"]);
+            }
+        }
+    }["Form.useEffect"], []);
     const handleChange = (e)=>{
         const { id, value } = e.target;
         setFormData((prev)=>({
@@ -161,7 +183,8 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                 specialization: "",
                 hospitalName: "",
                 preferredCourse: "",
-                message: ""
+                message: "",
+                pageUrl: ""
             });
         } catch (error) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(error.message);
@@ -185,7 +208,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 children: "First Name"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 101,
+                                lineNumber: 120,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -197,13 +220,13 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 className: "w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 104,
+                                lineNumber: 123,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 100,
+                        lineNumber: 119,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -214,7 +237,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 children: "Last Name"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 115,
+                                lineNumber: 134,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -226,19 +249,19 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 className: "w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 118,
+                                lineNumber: 137,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 114,
+                        lineNumber: 133,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/Form.tsx",
-                lineNumber: 99,
+                lineNumber: 118,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -252,7 +275,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 children: "Email"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 131,
+                                lineNumber: 150,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -264,13 +287,13 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 className: "w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 134,
+                                lineNumber: 153,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 130,
+                        lineNumber: 149,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -281,7 +304,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 children: "Phone"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 145,
+                                lineNumber: 164,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -292,19 +315,19 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 className: "w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 148,
+                                lineNumber: 167,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 144,
+                        lineNumber: 163,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/Form.tsx",
-                lineNumber: 129,
+                lineNumber: 148,
                 columnNumber: 7
             }, this),
             isRgister && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -321,7 +344,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                         children: "Specialization"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Ui/Form.tsx",
-                                        lineNumber: 162,
+                                        lineNumber: 181,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -332,13 +355,13 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                         className: "w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Ui/Form.tsx",
-                                        lineNumber: 168,
+                                        lineNumber: 187,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 161,
+                                lineNumber: 180,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -349,7 +372,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                         children: "Hospital Name"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Ui/Form.tsx",
-                                        lineNumber: 178,
+                                        lineNumber: 197,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -360,19 +383,19 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                         className: "w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Ui/Form.tsx",
-                                        lineNumber: 181,
+                                        lineNumber: 200,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 177,
+                                lineNumber: 196,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 160,
+                        lineNumber: 179,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -383,7 +406,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                 children: "Preferred Course"
                             }, void 0, false, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 192,
+                                lineNumber: 211,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -401,7 +424,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                                 children: "Select a course"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Form.tsx",
-                                                lineNumber: 206,
+                                                lineNumber: 225,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -409,7 +432,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                                 children: "Course 1"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Form.tsx",
-                                                lineNumber: 207,
+                                                lineNumber: 226,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -417,7 +440,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                                 children: "Course 2"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Form.tsx",
-                                                lineNumber: 208,
+                                                lineNumber: 227,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -425,13 +448,13 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                                 children: "Course 3"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Ui/Form.tsx",
-                                                lineNumber: 209,
+                                                lineNumber: 228,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Ui/Form.tsx",
-                                        lineNumber: 199,
+                                        lineNumber: 218,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -440,30 +463,30 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                                             size: 22
                                         }, void 0, false, {
                                             fileName: "[project]/components/Ui/Form.tsx",
-                                            lineNumber: 212,
+                                            lineNumber: 231,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/Ui/Form.tsx",
-                                        lineNumber: 211,
+                                        lineNumber: 230,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Ui/Form.tsx",
-                                lineNumber: 198,
+                                lineNumber: 217,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 191,
+                        lineNumber: 210,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/Form.tsx",
-                lineNumber: 159,
+                lineNumber: 178,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -474,7 +497,7 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                         children: "Your message"
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 220,
+                        lineNumber: 239,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -485,13 +508,13 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                         className: "w-full mt-1 bg-white rounded-2xl px-4 py-3 h-28 outline-none resize-none"
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/Form.tsx",
-                        lineNumber: 223,
+                        lineNumber: 242,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/Form.tsx",
-                lineNumber: 219,
+                lineNumber: 238,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -501,17 +524,21 @@ function Form({ isRgister, space, btnText = "Send Message" }) {
                 children: loading ? "Sending..." : btnText
             }, void 0, false, {
                 fileName: "[project]/components/Ui/Form.tsx",
-                lineNumber: 232,
+                lineNumber: 251,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Ui/Form.tsx",
-        lineNumber: 92,
+        lineNumber: 111,
         columnNumber: 5
     }, this);
 }
-_s(Form, "5q+AgH9L4gSbfwomlna6Ew624bY=");
+_s(Form, "kAiGkY2eovLEbIa9RiICGUEh2is=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"]
+    ];
+});
 _c = Form;
 var _c;
 __turbopack_context__.k.register(_c, "Form");
@@ -558,14 +585,8 @@ function Header() {
             name: "MindCraft",
             href: "/mindcraft"
         },
-        {
-            name: "Nutrition",
-            href: "/nutrition"
-        },
-        {
-            name: "Academy",
-            href: "/training-academy"
-        },
+        // { name: "Nutrition", href: "/nutrition" },
+        // { name: "Academy", href: "/training-academy" },
         {
             name: "Blogs",
             href: "/blogs"
