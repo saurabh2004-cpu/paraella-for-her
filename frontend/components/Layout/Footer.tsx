@@ -85,29 +85,29 @@ export default function Footer() {
             <h3 className="font-semibold text-gray-900 mb-4">Other Links</h3>
             <nav className="flex flex-col gap-3">
               <a
-                href="#"
+                href="/terms-and-conditions"
                 className="text-gray-700 hover:text-[#CA0958] transition-colors"
               >
-                Terms of Use
+                Terms & Conditions
               </a>
               <a
+                href="/privacy-policy"
+                className="text-gray-700 hover:text-[#CA0958] transition-colors"
+              >
+                Privacy policy
+              </a>
+              {/* <a
                 href="#"
                 className="text-gray-700 hover:text-[#CA0958] transition-colors"
               >
                 Feedback
-              </a>
-              <a
-                href="#"
-                className="text-gray-700 hover:text-[#CA0958] transition-colors"
-              >
-                Cookie policy
-              </a>
-              <a
+              </a> */}
+              {/* <a
                 href="#"
                 className="text-gray-700 hover:text-[#CA0958] transition-colors"
               >
                 Help Center
-              </a>
+              </a> */}
             </nav>
           </div>
 

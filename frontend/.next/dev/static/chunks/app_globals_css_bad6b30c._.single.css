@@ -119,6 +119,7 @@
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
+    --font-weight-bold: 700;
     --tracking-wide: .025em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
@@ -409,6 +410,14 @@
     pointer-events: none;
   }
 
+  .invisible {
+    visibility: hidden;
+  }
+
+  .visible {
+    visibility: visible;
+  }
+
   .absolute {
     position: absolute;
   }
@@ -593,12 +602,24 @@
     margin-top: calc(var(--spacing) * 4);
   }
 
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+
   .mt-10 {
     margin-top: calc(var(--spacing) * 10);
   }
 
+  .mt-16 {
+    margin-top: calc(var(--spacing) * 16);
+  }
+
   .mt-18 {
     margin-top: calc(var(--spacing) * 18);
+  }
+
+  .mt-20 {
+    margin-top: calc(var(--spacing) * 20);
   }
 
   .mt-24 {
@@ -607,6 +628,14 @@
 
   .-mb-6 {
     margin-bottom: calc(var(--spacing) * -6);
+  }
+
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
   }
 
   .mb-4 {
@@ -639,13 +668,6 @@
 
   .ml-1 {
     margin-left: calc(var(--spacing) * 1);
-  }
-
-  .line-clamp-3 {
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    display: -webkit-box;
-    overflow: hidden;
   }
 
   .block {
@@ -764,6 +786,10 @@
     min-height: 90vh;
   }
 
+  .min-h-\[120px\] {
+    min-height: 120px;
+  }
+
   .min-h-\[200px\] {
     min-height: 200px;
   }
@@ -840,12 +866,16 @@
     width: calc(var(--spacing) * 52);
   }
 
+  .w-60 {
+    width: calc(var(--spacing) * 60);
+  }
+
   .w-80 {
     width: calc(var(--spacing) * 80);
   }
 
-  .w-\[320px\] {
-    width: 320px;
+  .w-100 {
+    width: calc(var(--spacing) * 100);
   }
 
   .w-fit {
@@ -880,10 +910,6 @@
     max-width: var(--container-7xl);
   }
 
-  .max-w-\[90vw\] {
-    max-width: 90vw;
-  }
-
   .max-w-fit {
     max-width: fit-content;
   }
@@ -902,6 +928,10 @@
 
   .max-w-xl {
     max-width: var(--container-xl);
+  }
+
+  .flex-1 {
+    flex: 1;
   }
 
   .flex-shrink-0, .shrink-0 {
@@ -1112,6 +1142,10 @@
     row-gap: calc(var(--spacing) * 12);
   }
 
+  .self-start {
+    align-self: flex-start;
+  }
+
   .truncate {
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1276,6 +1310,10 @@
 
   .bg-\[\#FFF2F6\] {
     background-color: #fff2f6;
+  }
+
+  .bg-\[\#FFF7FB\] {
+    background-color: #fff7fb;
   }
 
   .bg-black\/25 {
@@ -1509,6 +1547,10 @@
     padding-block: calc(var(--spacing) * 16);
   }
 
+  .py-20 {
+    padding-block: calc(var(--spacing) * 20);
+  }
+
   .py-28 {
     padding-block: calc(var(--spacing) * 28);
   }
@@ -1533,8 +1575,16 @@
     padding-top: calc(var(--spacing) * 16);
   }
 
+  .pt-20 {
+    padding-top: calc(var(--spacing) * 20);
+  }
+
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
+  }
+
+  .pr-2 {
+    padding-right: calc(var(--spacing) * 2);
   }
 
   .pr-10 {
@@ -1559,6 +1609,10 @@
 
   .pb-36 {
     padding-bottom: calc(var(--spacing) * 36);
+  }
+
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
   }
 
   .pl-6 {
@@ -1638,6 +1692,11 @@
   .leading-tight {
     --tw-leading: var(--leading-tight);
     line-height: var(--leading-tight);
+  }
+
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
   }
 
   .font-medium {
@@ -1737,11 +1796,6 @@
 
   .opacity-90 {
     opacity: .9;
-  }
-
-  .shadow-2xl {
-    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, #00000040);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
   .shadow-inner {
@@ -2140,6 +2194,12 @@
   }
 
   @media (min-width: 40rem) {
+    .sm\:w-80 {
+      width: calc(var(--spacing) * 80);
+    }
+  }
+
+  @media (min-width: 40rem) {
     .sm\:w-100 {
       width: calc(var(--spacing) * 100);
     }
@@ -2516,6 +2576,12 @@
   }
 
   @media (min-width: 48rem) {
+    .md\:w-100 {
+      width: calc(var(--spacing) * 100);
+    }
+  }
+
+  @media (min-width: 48rem) {
     .md\:w-120 {
       width: calc(var(--spacing) * 120);
     }
@@ -2574,6 +2640,12 @@
   @media (min-width: 48rem) {
     .md\:p-6 {
       padding: calc(var(--spacing) * 6);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .md\:p-12 {
+      padding: calc(var(--spacing) * 12);
     }
   }
 
@@ -2990,6 +3062,12 @@
   @media (min-width: 64rem) {
     .lg\:px-16 {
       padding-inline: calc(var(--spacing) * 16);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg\:px-20 {
+      padding-inline: calc(var(--spacing) * 20);
     }
   }
 

@@ -227,7 +227,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 ;
 const SubServiceIntro1 = ({ heading, needImage = "/accets/ser1.png", list = [] })=>{
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "w-full pb-4 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden",
+        className: "w-full py-4 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-12",
             children: [
@@ -336,7 +336,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 ;
 const SubServiceIntro2 = ({ heading, list = [] })=>{
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "w-full pb-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]",
+        className: "w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12",
             children: [
@@ -418,7 +418,7 @@ const SubServiceIntro2 = ({ heading, list = [] })=>{
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "text-sm sm:text-base opacity-90",
-                                        children: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem"
+                                        children: "Have questions or need an appointment? We’re here to help."
                                     }, void 0, false, {
                                         fileName: "[project]/components/Services/SubServiceIntro2.tsx",
                                         lineNumber: 51,
@@ -427,22 +427,40 @@ const SubServiceIntro2 = ({ heading, list = [] })=>{
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "space-y-3",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                href: "tel:+918010235589",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "w-fit flex items-center justify-center gap-3 text-white/90",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$phone$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Phone$3e$__["Phone"], {
                                                         size: 22
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Services/SubServiceIntro2.tsx",
-                                                        lineNumber: 60,
+                                                        lineNumber: 57,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        children: "+91 8010235589"
-                                                    }, void 0, false, {
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "flex",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                                href: "tel:+917030242211",
+                                                                children: "+91 7030242211"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/Services/SubServiceIntro2.tsx",
+                                                                lineNumber: 59,
+                                                                columnNumber: 21
+                                                            }, ("TURBOPACK compile-time value", void 0)),
+                                                            "/",
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                                href: "tel:+918983933533",
+                                                                children: "8983933533"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/Services/SubServiceIntro2.tsx",
+                                                                lineNumber: 60,
+                                                                columnNumber: 21
+                                                            }, ("TURBOPACK compile-time value", void 0))
+                                                        ]
+                                                    }, void 0, true, {
                                                         fileName: "[project]/components/Services/SubServiceIntro2.tsx",
-                                                        lineNumber: 61,
+                                                        lineNumber: 58,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
@@ -452,27 +470,27 @@ const SubServiceIntro2 = ({ heading, list = [] })=>{
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                href: "mailto:paraella@gmail.com",
+                                                href: "mailto:care@paraellaforher.com",
                                                 className: "w-fit flex items-center justify-center gap-3 text-white/90",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__["Mail"], {
                                                         size: 22
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Services/SubServiceIntro2.tsx",
-                                                        lineNumber: 68,
+                                                        lineNumber: 67,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        children: "paraella@gmail.com"
+                                                        children: "care@paraellaforher.com"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/Services/SubServiceIntro2.tsx",
-                                                        lineNumber: 69,
+                                                        lineNumber: 68,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/Services/SubServiceIntro2.tsx",
-                                                lineNumber: 64,
+                                                lineNumber: 63,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
@@ -532,14 +550,14 @@ const SubServicePara = ({ heading, list = [] })=>{
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "w-full py-8 sm:pt-12 md:pt-16 lg:pt-24 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "relative max-w-7xl mx-auto space-y-6",
+            className: "relative max-w-7xl mx-auto space-y-6 pb-4",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                     src: "/accets/ser6.png",
                     width: 400,
                     height: 600,
                     alt: "girl",
-                    className: "   absolute   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2      sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2   md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2      lg:top-1/3 lg:left-4 lg:translate-x-0 lg:translate-y-0   xl:top-6 xl:left-1/2      w-80 sm:w-100 md:w-120 lg:w-140   opacity-90 pointer-events-none",
+                    className: "   absolute   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2      sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2   md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2      lg:top-1/3 lg:left-4 lg:translate-x-0 lg:translate-y-0   xl:top-6 xl:left-1/2      w-80 sm:w-80 md:w-120 lg:w-120   opacity-90 pointer-events-none",
                     priority: true
                 }, void 0, false, {
                     fileName: "[project]/components/Services/SubServicePara.tsx",
@@ -2393,6 +2411,8 @@ function SubServicePage() {
     }
     const surgicalList = serviceDetails.subservices?.filter((service)=>service.isSurgical === true);
     const nonsurgicalList = serviceDetails.subservices?.filter((service)=>service.isSurgical === false);
+    const whyitisneeded = serviceDetails.whyNeeded;
+    const whyitisdone = serviceDetails.whyDone;
     const serviceFaqs = serviceDetails.faqs;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
@@ -2401,7 +2421,7 @@ function SubServicePage() {
                 image: serviceDetails.bgImage?.url
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 49,
+                lineNumber: 53,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServicePara$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubServicePara"], {
@@ -2409,25 +2429,25 @@ function SubServicePage() {
                 list: serviceDetails.overview
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 53,
+                lineNumber: 57,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServiceIntro1$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubServiceIntro1"], {
-                heading: "Why is it needed?",
+            whyitisneeded && whyitisneeded.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServiceIntro1$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubServiceIntro1"], {
+                heading: "Why it is needed?",
                 needImage: serviceDetails.needImage?.url,
                 list: serviceDetails.whyNeeded
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 57,
-                columnNumber: 7
+                lineNumber: 62,
+                columnNumber: 9
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServiceIntro2$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubServiceIntro2"], {
-                heading: "Why is it done?",
+            whyitisdone && whyitisdone.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$SubServiceIntro2$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SubServiceIntro2"], {
+                heading: "Who needs it?",
                 list: serviceDetails.whyDone
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 62,
-                columnNumber: 7
+                lineNumber: 69,
+                columnNumber: 9
             }, this),
             surgicalList && surgicalList.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$Surgical$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Surgical"], {
                 heading: "Surgical Treatments",
@@ -2435,7 +2455,7 @@ function SubServicePage() {
                 list: surgicalList
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 67,
+                lineNumber: 75,
                 columnNumber: 9
             }, this),
             nonsurgicalList && nonsurgicalList.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2f$NonSurgical$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NonSurgical"], {
@@ -2444,18 +2464,18 @@ function SubServicePage() {
                 parentSlug: serviceDetails.slug
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 75,
+                lineNumber: 83,
                 columnNumber: 9
             }, this),
             !serviceFaqs || serviceFaqs.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$Faqs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Faqs"], {}, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 83,
+                lineNumber: 91,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$ServiceFaqs$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ServiceFaqs"], {
                 list: serviceFaqs
             }, void 0, false, {
                 fileName: "[project]/app/services/[slug]/page.tsx",
-                lineNumber: 85,
+                lineNumber: 93,
                 columnNumber: 9
             }, this)
         ]

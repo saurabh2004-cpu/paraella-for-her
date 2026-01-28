@@ -2378,9 +2378,14 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$SubHeade
 var __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/public/accets/assets.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/context/MyUserContext.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.js [app-client] (ecmascript) <export default as ChevronDown>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$up$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronUp$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-up.js [app-client] (ecmascript) <export default as ChevronUp>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
+;
+;
 ;
 ;
 ;
@@ -2397,7 +2402,20 @@ function Testimonial() {
     const context = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(__TURBOPACK__imported__module__$5b$project$5d2f$context$2f$MyUserContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MyUserContext"]);
     if (!context) return null;
     const { testimonialList } = context;
-    const truncate = (text, limit = 100)=>text.length > limit ? text.slice(0, limit) + "..." : text;
+    const swiperRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [expandedIndex, setExpandedIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const TEXT_LIMIT = 120;
+    const truncate = (text, limit = TEXT_LIMIT)=>text.length > limit ? text.slice(0, limit) + "..." : text;
+    const isLong = (text)=>text.length > TEXT_LIMIT;
+    const toggleExpand = (index)=>{
+        if (expandedIndex === index) {
+            setExpandedIndex(null);
+            swiperRef.current?.autoplay.start();
+        } else {
+            setExpandedIndex(index);
+            swiperRef.current?.autoplay.stop();
+        }
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "w-full py-8 px-4 sm:px-6 lg:px-16 bg-white",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2410,7 +2428,7 @@ function Testimonial() {
                             title: "Testimonials"
                         }, void 0, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 27,
+                            lineNumber: 49,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2421,7 +2439,7 @@ function Testimonial() {
                                     children: "Hear from Families Who Trust Para Ella - For Her"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 29,
+                                    lineNumber: 51,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2432,162 +2450,204 @@ function Testimonial() {
                                     className: "w-16 -ml-4 -mb-6"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 32,
+                                    lineNumber: 54,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 28,
+                            lineNumber: 50,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                    lineNumber: 26,
+                    lineNumber: 48,
                     columnNumber: 9
                 }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "jsx-5e1c6b3b3b872e4e" + " " + "space-y-4",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$swiper$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Swiper"], {
-                            modules: [
-                                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$modules$2f$pagination$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Pagination$3e$__["Pagination"],
-                                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$modules$2f$autoplay$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Autoplay$3e$__["Autoplay"]
-                            ],
-                            pagination: {
-                                clickable: true,
-                                el: ".custom-swiper-pagination"
-                            },
-                            spaceBetween: 30,
-                            slidesPerView: 1,
-                            loop: true,
-                            autoplay: {
-                                delay: 3000,
-                                disableOnInteraction: false,
-                                pauseOnMouseEnter: true
-                            },
-                            breakpoints: {
-                                768: {
-                                    slidesPerView: 2
-                                }
-                            },
-                            className: "max-w-5xl",
-                            children: testimonialList.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$swiper$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SwiperSlide"], {
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "bg-white mb-4 p-8 rounded-2xl shadow-lg h-full flex flex-col justify-between relative cursor-grab",
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$swiper$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Swiper"], {
+                    onSwiper: (swiper)=>swiperRef.current = swiper,
+                    modules: [
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$modules$2f$pagination$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Pagination$3e$__["Pagination"],
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$modules$2f$autoplay$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Autoplay$3e$__["Autoplay"]
+                    ],
+                    pagination: {
+                        clickable: true,
+                        el: ".custom-swiper-pagination"
+                    },
+                    spaceBetween: 30,
+                    slidesPerView: 1,
+                    loop: true,
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true
+                    },
+                    breakpoints: {
+                        768: {
+                            slidesPerView: 2
+                        }
+                    },
+                    className: "max-w-5xl",
+                    children: testimonialList.map((item, index)=>{
+                        const expanded = expandedIndex === index;
+                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$swiper$2f$swiper$2d$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SwiperSlide"], {
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "jsx-5e1c6b3b3b872e4e" + " " + "bg-white mb-4 p-8 rounded-2xl shadow-lg h-full flex flex-col justify-between relative cursor-grab",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].doublequote,
+                                        width: 100,
+                                        height: 100,
+                                        alt: "quote-start",
+                                        className: "mb-2"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/Ui/Testimonial.tsx",
+                                        lineNumber: 88,
+                                        columnNumber: 19
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
+                                        layout: true,
+                                        initial: false,
+                                        animate: {
+                                            maxHeight: expanded ? 300 : 120
+                                        },
+                                        transition: {
+                                            duration: 0.35,
+                                            ease: "easeInOut"
+                                        },
+                                        className: "overflow-hidden",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "jsx-5e1c6b3b3b872e4e" + " " + "text-lg font-medium text-gray-900 mb-2 leading-relaxed",
+                                            children: expanded || !isLong(item.content) ? item.content : truncate(item.content)
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/Ui/Testimonial.tsx",
+                                            lineNumber: 120,
+                                            columnNumber: 21
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/Ui/Testimonial.tsx",
+                                        lineNumber: 111,
+                                        columnNumber: 19
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        onClick: ()=>toggleExpand(index),
+                                        className: "jsx-5e1c6b3b3b872e4e" + " " + `${isLong(item.content) ? "visible" : "invisible"} flex items-center gap-1 text-sm text-[#F558A4] font-medium mt-1 self-start cursor-pointer`,
+                                        children: expanded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                            children: [
+                                                "Show less ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$up$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronUp$3e$__["ChevronUp"], {
+                                                    size: 16
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/Ui/Testimonial.tsx",
+                                                    lineNumber: 135,
+                                                    columnNumber: 35
+                                                }, this)
+                                            ]
+                                        }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                            children: [
+                                                "Read more ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
+                                                    size: 16
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/Ui/Testimonial.tsx",
+                                                    lineNumber: 139,
+                                                    columnNumber: 35
+                                                }, this)
+                                            ]
+                                        }, void 0, true)
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/Ui/Testimonial.tsx",
+                                        lineNumber: 129,
+                                        columnNumber: 19
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-between mt-6",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].doublequote,
-                                                width: 100,
-                                                height: 100,
-                                                alt: "quote-start",
-                                                className: "mb-12"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 62,
-                                                columnNumber: 19
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-lg font-medium text-gray-900 mb-12",
-                                                children: truncate(item.content)
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 70,
-                                                columnNumber: 19
-                                            }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center justify-between",
+                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center gap-3",
                                                 children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                        src: item.image?.url || "/accets/profile-placeholder.avif",
+                                                        width: 45,
+                                                        height: 45,
+                                                        alt: item.name,
+                                                        className: "rounded-full"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/Ui/Testimonial.tsx",
+                                                        lineNumber: 148,
+                                                        columnNumber: 23
+                                                    }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "flex items-center gap-3",
+                                                        className: "jsx-5e1c6b3b3b872e4e",
                                                         children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                                src: item.image?.url || "/accets/profile-placeholder.avif",
-                                                                width: 45,
-                                                                height: 45,
-                                                                alt: item.name,
-                                                                className: "rounded-full"
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-[#F558A4] text-base font-medium",
+                                                                children: item.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                lineNumber: 76,
-                                                                columnNumber: 23
+                                                                lineNumber: 158,
+                                                                columnNumber: 25
                                                             }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "jsx-5e1c6b3b3b872e4e",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-[#F558A4] text-base font-medium",
-                                                                        children: item.name
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                        lineNumber: 87,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                        className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm font-normal text-gray-900",
-                                                                        children: item.location
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                        lineNumber: 90,
-                                                                        columnNumber: 25
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                className: "jsx-5e1c6b3b3b872e4e" + " " + "text-sm font-normal text-gray-900",
+                                                                children: item.location
+                                                            }, void 0, false, {
                                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                                lineNumber: 86,
-                                                                columnNumber: 23
+                                                                lineNumber: 161,
+                                                                columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                        lineNumber: 75,
-                                                        columnNumber: 21
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                                        src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].doublequote,
-                                                        width: 100,
-                                                        height: 100,
-                                                        alt: "quote-end",
-                                                        className: "rotate-180"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                        lineNumber: 96,
-                                                        columnNumber: 21
+                                                        lineNumber: 157,
+                                                        columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/Ui/Testimonial.tsx",
-                                                lineNumber: 74,
-                                                columnNumber: 19
+                                                lineNumber: 147,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                src: __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$accets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Images"].doublequote,
+                                                width: 100,
+                                                height: 100,
+                                                alt: "quote-end",
+                                                className: "rotate-180"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/Ui/Testimonial.tsx",
+                                                lineNumber: 167,
+                                                columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/Ui/Testimonial.tsx",
-                                        lineNumber: 61,
-                                        columnNumber: 17
+                                        lineNumber: 146,
+                                        columnNumber: 19
                                     }, this)
-                                }, index, false, {
-                                    fileName: "[project]/components/Ui/Testimonial.tsx",
-                                    lineNumber: 60,
-                                    columnNumber: 15
-                                }, this))
-                        }, void 0, false, {
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/Ui/Testimonial.tsx",
+                                lineNumber: 87,
+                                columnNumber: 17
+                            }, this)
+                        }, index, false, {
                             fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 43,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "jsx-5e1c6b3b3b872e4e" + " " + "custom-swiper-pagination flex justify-center cursor-pointer"
-                        }, void 0, false, {
-                            fileName: "[project]/components/Ui/Testimonial.tsx",
-                            lineNumber: 108,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
+                            lineNumber: 86,
+                            columnNumber: 15
+                        }, this);
+                    })
+                }, void 0, false, {
                     fileName: "[project]/components/Ui/Testimonial.tsx",
-                    lineNumber: 42,
+                    lineNumber: 65,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "jsx-5e1c6b3b3b872e4e" + " " + "custom-swiper-pagination flex justify-center cursor-pointer"
+                }, void 0, false, {
+                    fileName: "[project]/components/Ui/Testimonial.tsx",
+                    lineNumber: 182,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2597,16 +2657,135 @@ function Testimonial() {
             ]
         }, void 0, true, {
             fileName: "[project]/components/Ui/Testimonial.tsx",
-            lineNumber: 25,
+            lineNumber: 46,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Ui/Testimonial.tsx",
-        lineNumber: 24,
+        lineNumber: 45,
         columnNumber: 5
     }, this);
-}
-_s(Testimonial, "b9L3QQ+jgeyIrH0NfHrJ8nn7VMU=");
+} // "use client";
+ // import Image from "next/image";
+ // import { Swiper, SwiperSlide } from "swiper/react";
+ // import { Autoplay, Pagination } from "swiper/modules";
+ // import "swiper/css/autoplay";
+ // import "swiper/css/pagination";
+ // import "swiper/css";
+ // import { SubHeader } from "../Ui/SubHeader";
+ // import { Images } from "@/public/accets/assets";
+ // import { useContext } from "react";
+ // import { MyUserContext } from "@/context/MyUserContext";
+ // export function Testimonial() {
+ //   const context = useContext(MyUserContext);
+ //   if (!context) return null;
+ //   const { testimonialList } = context;
+ //   const truncate = (text: string, limit = 100) =>
+ //     text.length > limit ? text.slice(0, limit) + "..." : text;
+ //   return (
+ //     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white">
+ //       <div className="max-w-7xl mx-auto space-y-8 overflow-hidden">
+ //         <div className="space-y-2">
+ //           <SubHeader title="Testimonials" />
+ //           <div className="flex items-center justify-center">
+ //             <h3 className="text-gray-900 text-md sm:text-lg md:text-xl lg:text-2xl font-medium">
+ //               Hear from Families Who Trust Para Ella - For Her
+ //             </h3>
+ //             <Image
+ //               src={Images.leaf}
+ //               width={40}
+ //               height={40}
+ //               alt="leaf"
+ //               className="w-16 -ml-4 -mb-6"
+ //             />
+ //           </div>
+ //         </div>
+ //         <div className="space-y-4">
+ //           <Swiper
+ //             modules={[Pagination, Autoplay]}
+ //             pagination={{ clickable: true, el: ".custom-swiper-pagination" }}
+ //             spaceBetween={30}
+ //             slidesPerView={1}
+ //             loop
+ //             autoplay={{
+ //               delay: 3000,
+ //               disableOnInteraction: false,
+ //               pauseOnMouseEnter: true,
+ //             }}
+ //             breakpoints={{
+ //               768: { slidesPerView: 2 },
+ //             }}
+ //             className="max-w-5xl"
+ //           >
+ //             {testimonialList.map((item, index) => (
+ //               <SwiperSlide key={index}>
+ //                 <div className="bg-white mb-4 p-8 rounded-2xl shadow-lg h-full flex flex-col justify-between relative cursor-grab">
+ //                   <Image
+ //                     src={Images.doublequote}
+ //                     width={100}
+ //                     height={100}
+ //                     alt="quote-start"
+ //                     className="mb-12"
+ //                   />
+ //                   <p className="text-lg font-medium text-gray-900 mb-12">
+ //                     {truncate(item.content)}
+ //                   </p>
+ //                   <div className="flex items-center justify-between">
+ //                     <div className="flex items-center gap-3">
+ //                       <Image
+ //                         src={
+ //                           item.image?.url || "/accets/profile-placeholder.avif"
+ //                         }
+ //                         width={45}
+ //                         height={45}
+ //                         alt={item.name}
+ //                         className="rounded-full"
+ //                       />
+ //                       <div>
+ //                         <p className="text-[#F558A4] text-base font-medium">
+ //                           {item.name}
+ //                         </p>
+ //                         <p className="text-sm font-normal text-gray-900">
+ //                           {item.location}
+ //                         </p>
+ //                       </div>
+ //                     </div>
+ //                     <Image
+ //                       src={Images.doublequote}
+ //                       width={100}
+ //                       height={100}
+ //                       alt="quote-end"
+ //                       className="rotate-180"
+ //                     />
+ //                   </div>
+ //                 </div>
+ //               </SwiperSlide>
+ //             ))}
+ //           </Swiper>
+ //           <div className="custom-swiper-pagination flex justify-center cursor-pointer"></div>
+ //         </div>
+ //         <style jsx global>{`
+ //           .custom-swiper-pagination .swiper-pagination-bullet {
+ //             width: 10px;
+ //             height: 10px;
+ //             background: #f558a473;
+ //             opacity: 0.4;
+ //             margin: 0 6px;
+ //             border-radius: 50%;
+ //             transition: all 0.3s ease;
+ //           }
+ //           .custom-swiper-pagination .swiper-pagination-bullet-active {
+ //             width: 12px;
+ //             height: 12px;
+ //             opacity: 1;
+ //             background: #f558a4;
+ //           }
+ //         `}</style>
+ //       </div>
+ //     </section>
+ //   );
+ // }
+_s(Testimonial, "qPX77I4EPRFXX4dnCUwaNdJcstA=");
 _c = Testimonial;
 var _c;
 __turbopack_context__.k.register(_c, "Testimonial");

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///D:/Development/Buzzlink/paraellaforherfrontend/frontend/app/terms-and-conditions/page.tsx"],"sourcesContent":["import { PageBanner } from \"@/components/Ui/PageBanner\";\r\n\r\nexport default function TermsAndConditions() {\r\n  return (\r\n    <>\r\n      {/* <PageBanner\r\n        title=\"Terms And Conditions\"\r\n        description=\"Modern solutions for women’s health and well-being. Delivered with care, respect, and understanding.\"\r\n        image=\"/accets/aboutbg.png\"\r\n      /> */}\r\n    </>\r\n  );\r\n}\r\n"],"names":[],"mappings":";;;;;;AAEe,SAAS;IACtB,qBACE;AAQJ"}}]
+}

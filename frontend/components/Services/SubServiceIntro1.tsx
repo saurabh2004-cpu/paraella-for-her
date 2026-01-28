@@ -15,7 +15,7 @@ export const SubServiceIntro1 = ({
   list = [],
 }: SubServiceIntro1Props) => {
   return (
-    <section className="w-full pb-4 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
+    <section className="w-full py-4 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-12">
         <div className="space-y-6 pt-8">
           <h3 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-900">

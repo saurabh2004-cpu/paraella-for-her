@@ -10,7 +10,7 @@ interface SubServiceParaProps {
 export const SubServicePara = ({ heading, list = [] }: SubServiceParaProps) => {
   return (
     <section className="w-full py-8 sm:pt-12 md:pt-16 lg:pt-24 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
-      <div className="relative max-w-7xl mx-auto space-y-6">
+      <div className="relative max-w-7xl mx-auto space-y-6 pb-4">
         <Image
           src="/accets/ser6.png"
           width={400}
@@ -26,7 +26,7 @@ export const SubServicePara = ({ heading, list = [] }: SubServiceParaProps) => {
             lg:top-1/3 lg:left-4 lg:translate-x-0 lg:translate-y-0
             xl:top-6 xl:left-1/2
 
-            w-80 sm:w-100 md:w-120 lg:w-140
+            w-80 sm:w-80 md:w-120 lg:w-120
             opacity-90 pointer-events-none"
           priority
         />

@@ -13,7 +13,7 @@ export const SubServiceIntro2 = ({
   list = [],
 }: SubServiceIntro2Props) => {
   return (
-    <section className="w-full pb-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]">
+    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div className="space-y-6 pt-8">
           <h3 className="text-2xl md:text-3xl font-medium text-gray-900">
@@ -49,24 +49,23 @@ export const SubServiceIntro2 = ({
               <h3 className="text-2xl font-semibold">Contact Us</h3>
 
               <p className="text-sm sm:text-base opacity-90">
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+                Have questions or need an appointment? We’re here to help.
               </p>
 
               <div className="space-y-3">
-                <Link
-                  href="tel:+918010235589"
-                  className="w-fit flex items-center justify-center gap-3 text-white/90"
-                >
+                <span className="w-fit flex items-center justify-center gap-3 text-white/90">
                   <Phone size={22} />
-                  <span>+91 8010235589</span>
-                </Link>
-
+                  <div className="flex">
+                    <Link href="tel:+917030242211">+91 7030242211</Link>/
+                    <Link href="tel:+918983933533">8983933533</Link>
+                  </div>
+                </span>
                 <Link
-                  href="mailto:paraella@gmail.com"
+                  href="mailto:care@paraellaforher.com"
                   className="w-fit flex items-center justify-center gap-3 text-white/90"
                 >
                   <Mail size={22} />
-                  <span>paraella@gmail.com</span>
+                  <span>care@paraellaforher.com</span>
                 </Link>
               </div>
             </div>

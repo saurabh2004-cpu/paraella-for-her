@@ -41,6 +41,10 @@ export default function SubServicePage() {
   //   (service) => service.isSurgical === false,
   // );
 
+  const whyitisneeded = serviceDetails.whyNeeded;
+
+  const whyitisdone = serviceDetails.whyDone;
+
   const serviceFaqs = serviceDetails.faqs;
 
   return (
@@ -55,16 +59,20 @@ export default function SubServicePage() {
         list={serviceDetails.overview}
       />
 
-      <SubServiceIntro1
-        heading="Why is it needed?"
-        needImage={serviceDetails.needImage?.url}
-        list={serviceDetails.whyNeeded}
-      />
+      {whyitisneeded && whyitisneeded.length > 0 && (
+        <SubServiceIntro1
+          heading="Why it is needed?"
+          needImage={serviceDetails.needImage?.url}
+          list={serviceDetails.whyNeeded}
+        />
+      )}
 
-      <SubServiceIntro2
-        heading="Why is it done?"
-        list={serviceDetails.whyDone}
-      />
+      {whyitisdone && whyitisdone.length > 0 && (
+        <SubServiceIntro2
+          heading="Who needs it?"
+          list={serviceDetails.whyDone}
+        />
+      )}
 
       {!serviceFaqs || serviceFaqs.length === 0 ? (
         <Faqs />
