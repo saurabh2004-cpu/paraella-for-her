@@ -1,0 +1,3 @@
+module.exports=[18475,a=>{"use strict";var b=a.i(7997);function c({children:a}){return(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",()=>c,"metadata",0,{title:"Podcast | Para Ella - Women’s Health Discussions",description:"Listen to insightful conversations and expert talks on women’s health, wellbeing, and empowerment in the Para Ella podcast."}])}];
+
+//# sourceMappingURL=app_podcast_layout_tsx_dfbca234._.js.map

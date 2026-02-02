@@ -5,9 +5,10 @@ import { useState } from "react";
 import { SubHeader } from "./SubHeader";
 import { Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export function Faqs() {
+  const images = useImages();
   const faqs = [
     {
       question: "What is the first step in fertility treatment?",
@@ -85,7 +86,7 @@ export function Faqs() {
 
         <div className="relative h-[400px] sm:h-[500px] lg:h-[550px]">
           <Image
-            src={Images.faq}
+            src={images.faq}
             fill
             alt="FAQ Illustration"
             className="object-contain object-bottom"

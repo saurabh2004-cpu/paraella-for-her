@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///D:/Development/Buzzlink/paraellaforherfrontend/frontend/app/page.tsx"],"sourcesContent":["import { BlogPost } from \"@/components/Home/BlogPost\";\nimport Contact from \"@/components/Home/Contact\";\nimport { Faqs } from \"@/components/Ui/Faqs\";\nimport { Hero } from \"@/components/Home/Hero\";\nimport NutriHer from \"@/components/Home/NutriHer\";\nimport OurService from \"@/components/Home/OurServices\";\nimport { OurStory } from \"@/components/Home/OurStory\";\nimport { Testimonial } from \"@/components/Ui/Testimonial\";\n\nexport default function Home() {\n  return (\n    <>\n      {/* <Hero />\n      <OurStory />\n      <OurService /> */}\n      {/* <NutriHer /> */}\n      {/* <BlogPost />\n      <Contact />\n      <Testimonial />\n      <Faqs /> */}\n    </>\n  );\n}\n"],"names":[],"mappings":";;;;;;AASe,SAAS;IACtB,qBACE;AAWJ"}}]
+}

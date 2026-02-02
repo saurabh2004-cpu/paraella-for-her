@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
-import Link from "next/link";
 import { LinkBtn } from "../Ui/LinkBtn";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
 
 const truncateText = (text: string, wordLimit: number = 70): string => {

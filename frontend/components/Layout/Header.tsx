@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
 import { usePathname } from "next/navigation";
+import { useImages } from "@/public/Assets/assets";
 
 export function Header() {
   const navLinks = [
@@ -26,6 +27,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
+  const images = useImages();
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -51,7 +53,6 @@ export function Header() {
   }, []);
 
   return (
-    // <header className="fixed top-0 left-0 w-full z-50 bg-[#FBCADD]">
     <header
       //  ${
       //    isMobile || scrolled
@@ -76,7 +77,7 @@ export function Header() {
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 lg:px-0">
         <Link href="/" onClick={closeMenu} className="flex items-center">
           <Image
-            src="/accets/logo.png"
+            src={images.logo}
             width={100}
             height={100}
             alt="Logo"
@@ -85,7 +86,6 @@ export function Header() {
           />
         </Link>
 
-        {/* <div className="hidden lg:flex items-center gap-8 text-[17px] text-gray-700 font-normal"> */}
         <div
           className={`hidden lg:flex items-center gap-8 text-[17px] font-normal transition-colors
             ${scrolled ? "text-gray-700" : "text-gray-900"}
@@ -158,7 +158,6 @@ export function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
-              // className="bg-[#E8F5DB] w-full text-gray-700 py-2 rounded-full hover:bg-[#d3edc8] transition"
               className="bg-[#E8F5DB] hover:bg-[#d3edc8] text-[17px] text-gray-900 font-medium px-8 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer"
               onClick={() => setOpenModal(true)}
             >

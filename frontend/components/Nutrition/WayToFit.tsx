@@ -9,11 +9,13 @@ import "swiper/css/pagination";
 import "swiper/css/autoplay";
 import "swiper/css";
 import { SubHeader } from "../Ui/SubHeader";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export function WayToFit() {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
+
+  const images = useImages();
 
   const testimonials = [
     {
@@ -21,28 +23,28 @@ export function WayToFit() {
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: Images.way1,
+      img: images.way1,
     },
     {
       id: 2,
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: Images.way2,
+      img: images.way2,
     },
     {
       id: 3,
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: Images.way3,
+      img: images.way3,
     },
     {
       id: 4,
       title: "Natural Foods",
       message:
         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-      img: Images.way1,
+      img: images.way1,
     },
   ];
 

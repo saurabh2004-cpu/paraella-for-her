@@ -122,6 +122,7 @@ export interface Recipe {
 
 export interface MyUserContextType {
   backendUrl: string;
+  cloudfrontUrl: string;
 
   fetchServiceWithSubserviceList: () => Promise<void>;
   fetchServiceList: () => Promise<void>;
@@ -158,6 +159,7 @@ interface ProviderProps {
 
 export const MyUserContextProvider = ({ children }: ProviderProps) => {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+  const cloudfrontUrl = process.env.NEXT_PUBLIC_CLOUDFRONT_URL || "";
 
   const [serviceList, setServiceList] = useState<Service[]>([]);
   const [serviceWithSubserviceList, setServiceWithSubserviceList] = useState<
@@ -432,6 +434,8 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
 
   const value: MyUserContextType = {
     backendUrl,
+    cloudfrontUrl,
+
     fetchServiceWithSubserviceList,
     fetchServiceList,
     fetchServiceDetails,

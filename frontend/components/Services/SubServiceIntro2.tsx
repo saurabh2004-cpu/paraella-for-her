@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Mail, Phone } from "lucide-react";
 import { ServiceWhyDone } from "@/context/MyUserContext";
+import { useImages } from "@/public/Assets/assets";
 
 interface SubServiceIntro2Props {
   heading: string;
@@ -12,6 +15,7 @@ export const SubServiceIntro2 = ({
   heading,
   list = [],
 }: SubServiceIntro2Props) => {
+  const images = useImages();
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -37,7 +41,7 @@ export const SubServiceIntro2 = ({
 
         <div className="relative h-[260px] rounded-xl overflow-hidden">
           <Image
-            src="/accets/ser1.png"
+            src={images.servicewhyneedillustration}
             alt="Contact Paraella Clinic"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

@@ -1,15 +1,19 @@
-import Image from "next/image";
+"use client";
+
 import React from "react";
+import Image from "next/image";
 // import { SubHeader } from "../Ui/SubHeader";
+import { useImages } from "@/public/Assets/assets";
 
 export const Mentor = () => {
+  const images = useImages();
   return (
     <section className="relative w-full py-8 px-4 sm:px-6 lg:px-16 bg-white overflow-hidden">
       {/* <SubHeader title="Meet the Mentor"/> */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 gap-x-12">
         <div className="">
           <Image
-            src="/accets/contact1.png"
+            src={images.doctor3}
             width={500}
             height={500}
             alt=""

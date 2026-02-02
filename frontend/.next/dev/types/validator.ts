@@ -177,10 +177,100 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 
 
 
+// Validate ../../../app/about/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/about">> = Specific
+  const handler = {} as typeof import("../../../app/about/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/blogs/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/blogs">> = Specific
+  const handler = {} as typeof import("../../../app/blogs/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/contact/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/contact">> = Specific
+  const handler = {} as typeof import("../../../app/contact/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../app/layout.tsx
 {
   type __IsExpected<Specific extends LayoutConfig<"/">> = Specific
   const handler = {} as typeof import("../../../app/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/mindcraft/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/mindcraft">> = Specific
+  const handler = {} as typeof import("../../../app/mindcraft/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/nutrition/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/nutrition">> = Specific
+  const handler = {} as typeof import("../../../app/nutrition/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/podcast/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/podcast">> = Specific
+  const handler = {} as typeof import("../../../app/podcast/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/privacy-policy/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/privacy-policy">> = Specific
+  const handler = {} as typeof import("../../../app/privacy-policy/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/services/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/services">> = Specific
+  const handler = {} as typeof import("../../../app/services/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/terms-and-conditions/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/terms-and-conditions">> = Specific
+  const handler = {} as typeof import("../../../app/terms-and-conditions/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/training-academy/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/training-academy">> = Specific
+  const handler = {} as typeof import("../../../app/training-academy/layout.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

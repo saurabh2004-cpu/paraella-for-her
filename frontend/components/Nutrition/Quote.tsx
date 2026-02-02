@@ -1,42 +1,15 @@
 "use client";
 
-import { Images } from "@/public/accets/assets";
 import Image from "next/image";
+import { useImages } from "@/public/Assets/assets";
 
 export function Quote() {
-  //   const ctaSteps = [
-  //     {
-  //       title: "Contact Us",
-  //       description:
-  //         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-  //       icon: <Phone size={24} className="text-[#5C9331] mx-auto" />,
-  //     },
-  //     {
-  //       title: "Appointment",
-  //       description:
-  //         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-  //       icon: <CalendarDays size={24} className="text-[#5C9331] mx-auto" />,
-  //     },
-  //     {
-  //       title: "Analysis",
-  //       description:
-  //         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-  //       icon: (
-  //         <ChartNoAxesCombined size={24} className="text-[#5C9331] mx-auto" />
-  //       ),
-  //     },
-  //     {
-  //       title: "Happy Life",
-  //       description:
-  //         "Etiam sit amet orci eget eros faucibus tincidunt. Sed fringilla mauris sit amet nibh.",
-  //       icon: <Smile size={24} className="text-[#5C9331] mx-auto" />,
-  //     },
-  //   ];
+  const images = useImages();
   return (
     <section className="w-full bg-[#E8F5DB] overflow-hidden">
       <div className="relative max-w-8xl mx-auto min-h-[600px] flex items-center justify-center overflow-hidden">
         <Image
-          src={Images.decor8}
+          src={images.decor8}
           alt="Juice"
           width={100}
           height={100}
@@ -44,7 +17,7 @@ export function Quote() {
           priority
         />
         <Image
-          src={Images.decor9}
+          src={images.decor9}
           alt="Cherry"
           width={100}
           height={100}
@@ -54,7 +27,7 @@ export function Quote() {
 
         <div className="max-w-xl px-4 sm:px-6 space-y-6 text-center">
           <Image
-            src={Images.decor7}
+            src={images.decor7}
             alt="Appointment"
             width={100}
             height={100}

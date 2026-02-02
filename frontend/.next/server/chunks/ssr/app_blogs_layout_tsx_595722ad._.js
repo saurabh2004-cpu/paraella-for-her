@@ -1,0 +1,3 @@
+module.exports=[50847,a=>{"use strict";var b=a.i(7997);function c({children:a}){return(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",()=>c,"metadata",0,{title:"Blog | Para Ella - Health Tips & Women’s Wellness",description:"Read expert articles, tips, and updates on women’s health, intimate care, wellness, and lifestyle from the Para Ella blog."}])}];
+
+//# sourceMappingURL=app_blogs_layout_tsx_595722ad._.js.map

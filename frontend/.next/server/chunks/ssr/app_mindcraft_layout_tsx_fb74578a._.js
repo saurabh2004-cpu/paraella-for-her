@@ -1,0 +1,3 @@
+module.exports=[33645,a=>{"use strict";var b=a.i(7997);function c({children:a}){return(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",()=>c,"metadata",0,{title:"MindCraft | Para Ella - Mind & Wellness",description:"MindCraft at Para Ella offers insights and resources for mental wellbeing, empowerment, and holistic health guidance for women."}])}];
+
+//# sourceMappingURL=app_mindcraft_layout_tsx_fb74578a._.js.map

@@ -5,15 +5,16 @@ import Link from "next/link";
 import { useState } from "react";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export function Cta() {
+  const images = useImages();
   const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6]">
       <div className="relative max-w-7xl mx-auto rounded-3xl overflow-hidden">
         <Image
-          src={Images.cta1}
+          src={images.cta1}
           alt="Appointment"
           width={1400}
           height={700}
@@ -51,21 +52,18 @@ export function Cta() {
             </Modal>
 
             <div className="flex justify-center -space-x-6">
-              {[
-                Images.client1,
-                Images.client1,
-                Images.client1,
-                Images.client1,
-              ].map((src, index) => (
-                <Image
-                  key={index}
-                  src={src}
-                  alt="User"
-                  width={100}
-                  height={100}
-                  className="w-16 rounded-full border-4 border-white"
-                />
-              ))}
+              {[images.client, images.client, images.client, images.client].map(
+                (src, index) => (
+                  <Image
+                    key={index}
+                    src={src}
+                    alt="User"
+                    width={100}
+                    height={100}
+                    className="w-16 rounded-full border-4 border-white"
+                  />
+                ),
+              )}
             </div>
           </div>
         </div>

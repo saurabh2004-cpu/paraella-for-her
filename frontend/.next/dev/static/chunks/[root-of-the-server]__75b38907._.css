@@ -1007,10 +1007,6 @@
     margin-top: calc(var(--spacing) * 18);
   }
 
-  .mt-20 {
-    margin-top: calc(var(--spacing) * 20);
-  }
-
   .mt-24 {
     margin-top: calc(var(--spacing) * 24);
   }
@@ -1023,20 +1019,12 @@
     margin-bottom: calc(var(--spacing) * 2);
   }
 
-  .mb-3 {
-    margin-bottom: calc(var(--spacing) * 3);
-  }
-
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
 
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
-  }
-
-  .mb-12 {
-    margin-bottom: calc(var(--spacing) * 12);
   }
 
   .mb-16 {
@@ -1175,10 +1163,6 @@
     min-height: 90vh;
   }
 
-  .min-h-\[120px\] {
-    min-height: 120px;
-  }
-
   .min-h-\[200px\] {
     min-height: 200px;
   }
@@ -1255,16 +1239,8 @@
     width: calc(var(--spacing) * 52);
   }
 
-  .w-60 {
-    width: calc(var(--spacing) * 60);
-  }
-
   .w-80 {
     width: calc(var(--spacing) * 80);
-  }
-
-  .w-100 {
-    width: calc(var(--spacing) * 100);
   }
 
   .w-fit {
@@ -1317,10 +1293,6 @@
 
   .max-w-xl {
     max-width: var(--container-xl);
-  }
-
-  .flex-1 {
-    flex: 1;
   }
 
   .flex-shrink-0, .shrink-0 {
@@ -1701,10 +1673,6 @@
     background-color: #fff2f6;
   }
 
-  .bg-\[\#FFF7FB\] {
-    background-color: #fff7fb;
-  }
-
   .bg-black\/25 {
     background-color: #00000040;
   }
@@ -1936,10 +1904,6 @@
     padding-block: calc(var(--spacing) * 16);
   }
 
-  .py-20 {
-    padding-block: calc(var(--spacing) * 20);
-  }
-
   .py-28 {
     padding-block: calc(var(--spacing) * 28);
   }
@@ -1964,16 +1928,8 @@
     padding-top: calc(var(--spacing) * 16);
   }
 
-  .pt-20 {
-    padding-top: calc(var(--spacing) * 20);
-  }
-
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
-  }
-
-  .pr-2 {
-    padding-right: calc(var(--spacing) * 2);
   }
 
   .pr-10 {
@@ -1982,10 +1938,6 @@
 
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
-  }
-
-  .pb-8 {
-    padding-bottom: calc(var(--spacing) * 8);
   }
 
   .pb-12 {
@@ -2589,12 +2541,6 @@
   }
 
   @media (min-width: 40rem) {
-    .sm\:w-100 {
-      width: calc(var(--spacing) * 100);
-    }
-  }
-
-  @media (min-width: 40rem) {
     .sm\:w-\[50\%\] {
       width: 50%;
     }
@@ -2965,12 +2911,6 @@
   }
 
   @media (min-width: 48rem) {
-    .md\:w-100 {
-      width: calc(var(--spacing) * 100);
-    }
-  }
-
-  @media (min-width: 48rem) {
     .md\:w-120 {
       width: calc(var(--spacing) * 120);
     }
@@ -3029,12 +2969,6 @@
   @media (min-width: 48rem) {
     .md\:p-6 {
       padding: calc(var(--spacing) * 6);
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .md\:p-12 {
-      padding: calc(var(--spacing) * 12);
     }
   }
 
@@ -3307,12 +3241,6 @@
   }
 
   @media (min-width: 64rem) {
-    .lg\:w-140 {
-      width: calc(var(--spacing) * 140);
-    }
-  }
-
-  @media (min-width: 64rem) {
     .lg\:max-w-none {
       max-width: none;
     }
@@ -3455,12 +3383,6 @@
   }
 
   @media (min-width: 64rem) {
-    .lg\:px-20 {
-      padding-inline: calc(var(--spacing) * 20);
-    }
-  }
-
-  @media (min-width: 64rem) {
     .lg\:px-24 {
       padding-inline: calc(var(--spacing) * 24);
     }
@@ -3469,12 +3391,6 @@
   @media (min-width: 64rem) {
     .lg\:py-12 {
       padding-block: calc(var(--spacing) * 12);
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .lg\:pt-8 {
-      padding-top: calc(var(--spacing) * 8);
     }
   }
 

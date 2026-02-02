@@ -3,20 +3,20 @@
 import Image from "next/image";
 // import { Play } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
-import { Images } from "@/public/accets/assets";
-
-const sidePodcasts = [
-  {
-    id: 1,
-    image: Images.podcast1,
-  },
-  {
-    id: 2,
-    image: Images.podcast2,
-  },
-];
+import { useImages } from "@/public/Assets/assets";
 
 export function Hero() {
+  const images = useImages();
+  const sidePodcasts = [
+    {
+      id: 1,
+      image: images.podcast1,
+    },
+    {
+      id: 2,
+      image: images.podcast2,
+    },
+  ];
   return (
     <section className="w-full py-16 px-4 sm:px-6 lg:px-16 bg-white mt-24">
       <div className="max-w-7xl mx-auto space-y-16">
@@ -55,7 +55,7 @@ export function Hero() {
           <div className="col-span-1 lg:col-span-2 flex justify-cente">
             <div className="relative w-full h-[420px] rounded-2xl overflow-hidden">
               <Image
-                src="/accets/ourstory-vid.png"
+                src={images.story}
                 alt="Main Podcast"
                 fill
                 className="object-cover"

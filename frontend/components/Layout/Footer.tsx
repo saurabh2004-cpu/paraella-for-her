@@ -1,13 +1,16 @@
-import { Images } from "@/public/accets/assets";
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useImages } from "@/public/Assets/assets";
 
 export default function Footer() {
+  const images = useImages();
   return (
     <footer className="w-full py-10 px-6 sm:px-8 md:px-12 lg:px-24 relative flex justify-center items-center">
       <div className="absolute inset-0">
         <Image
-          src={Images.footerbg.src}
+          src={images.footerbg}
           alt="Background"
           fill
           priority
@@ -20,7 +23,7 @@ export default function Footer() {
           <div className="flex sm:block justify-center sm:justify-start">
             <Link href="/" className="flex items-center">
               <Image
-                src="/accets/logo.png"
+                src={images.logo}
                 width={120}
                 height={120}
                 alt="Logo"

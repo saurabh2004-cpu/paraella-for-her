@@ -1,9 +1,13 @@
-import Image from "next/image";
+"use client";
+
 import React from "react";
+import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export const MindIntro = () => {
+  const images = useImages();
+
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -13,7 +17,7 @@ export const MindIntro = () => {
           <div className="border-3 border-[#F558A4] flex justify-center items-center p-3 sm:p-4">
             <div className="relative w-full h-[250px] sm:h-[350px] md:h-[420px] lg:h-full">
               <Image
-                src={Images.mincraftevent}
+                src={images.seminar}
                 fill
                 alt="Workshop"
                 priority

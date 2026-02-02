@@ -3,7 +3,7 @@
 
 type AppRoutes = "/" | "/about" | "/blogs" | "/blogs/[slug]" | "/contact" | "/mindcraft" | "/nutrition" | "/nutrition/[slug]" | "/podcast" | "/privacy-policy" | "/services" | "/services/[slug]" | "/services/[slug]/[subSlug]" | "/terms-and-conditions" | "/training-academy"
 type PageRoutes = never
-type LayoutRoutes = "/"
+type LayoutRoutes = "/" | "/about" | "/blogs" | "/contact" | "/mindcraft" | "/nutrition" | "/podcast" | "/privacy-policy" | "/services" | "/terms-and-conditions" | "/training-academy"
 type RedirectRoutes = never
 type RewriteRoutes = never
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes
@@ -32,6 +32,16 @@ export type ParamsOf<Route extends Routes> = ParamMap[Route]
 
 interface LayoutSlotMap {
   "/": never
+  "/about": never
+  "/blogs": never
+  "/contact": never
+  "/mindcraft": never
+  "/nutrition": never
+  "/podcast": never
+  "/privacy-policy": never
+  "/services": never
+  "/terms-and-conditions": never
+  "/training-academy": never
 }
 
 

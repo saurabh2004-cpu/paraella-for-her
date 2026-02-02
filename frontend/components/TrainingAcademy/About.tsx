@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
+import { useImages } from "@/public/Assets/assets";
 
 export function About() {
+  const images = useImages();
   const aboutlist = [
     {
       id: "01",
@@ -36,8 +40,8 @@ export function About() {
         <div className="mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-y-8">
           <div className="relative w-full min-h-[300px] sm:min-h-[600px] lg:min-h-[500px]">
             <Image
-              src="/accets/training1.png"
-              alt="Nutrition Illustration"
+              src={images.training}
+              alt="Training Illustration"
               fill
               className="object-cover"
               priority

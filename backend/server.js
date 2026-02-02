@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { configDotenv } from "dotenv";
 import connectMongoDB from "./config/mongodb.js";
-import connectcloudinary from "./config/cloudinary.js";
+// import connectcloudinary from "./config/cloudinary.js";
 import adminRouter from "./routes/adminRoute.js";
 import serviceRouter from "./routes/serviceRoute.js";
 import subserviceRouter from "./routes/subserviceRoute.js";
@@ -20,30 +20,30 @@ const app = express();
 configDotenv();
 const port = process.env.PORT || 3000;
 connectMongoDB();
-connectcloudinary();
+// connectcloudinary();
 
 // middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-// app.use(cors());
-const allowedOrigins = process.env.CLIENT_URLS?.split(",").map((origin) =>
-  origin.trim(),
-);
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
+app.use(cors());
+// const allowedOrigins = process.env.CLIENT_URLS?.split(",").map((origin) =>
+//   origin.trim(),
+// );
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       if (!origin) return callback(null, true);
 
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      } else {
-        return callback(new Error("Not allowed by CORS"));
-      }
-    },
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true,
-  }),
-);
+//       if (allowedOrigins.includes(origin)) {
+//         return callback(null, true);
+//       } else {
+//         return callback(new Error("Not allowed by CORS"));
+//       }
+//     },
+//     methods: ["GET", "POST", "PUT", "DELETE"],
+//     credentials: true,
+//   }),
+// );
 
 // api end points
 app.use("/api/admin", adminRouter);

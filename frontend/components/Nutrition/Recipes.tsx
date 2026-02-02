@@ -3,16 +3,18 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
-import { Images } from "@/public/accets/assets";
 import { useContext } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
 import Link from "next/link";
+import { useImages } from "@/public/Assets/assets";
 
 export function Recipes() {
   const context = useContext(MyUserContext);
   if (!context) return null;
 
   const { recipeList } = context;
+
+  const images = useImages();
 
   return (
     <section className="w-full py-16 px-4 sm:px-6 lg:px-16 bg-white">
@@ -31,7 +33,7 @@ export function Recipes() {
             <div key={index} className="space-y-4">
               <div className="relative w-full min-h-[360px] overflow-hidden">
                 <Image
-                  src={item?.image?.url || "/placeholder.png"}
+                  src={item?.image?.url || images.recipeeplaceholder}
                   alt={item.name}
                   fill
                   className="object-cover"

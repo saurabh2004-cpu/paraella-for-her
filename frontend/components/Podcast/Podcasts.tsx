@@ -1,49 +1,18 @@
 "use client";
 
-import Image from "next/image";
-import { Play } from "lucide-react";
-import { Images } from "@/public/accets/assets";
+// import Image from "next/image";
+// import { Play } from "lucide-react";
 import { useContext, useEffect } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
-
-// const podcasts = [
-//   {
-//     id: 1,
-//     image: Images.podcast1,
-//     title: "The Women's Health Voice",
-//   },
-//   {
-//     id: 2,
-//     image: Images.podcast1,
-//     title: "The Women's Health Voice",
-//   },
-//   {
-//     id: 3,
-//     image: Images.podcast1,
-//     title: "The Women's Health Voice",
-//   },
-//   {
-//     id: 4,
-//     image: Images.podcast1,
-//     title: "The Women's Health Voice",
-//   },
-//   {
-//     id: 5,
-//     image: Images.podcast1,
-//     title: "The Women's Health Voice",
-//   },
-//   {
-//     id: 6,
-//     image: Images.podcast1,
-//     title: "The Women's Health Voice",
-//   },
-// ];
+// import { useImages } from "@/public/Assets/assets";
 
 export function Podcasts() {
   const context = useContext(MyUserContext);
   if (!context) return null;
 
   const { fetchPodcastList, podcastList } = context;
+
+  // const images = useImages();
 
   useEffect(() => {
     fetchPodcastList();

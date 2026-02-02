@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export default function HealthAdvisor() {
+  const images = useImages();
+
   const [openModal, setOpenModal] = useState(false);
   return (
     <section
@@ -15,7 +17,7 @@ export default function HealthAdvisor() {
     >
       <div className="relative max-w-8xl px-4 py-4 sm:px-6 sm:py-6 lg:p-0 mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-y-8 bg-[#E8F5DB80]">
         <Image
-          src={Images.healthintro}
+          src={images.fruits}
           width={300}
           height={300}
           alt="Decor Left"
@@ -26,8 +28,8 @@ export default function HealthAdvisor() {
         {/* <div className="relative w-full h-[300px] sm:h-[600px] lg:h-[500px]"> */}
         <div className="relative h-[300px] sm:min-h-[300px] sm:h-auto w-full">
           <Image
-            src={Images.fruits}
-            alt="Fruits"
+            src={images.nutritionintro3}
+            alt="Health Adviser Illustration"
             fill
             className="object-cover"
             priority

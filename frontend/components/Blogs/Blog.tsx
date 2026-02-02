@@ -4,15 +4,17 @@ import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Images } from "@/public/accets/assets";
 import { useContext } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
+import { useImages } from "@/public/Assets/assets";
 
 export function Blog() {
   const context = useContext(MyUserContext);
   if (!context) return null;
 
   const { blogList } = context;
+
+  const images = useImages();
 
   return (
     <section className="w-full py-8 px-0 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
@@ -23,8 +25,8 @@ export function Blog() {
             <div key={index} className="text-left space-y-2">
               <div className="">
                 <Image
-                  src={item?.image?.url || "/placeholder.png"}
-                  alt={item?.name || "Recipe image"}
+                  src={item?.image?.url || images.bgplaceholder}
+                  alt={item?.name || "Blog image"}
                   width={300}
                   height={300}
                   className="w-full h-auto rounded-lg object-cover"

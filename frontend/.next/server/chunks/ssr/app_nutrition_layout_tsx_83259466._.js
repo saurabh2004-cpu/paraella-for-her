@@ -1,0 +1,3 @@
+module.exports=[96771,a=>{"use strict";var b=a.i(7997);function c({children:a}){return(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",()=>c,"metadata",0,{title:"Nutrition | Para Ella - Women’s Health & Diet Care",description:"Personalized nutrition guidance and diet planning focused on women’s health, hormonal balance, and overall wellbeing at Para Ella."}])}];
+
+//# sourceMappingURL=app_nutrition_layout_tsx_83259466._.js.map

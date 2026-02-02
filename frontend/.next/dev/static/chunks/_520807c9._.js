@@ -891,6 +891,7 @@ const MyUserContext = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$proje
 const MyUserContextProvider = ({ children })=>{
     _s();
     const backendUrl = ("TURBOPACK compile-time value", "http://localhost:3000") || "";
+    const cloudfrontUrl = ("TURBOPACK compile-time value", "https://dpe58uykakj15.cloudfront.net") || "";
     const [serviceList, setServiceList] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [serviceWithSubserviceList, setServiceWithSubserviceList] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [serviceDetails, setServiceDetails] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
@@ -1135,6 +1136,7 @@ const MyUserContextProvider = ({ children })=>{
     }["MyUserContextProvider.useEffect"], []);
     const value = {
         backendUrl,
+        cloudfrontUrl,
         fetchServiceWithSubserviceList,
         fetchServiceList,
         fetchServiceDetails,
@@ -1165,7 +1167,7 @@ const MyUserContextProvider = ({ children })=>{
         children: children
     }, void 0, false, {
         fileName: "[project]/context/MyUserContext.tsx",
-        lineNumber: 463,
+        lineNumber: 467,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

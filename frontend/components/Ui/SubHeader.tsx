@@ -1,16 +1,20 @@
-import Image from "next/image";
+"use client";
+
+import Image, { StaticImageData } from "next/image";
+import { useImages } from "@/public/Assets/assets";
 
 interface SubHeaderProps {
   title: string;
-  bgImage?: string;
+  bgImage?: string | StaticImageData;
   align?: "center" | "start";
 }
 
 export function SubHeader({
   title,
-  bgImage = "/accets/subheadingbg.png",
+  bgImage,
   align = "center",
 }: SubHeaderProps) {
+  const images = useImages();
   return (
     <section className="w-full">
       <div
@@ -28,7 +32,7 @@ export function SubHeader({
                 `}
             >
               <Image
-                src={bgImage}
+                src={bgImage || images.headingbg}
                 width={200}
                 height={200}
                 alt="Background Shape"

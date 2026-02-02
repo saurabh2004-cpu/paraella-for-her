@@ -1,14 +1,18 @@
-import Image from "next/image";
+"use client";
+
+import Image, { StaticImageData } from "next/image";
 import { Clock, MessageSquare, Share2, User2Icon } from "lucide-react";
+import { useImages } from "@/public/Assets/assets";
 
 type ArticleCardProps = {
   title: string;
-  image?: string;
+  image?: string | StaticImageData;
   author: string;
   date: string;
 };
 
 const ArticleCard = ({ title, image, author, date }: ArticleCardProps) => {
+  const images = useImages();
   return (
     <section className="relative w-full py-8 px-0 sm:px-6 lg:px-16 mt-18 sm:mt-24 bg-[#FDEFF3] overflow-hidden">
       <div className="max-w-7xl mx-auto text-center px-4 lg:px-0 lg:pr-36 space-y-8 relative z-10">
@@ -23,7 +27,7 @@ const ArticleCard = ({ title, image, author, date }: ArticleCardProps) => {
           {/* Image */}
           <div className="relative w-full h-[260px] md:h-[340px] lg:h-[540px]">
             <Image
-              src={image || "/placeholder.png"}
+              src={image || images.bgplaceholder}
               alt={title}
               fill
               className="object-cover"

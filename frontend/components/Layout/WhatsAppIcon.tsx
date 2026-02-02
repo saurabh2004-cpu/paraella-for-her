@@ -1,8 +1,12 @@
 "use client";
+
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useImages } from "@/public/Assets/assets";
 
 export default function WhatsAppIcon() {
+  const images = useImages();
+
   const sendMessage = () => {
     const url = `https://wa.me/${`8983933533`}?text=${encodeURIComponent(
       `Hi Para Ella - For Her, I'm interested in your services. Can you please get back to me with more info? Thanks!`,
@@ -32,7 +36,7 @@ export default function WhatsAppIcon() {
       aria-label="WhatsApp"
     >
       <Image
-        src="/accets/Whatsapp-Icon.png"
+        src={images.whatsapp}
         width={31.5}
         height={31.5}
         alt="WhatsApp Icon"

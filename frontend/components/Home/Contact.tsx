@@ -4,16 +4,18 @@ import Image from "next/image";
 import { Facebook, Instagram, Youtube } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
 import { Form } from "../Ui/Form";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export default function Contact() {
+  const images = useImages();
+
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6]">
       {/* <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 pt-8"> */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-4 lg:gap-12 pt-8">
         <div className="realtive flex justify-center items-start">
           <Image
-            src={Images.doctor3}
+            src={images.doctor3}
             alt="Doctor"
             width={400}
             height={600}
@@ -26,13 +28,10 @@ export default function Contact() {
           <SubHeader title="Contact Us" align="start" />
 
           <h2 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-900 leading-snug">
-            {/* Start Your Journey with Para ella Today */}
             Start Your Journey With Para Ella - For Her Today!
           </h2>
 
           <p className="text-gray-600 max-w-lg leading-relaxed">
-            {/* Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis
-            ligula, sed ultricies lectus elit et eros. */}
             We’re here to listen, guide, and support you. Reach out to us with
             your questions or appointments.
           </p>

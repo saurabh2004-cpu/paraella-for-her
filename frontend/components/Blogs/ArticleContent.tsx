@@ -1,7 +1,10 @@
+"use client";
+
 import { MessageSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Blog } from "@/context/MyUserContext";
+import { useImages } from "@/public/Assets/assets";
 
 type BlogParagraph = {
   _id: string;
@@ -19,6 +22,7 @@ const ArticleContent = ({
   content,
   recommendedBlogs = [],
 }: ArticleContentProps) => {
+  const images = useImages();
   return (
     <section className="w-full py-8 px-0 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 lg:px-0 space-y-16 relative z-10">
@@ -52,7 +56,7 @@ const ArticleContent = ({
                   className="relative w-full h-[220px] sm:h-[240px] overflow-hidden cursor-pointer group"
                 >
                   <Image
-                    src={blog.image?.url || "/placeholder.png"}
+                    src={blog.image?.url || images.doctor2}
                     alt={blog.name}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"

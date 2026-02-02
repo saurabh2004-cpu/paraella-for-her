@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import { LinkBtn } from "../Ui/LinkBtn";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export function OurStory() {
+  const images = useImages();
   return (
     <section
       id="our-story"
@@ -13,8 +14,7 @@ export function OurStory() {
     >
       <div className="relative max-w-8xl mx-auto">
         <Image
-          // src="/accets/ourstory1.png"
-          src={Images.decor1}
+          src={images.decor1}
           width={300}
           height={300}
           alt="Decor Left"
@@ -23,7 +23,7 @@ export function OurStory() {
         />
 
         <Image
-          src={Images.decor1}
+          src={images.decor1}
           width={300}
           height={300}
           alt="Decor Right"
@@ -63,7 +63,7 @@ export function OurStory() {
 
       <div className="relative max-w-7xl mx-4 md:mx-6 lg:mx-auto min-h-[300px] lg:min-h-[500px] overflow-hidden">
         <Image
-          src={Images.story}
+          src={images.story}
           alt="Story Video"
           fill
           className="object-cover rounded-2xl md:rounded-4xl"

@@ -3,18 +3,19 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { ParaText } from "../Ui/ParaText";
 import { LinkBtn } from "../Ui/LinkBtn";
-import { Images } from "@/public/accets/assets";
 import { Modal } from "../Ui/Modal";
 import { Form } from "../Ui/Form";
+import { useImages } from "@/public/Assets/assets";
 
 export const FounderIntro = () => {
+  const images = useImages();
   const [openModal, setOpenModal] = useState(false);
   return (
     <section className="relative w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-6 gap-x-12">
         <div className="">
           <Image
-            src={Images.doctor3}
+            src={images.doctor3}
             width={500}
             height={500}
             alt="Founder"
@@ -45,16 +46,7 @@ export const FounderIntro = () => {
             approach."
             align="justify"
           />
-          {/* <LinkBtn
-            text="Read more"
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              document
-                .getElementById("stats")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-          /> */}
+
           <LinkBtn
             text="Contact Us"
             href="#"

@@ -1,6 +1,9 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import { ServiceOverview } from "@/context/MyUserContext";
+import { useImages } from "@/public/Assets/assets";
 
 interface SubServiceParaProps {
   heading: string;
@@ -8,11 +11,12 @@ interface SubServiceParaProps {
 }
 
 export const SubServicePara = ({ heading, list = [] }: SubServiceParaProps) => {
+  const images = useImages();
   return (
     <section className="w-full py-8 sm:pt-12 md:pt-16 lg:pt-24 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
       <div className="relative max-w-7xl mx-auto space-y-6 pb-4">
         <Image
-          src="/accets/ser6.png"
+          src={images.servicebgillustration}
           width={400}
           height={600}
           alt="girl"

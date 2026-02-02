@@ -1,0 +1,3 @@
+module.exports=[45958,a=>{"use strict";var b=a.i(7997);function c({children:a}){return(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",()=>c,"metadata",0,{title:"Training Academy | Para Ella - Professional Programs",description:"Join Para Ella Training Academy for expert-led programs, workshops, and certifications in women’s health, wellness, and medical excellence."}])}];
+
+//# sourceMappingURL=app_training-academy_layout_tsx_ae839e7b._.js.map

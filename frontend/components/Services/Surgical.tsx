@@ -4,8 +4,6 @@ import Image from "next/image";
 import React from "react";
 import { SubHeader } from "../Ui/SubHeader";
 import { LinkBtn } from "../Ui/LinkBtn";
-// import { Modal } from "../Ui/Modal";
-// import { Form } from "../Ui/Form";
 import { SubService } from "@/context/MyUserContext";
 
 interface SurgicalProps {
@@ -15,7 +13,6 @@ interface SurgicalProps {
 }
 
 export const Surgical = ({ heading, list = [], parentSlug }: SurgicalProps) => {
-  // const [openModal, setOpenModal] = useState(false);
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-16 space-y-16 bg-[#FDEFF3] overflow-hidden">
       <SubHeader title={heading} />
@@ -39,10 +36,6 @@ export const Surgical = ({ heading, list = [], parentSlug }: SurgicalProps) => {
               href={`/services/${parentSlug}/${item.slug}`}
             />
           </div>
-          {/* 
-          <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
-            <Form />
-          </Modal> */}
 
           <div className="relative w-full min-h-[200px] md:min-h-[280px] lg:min-h-[320px]">
             {item.image?.url && (

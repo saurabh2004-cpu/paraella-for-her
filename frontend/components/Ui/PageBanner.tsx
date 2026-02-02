@@ -1,24 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import { useImages } from "@/public/Assets/assets";
+import { StaticImageData } from "next/image";
 
 interface PageBannerProps {
   title: string;
   description?: string;
-  image?: string;
+  image?: string | StaticImageData;
 }
 
-export function PageBanner({
-  title,
-  description,
-  image = "/accets/aboutbg.png",
-}: PageBannerProps) {
+export function PageBanner({ title, description, image }: PageBannerProps) {
+  const images = useImages();
   return (
     // <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
     <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24">
       <div className="absolute inset-0">
         <Image
-          src={image}
+          src={image || images.bgplaceholder}
           alt={title}
           fill
           className="object-cover object-top"

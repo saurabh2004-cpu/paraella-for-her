@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ParaText } from "../Ui/ParaText";
 import { LinkBtn } from "../Ui/LinkBtn";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export function NutritionIntro() {
+  const images = useImages();
+
   return (
     <section className="w-full pt-16 px-4 sm:px-6 lg:px-0 bg-white overflow-hidden">
       <div className="max-w-8xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-y-8">
@@ -37,7 +38,7 @@ export function NutritionIntro() {
 
         <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[500px]">
           <Image
-            src={Images.nutritionintro}
+            src={images.nutritionintro}
             alt="Nutrition Illustration"
             fill
             className="object-cover"

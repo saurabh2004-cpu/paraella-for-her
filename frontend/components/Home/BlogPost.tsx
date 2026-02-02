@@ -4,9 +4,9 @@ import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Images } from "@/public/accets/assets";
 import { useContext } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
+import { useImages } from "@/public/Assets/assets";
 
 export function BlogPost() {
   const context = useContext(MyUserContext);
@@ -14,13 +14,15 @@ export function BlogPost() {
 
   const { blogList } = context;
 
+  const images = useImages();
+
   const mainList = blogList.filter((blog) => blog.isMain === true).slice(0, 3);
 
   return (
     <section className="relative w-full py-8 px-0 bg-white overflow-hidden">
       <div className="absolute top-0 left-0 w-40 sm:w-56 md:w-72 pointer-events-none">
         <Image
-          src={Images.decor2}
+          src={images.decor2}
           width={300}
           height={300}
           alt="Decor Left"
@@ -31,7 +33,7 @@ export function BlogPost() {
 
       <div className="absolute bottom-0 right-0 w-40 sm:w-56 md:w-72 pointer-events-none">
         <Image
-          src="/accets/blogpost11.png"
+          src={images.decor2}
           width={300}
           height={300}
           alt="Decor Right"
@@ -52,8 +54,8 @@ export function BlogPost() {
             <div key={index} className="text-left space-y-2">
               <div className="">
                 <Image
-                  src={item?.image?.url || "/placeholder.png"}
-                  alt={item?.name || "Recipe image"}
+                  src={item?.image?.url || images.doctor2}
+                  alt={item?.name || "Blog image"}
                   width={300}
                   height={300}
                   className="w-full h-auto rounded-lg object-cover"

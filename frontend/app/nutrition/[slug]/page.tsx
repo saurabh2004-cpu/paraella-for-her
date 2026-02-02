@@ -32,7 +32,7 @@ export default function ReceipeeDetailPage() {
     .filter(
       (recipe) =>
         recipe.category === recipeDetails.category &&
-        recipe._id !== recipeDetails._id
+        recipe._id !== recipeDetails._id,
     )
     .slice(0, 3);
 

@@ -1,10 +1,12 @@
 "use client";
 
-import { Images } from "@/public/accets/assets";
-import { CalendarDays, ChartNoAxesCombined, Phone, Smile } from "lucide-react";
 import Image from "next/image";
+import { CalendarDays, ChartNoAxesCombined, Phone, Smile } from "lucide-react";
+import { useImages } from "@/public/Assets/assets";
 
 export function Cta() {
+  const images = useImages();
+
   const ctaSteps = [
     {
       title: "Contact Us",
@@ -37,7 +39,7 @@ export function Cta() {
     <section className="w-full px-4 sm:px-6 lg:px-0 overflow-hidden">
       <div className="relative mx-auto max-w-8xl min-h-[600px] py-8 flex items-center justify-center text-center overflow-hidden">
         <Image
-          src={Images.cta1}
+          src={images.cta1}
           alt="Appointment"
           fill
           className="object-cover"

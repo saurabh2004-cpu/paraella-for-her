@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { SubHeader } from "../Ui/SubHeader";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export function Pricing() {
+  const images = useImages();
+
   return (
     <section
       id="pricing"
@@ -20,7 +22,7 @@ export function Pricing() {
             </h2>
             <div className="relative w-24 h-24">
               <Image
-                src={Images.decor6}
+                src={images.decor6}
                 fill
                 alt="Pricing Icon"
                 className="object-cover"

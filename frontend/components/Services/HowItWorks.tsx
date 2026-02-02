@@ -5,33 +5,6 @@ import { MessageCircle, Heart, ClipboardList, Smile } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
 
 export function HowItWorks() {
-  // const steps = [
-  //   {
-  //     icon: <MessageCircle className="w-8 h-8 text-[#F558A4]" />,
-  //     title: "Schedule Consultation",
-  //     description:
-  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
-  //   },
-  //   {
-  //     icon: <Heart className="w-8 h-8 text-[#F558A4]" />,
-  //     title: "Diagnostic Testing",
-  //     description:
-  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
-  //   },
-  //   {
-  //     icon: <ClipboardList className="w-8 h-8 text-[#F558A4]" />,
-  //     title: "Customized Plan",
-  //     description:
-  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
-  //   },
-  //   {
-  //     icon: <Smile className="w-8 h-8 text-[#F558A4]" />,
-  //     title: "Begin Treatment",
-  //     description:
-  //       "Aliquam interdum, erat a tincidunt auctor, lorem lacus convallis ligula",
-  //   },
-  // ];
-
   const steps = [
     {
       icon: <MessageCircle className="w-8 h-8 text-[#F558A4]" />,
@@ -71,7 +44,6 @@ export function HowItWorks() {
                 How ParaElla Works for You..
               </h2>
             </div>
-            {/* <div className="lg:pt-8"> */}
             <div>
               <p className="max-w-xl lg:ml-40 text-gray-500 text-xl leading-relaxed">
                 Para Ella - For Her empowers women by improving their intimate,

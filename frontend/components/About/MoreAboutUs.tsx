@@ -1,11 +1,14 @@
+"use client";
+
 import React from "react";
 import { SubHeader } from "../Ui/SubHeader";
 import Image from "next/image";
 import { ParaText } from "../Ui/ParaText";
 import { ChevronRight } from "lucide-react";
-import { Images } from "@/public/accets/assets";
+import { useImages } from "@/public/Assets/assets";
 
 export const MoreAboutUs = () => {
+  const images = useImages();
   const list = [
     "World-class cosmetic and functional gynecological procedures",
     "Personalized sex and relationship counseling",
@@ -49,7 +52,7 @@ export const MoreAboutUs = () => {
 
         <div className="">
           <Image
-            src={Images.doctor4}
+            src={images.doctor4}
             width={500}
             height={500}
             alt=""

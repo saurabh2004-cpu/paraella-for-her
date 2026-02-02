@@ -1,6 +1,9 @@
-import { MessageSquare } from "lucide-react";
-import Image from "next/image";
+"use client";
+
+import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
+import { MessageSquare } from "lucide-react";
+import { useImages } from "@/public/Assets/assets";
 
 type ReceipeeSection = {
   title: string;
@@ -10,7 +13,7 @@ type ReceipeeSection = {
 type RecommendedReceipee = {
   _id: string;
   image?: {
-    url: string;
+    url: string | StaticImageData;
   };
   name: string;
 };
@@ -24,6 +27,7 @@ const ReceipeeContent = ({
   content,
   recommendedRecipes,
 }: ReceipeeContentProps) => {
+  const images = useImages();
   return (
     <section className="w-full py-8 px-0 sm:px-6 lg:px-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 lg:px-0 space-y-16 relative z-10">
@@ -61,7 +65,7 @@ const ReceipeeContent = ({
                   className="relative w-full h-[220px] sm:h-[240px] overflow-hidden cursor-pointer group"
                 >
                   <Image
-                    src={receipe.image?.url || "/placeholder.png"}
+                    src={receipe.image?.url || images.recipeeplaceholder}
                     alt={receipe.name || "Recommended receipes"}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"

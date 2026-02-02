@@ -5,14 +5,15 @@ import { useState } from "react";
 import { SubHeader } from "./SubHeader";
 import { Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Images } from "@/public/accets/assets";
 import { ServiceFaq } from "@/context/MyUserContext";
+import { useImages } from "@/public/Assets/assets";
 
 interface ServiceFaqsProps {
   list?: ServiceFaq[];
 }
 
 export function ServiceFaqs({ list = [] }: ServiceFaqsProps) {
+  const images = useImages();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (index: number) =>
@@ -71,7 +72,7 @@ export function ServiceFaqs({ list = [] }: ServiceFaqsProps) {
 
         <div className="relative h-[400px] sm:h-[500px] lg:h-[550px]">
           <Image
-            src={Images.faq}
+            src={images.faq}
             fill
             alt="FAQ Illustration"
             className="object-contain object-bottom"

@@ -1,6 +1,7 @@
 "use client";
-import { Phone } from "lucide-react";
+
 import Link from "next/link";
+import { Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function CallIcon() {
