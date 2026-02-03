@@ -1,10 +1,22 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import React, { useContext, useState } from 'react';
-import { Box, Button, Typography, Divider, Grid, useTheme } from '@mui/material';
+import {
+  Box,
+  Button,
+  Typography,
+  Divider,
+  Grid,
+  useTheme,
+  Stack,
+  Tooltip,
+  IconButton,
+  Link,
+} from '@mui/material';
 
 import emailIcon from 'src/assets/images/breadcrumb/emailSv.png';
 import { MyContext } from '../../../context/MyContext';
+import { IconTrash } from '@tabler/icons';
 
 const DetailItem = ({ label, value }) => (
   <Box mb={2}>
@@ -55,19 +67,19 @@ const FormDetails = () => {
           {/* Header Part */}
           <Box p={3} py={2} display={'flex'} alignItems="center">
             <Typography variant="h5">Form Details</Typography>
-            {/* <Stack gap={0} direction="row" ml={'auto'}>
-              <Tooltip title="Edit">
+            <Stack gap={0} direction="row" ml={'auto'}>
+              {/*   <Tooltip title="Edit">
                 <IconButton onClick={handleEditClick}>
                   <IconPencil size="18" stroke={1.3} />
                 </IconButton>
-              </Tooltip>
+              </Tooltip> */}
 
               <Tooltip title="Delete">
                 <IconButton onClick={handleDelete}>
                   <IconTrash size="18" stroke={1.3} />
                 </IconButton>
               </Tooltip>
-            </Stack> */}
+            </Stack>
           </Box>
           <Divider />
           {/* Form Table Part */}
@@ -91,28 +103,55 @@ const FormDetails = () => {
                     <Typography variant="h6" mb={1}>
                       {`User Name: ${selectedForm.firstName} ${selectedForm.lastName}`}
                     </Typography>
+
                     <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
-                      Email: {selectedForm.email}
+                      Email:{' '}
+                      <Link href={`mailto:${selectedForm.email}`} underline="hover">
+                        {selectedForm.email}
+                      </Link>
                     </Typography>
 
                     <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
-                      Phone: {selectedForm.phone}
+                      Phone:{' '}
+                      <Link href={`tel:${selectedForm.phone}`} underline="hover">
+                        {selectedForm.phone}
+                      </Link>
                     </Typography>
-                    <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
-                      Specialization: {selectedForm.specialization}
-                    </Typography>
-                    <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
-                      Hospital Name: {selectedForm.hospitalName}
-                    </Typography>
-                    <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
-                      Preferred Course: {selectedForm.preferredCourse}
-                    </Typography>
+
+                    {selectedForm.specialization && (
+                      <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
+                        Specialization: {selectedForm.specialization}
+                      </Typography>
+                    )}
+
+                    {selectedForm.hospitalName && (
+                      <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
+                        Hospital Name: {selectedForm.hospitalName}
+                      </Typography>
+                    )}
+
+                    {selectedForm.preferredCourse && (
+                      <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
+                        Preferred Course: {selectedForm.preferredCourse}
+                      </Typography>
+                    )}
+
                     <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
                       Message: {selectedForm.message}
                     </Typography>
+
                     <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
-                      Page Url: {selectedForm.pageUrl}
+                      Page Url:{' '}
+                      <Link
+                        href={selectedForm.pageUrl}
+                        underline="hover"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {selectedForm.pageUrl}
+                      </Link>
                     </Typography>
+
                     <Typography variant="subtitle2" color="text.secondary" mb={0.5}>
                       Submitted On: {new Date(formDetails.createdAt).toLocaleString()}
                     </Typography>
@@ -139,14 +178,14 @@ const FormDetails = () => {
               </Box>
 
               <Divider />
-              {/* <Box p={3} gap={1} display="flex">
-                <Button color="primary" variant="contained" size="small" onClick={handleEditClick}>
+              <Box p={3} gap={1} display="flex">
+                {/*  <Button color="primary" variant="contained" size="small" onClick={handleEditClick}>
                   Edit
-                </Button>
+                </Button> */}
                 <Button color="error" variant="contained" size="small" onClick={handleDelete}>
                   Delete
                 </Button>
-              </Box> */}
+              </Box>
             </Box>
           </Box>
         </>

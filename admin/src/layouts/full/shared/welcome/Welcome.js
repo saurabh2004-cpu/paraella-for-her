@@ -37,8 +37,8 @@ const Welcome = () => {
           variant="filled"
           sx={{ width: '100%', color: 'white' }}
         >
-          <AlertTitle>Welcome To Para Ella - For Her</AlertTitle>
-          Easy to customize the Template!!!
+          <AlertTitle>Welcome To Admin Control Center</AlertTitle>
+          Monitor activity and manage platform resources efficiently.
         </Alert>
       </Snackbar>
     </React.Fragment>

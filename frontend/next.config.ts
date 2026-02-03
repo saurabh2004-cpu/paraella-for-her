@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
       },
     ],
-    domains: ["dpe58uykakj15.cloudfront.net"],
+    domains: ["dpe58uykakj15.cloudfront.net", "img.youtube.com"],
   },
 };
 

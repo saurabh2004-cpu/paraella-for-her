@@ -96,13 +96,13 @@ const Menuitems = [
     chipColor: 'secondary',
     href: '/apps/blogs',
   },
-  {
-    id: uniqueId(),
-    title: 'Recipe',
-    icon: IconChefHat,
-    chipColor: 'secondary',
-    href: '/apps/recipe',
-  },
+  // {
+  //   id: uniqueId(),
+  //   title: 'Recipe',
+  //   icon: IconChefHat,
+  //   chipColor: 'secondary',
+  //   href: '/apps/recipe',
+  // },
 ];
 
 export default Menuitems;

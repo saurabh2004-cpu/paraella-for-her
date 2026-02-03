@@ -46,7 +46,8 @@
       "loader": "default",
       "loaderFile": "",
       "domains": [
-        "dpe58uykakj15.cloudfront.net"
+        "dpe58uykakj15.cloudfront.net",
+        "img.youtube.com"
       ],
       "disableStaticImages": false,
       "minimumCacheTTL": 14400,

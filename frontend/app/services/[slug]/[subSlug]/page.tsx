@@ -22,7 +22,7 @@ export default function SubServicePage() {
   }>();
 
   useEffect(() => {
-    console.log(subSlug);
+    // console.log(subSlug);
 
     if (slug && subSlug) {
       fetchSubserviceDetails(subSlug);

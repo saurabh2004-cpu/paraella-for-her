@@ -2,10 +2,10 @@
   "/about/page": "app/about/page.js",
   "/blogs/[slug]/page": "app/blogs/[slug]/page.js",
   "/blogs/page": "app/blogs/page.js",
+  "/contact/page": "app/contact/page.js",
   "/mindcraft/page": "app/mindcraft/page.js",
-  "/nutrition/[slug]/page": "app/nutrition/[slug]/page.js",
-  "/nutrition/page": "app/nutrition/page.js",
   "/page": "app/page.js",
+  "/podcast/page": "app/podcast/page.js",
   "/services/[slug]/[subSlug]/page": "app/services/[slug]/[subSlug]/page.js",
   "/services/[slug]/page": "app/services/[slug]/page.js",
   "/services/page": "app/services/page.js"

@@ -20,6 +20,7 @@ import { IconPencil, IconTrash, IconDeviceFloppy, IconX } from '@tabler/icons-re
 import emailIcon from 'src/assets/images/breadcrumb/emailSv.png';
 import { MyContext } from '../../../context/MyContext';
 import { useNavigate } from 'react-router';
+import { getYoutubeEmbedUrl } from './GetEmbedUrl';
 
 const PodcastDetails = () => {
   const theme = useTheme();
@@ -81,7 +82,8 @@ const PodcastDetails = () => {
                   }}
                 >
                   <iframe
-                    src={podcastDetails.source}
+                    // src={podcastDetails.source}
+                    src={getYoutubeEmbedUrl(podcastDetails.source)}
                     title={podcastDetails.name}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen

@@ -187,7 +187,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const services = response.data.services;
         setServiceWithSubserviceList(services);
-        console.log("My Servicelist With Subservices:", services);
+        // console.log("My Servicelist With Subservices:", services);
       } else {
         toast.error(response.data.message);
       }
@@ -202,7 +202,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const services = response.data.services;
         setServiceList(services);
-        console.log("My Servicelist:", services);
+        // console.log("My Servicelist:", services);
       } else {
         toast.error(response.data.message);
       }
@@ -219,7 +219,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const service = response.data.service;
         setServiceDetails(service);
-        console.log("My Service Details:", service);
+        // console.log("My Service Details:", service);
       } else {
         toast.error(response.data.message);
       }
@@ -236,7 +236,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const service = response.data.service;
         setServiceDetails(service);
-        console.log("My Service Details:", service);
+        // console.log("My Service Details:", service);
       } else {
         toast.error(response.data.message);
       }
@@ -312,7 +312,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const podcast = response.data.podcast;
         setPodcastList(podcast);
-        console.log("My Podcastlist:", podcast);
+        // console.log("My Podcastlist:", podcast);
       }
     } catch (error: any) {
       toast.error(error.response?.data?.message || error.message);
@@ -326,7 +326,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const testimonial = response.data.testimonial;
         setTestimonialList(testimonial);
-        console.log("My Tstimoniallist:", testimonial);
+        // console.log("My Tstimoniallist:", testimonial);
       }
     } catch (error: any) {
       toast.error(error.response?.data?.message || error.message);
@@ -340,7 +340,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const blog = response.data.blogs;
         setBlogList(blog);
-        console.log("My Bloglist:", blog);
+        // console.log("My Bloglist:", blog);
       }
     } catch (error: any) {
       toast.error(error.response?.data?.message || error.message);
@@ -353,7 +353,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const blog = response.data.blog;
         setBlogDetails(blog);
-        console.log("My Blog Details:", blog);
+        // console.log("My Blog Details:", blog);
       } else {
         toast.error(response.data.message);
       }
@@ -383,7 +383,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const recipes = response.data.recipes;
         setRecipeList(recipes);
-        console.log("My Recipelist:", recipes);
+        // console.log("My Recipelist:", recipes);
       } else {
         toast.error(response.data.message);
       }
@@ -400,7 +400,7 @@ export const MyUserContextProvider = ({ children }: ProviderProps) => {
       if (response.data.success) {
         const recipe = response.data.recipe;
         setRecipeDetails(recipe);
-        console.log("My Recipe Details:", recipe);
+        // console.log("My Recipe Details:", recipe);
       } else {
         toast.error(response.data.message);
       }

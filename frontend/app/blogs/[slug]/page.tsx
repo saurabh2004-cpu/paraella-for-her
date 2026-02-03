@@ -14,7 +14,7 @@ export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
 
   useEffect(() => {
-    console.log(slug);
+    // console.log(slug);
     if (slug) {
       fetchBlogDetails(slug);
     }

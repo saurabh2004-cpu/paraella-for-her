@@ -28,7 +28,8 @@ import client from "../Images/client.png";
 import servicebgillustration from "../Images/service-illustraions.png";
 import servicewhyneedillustration from "../Images/service-whyneed.png";
 
-import mindcraftbg from "../Images/mindcraftbg.jpeg";
+// import mindcraftbg from "../Images/mindcraftbg.jpeg";
+import mindcraftbg from "../Images/mindcraftbg.jpg";
 import seminar from "../Images/seminar.png";
 
 import blogbg from "../Images/blogsbg.png";
@@ -108,7 +109,8 @@ export const useImages = () => {
     servicebgillustration: `${cloudfrontUrl}/frontend/service-illustraions.png`,
     servicewhyneedillustration: `${cloudfrontUrl}/frontend/service-whyneed.png`,
 
-    mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpeg`,
+    // mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpeg`,
+    mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpg`,
     seminar: `${cloudfrontUrl}/frontend/seminar.png`,
 
     blogbg: `${cloudfrontUrl}/frontend/blogsbg.png`,

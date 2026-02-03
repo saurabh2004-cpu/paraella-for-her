@@ -14,7 +14,7 @@ export default function ReceipeeDetailPage() {
   const { slug } = useParams<{ slug: string }>();
 
   useEffect(() => {
-    console.log(slug);
+    // console.log(slug);
     if (slug) {
       fetchRecipeDetails(slug);
     }

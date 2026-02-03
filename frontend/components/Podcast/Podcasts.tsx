@@ -1,9 +1,12 @@
 "use client";
 
-// import Image from "next/image";
-// import { Play } from "lucide-react";
-import { useContext, useEffect } from "react";
+import Image from "next/image";
+import { Play } from "lucide-react";
+import { useContext, useEffect, useState } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
+import GetYoutubeThumbnail from "../Ui/GetYoutubeThumbnail";
+import { Modal } from "../Ui/Modal";
+import VideoPlayer from "../Ui/VideoPlayer";
 // import { useImages } from "@/public/Assets/assets";
 
 export function Podcasts() {
@@ -12,11 +15,20 @@ export function Podcasts() {
 
   const { fetchPodcastList, podcastList } = context;
 
+  const [open, setOpen] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+
   // const images = useImages();
 
   useEffect(() => {
     fetchPodcastList();
   }, []);
+
+  const handleOpenVideo = (url: string) => {
+    setSelectedVideo(url);
+    setOpen(true);
+  };
+
   return (
     <section className="w-full py-8 bg-[#FDEFF3]">
       <div className="py-8 px-4 sm:px-6 lg:px-16 bg-white">
@@ -38,41 +50,41 @@ export function Podcasts() {
                 className="relative rounded-xl overflow-hidden group"
               >
                 <div className="relative w-full h-[200px]">
-                  {/* <Image
-                    src={podcast.image?}
-                    alt={podcast.title}
+                  <Image
+                    src={GetYoutubeThumbnail(podcast.source)}
+                    alt={podcast.name}
                     fill
                     className="object-cover"
-                  /> */}
-                  <iframe
-                    className="z-10"
-                    src={podcast.source}
-                    title={podcast.name}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      border: 0,
-                    }}
                   />
+
+                  <div className="absolute inset-0 bg-black/30" />
+                  {/* <div className="absolute top-3 left-3 bg-black/60 text-white text-xs px-3 py-1 rounded-full">
+                    {podcast.name}
+                  </div> */}
+                  <button
+                    onClick={() => handleOpenVideo(podcast.source)}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div className="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition cursor-pointer">
+                      <Play size={28} className="text-white" />
+                    </div>
+                  </button>
                 </div>
-                {/* <div className="absolute inset-0 bg-black/30" /> */}
-
-                {/* <div className="absolute top-3 left-3 bg-black/60 text-white text-xs px-3 py-1 rounded-full">
-                  {podcast.title}
-                </div> */}
-
-                {/* <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition">
-                    <Play size={20} className="text-white ml-0.5" />
-                  </div>
-                </div> */}
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      <Modal
+        isOpen={open}
+        onClose={() => {
+          setOpen(false);
+          setSelectedVideo(null);
+        }}
+      >
+        {selectedVideo && <VideoPlayer url={selectedVideo} />}
+      </Modal>
     </section>
   );
 }

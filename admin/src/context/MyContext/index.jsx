@@ -82,7 +82,7 @@ export const MyContextProvider = ({ children }) => {
         const services = response.data.services;
         setServiceList(services);
         setFilteredServiceList(services);
-        console.log('My Servicelist:', services);
+        // console.log('My Servicelist:', services);
         // Auto select first service
         if (services.length > 0) {
           selectService(services[0]);
@@ -100,7 +100,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/service/${serviceId}`);
       if (response.data.success) {
         setSelectedService(response.data.service);
-        console.log('My Service Details:', response.data.service);
+        // console.log('My Service Details:', response.data.service);
       } else {
         toast.error(response.data.message);
       }
@@ -139,7 +139,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/subservice/all`);
       if (response.data.success) {
         const subservices = response.data.subservices;
-        console.log('My Subservicelist:', subservices);
+        // console.log('My Subservicelist:', subservices);
         setSubServiceList(subservices);
         setFilteredSubServiceList(subservices);
         if (subservices.length > 0) {
@@ -158,7 +158,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/subservice/${subserviceId}`);
       if (response.data.success) {
         setSelectedSubService(response.data.subservice);
-        console.log('My Subservice Details:', response.data.subservice);
+        // console.log('My Subservice Details:', response.data.subservice);
       } else {
         toast.error(response.data.message);
       }
@@ -200,7 +200,7 @@ export const MyContextProvider = ({ children }) => {
       if (response.data.success) {
         const { services, subservices } = response.data;
         const allServices = [...services, ...subservices];
-        console.log('My Allservicelist:', allServices);
+        // console.log('My Allservicelist:', allServices);
         setAllServiceList(allServices);
         setFilteredAllServiceList(allServices);
 
@@ -302,7 +302,7 @@ export const MyContextProvider = ({ children }) => {
         const podcast = response.data.podcast;
         setPodcastList(podcast);
         setFilteredPodcastList(podcast);
-        console.log('My Podcastlist:', podcast);
+        // console.log('My Podcastlist:', podcast);
         // Auto select first podcast
         if (podcast.length > 0) {
           selectPodcast(podcast[0]);
@@ -320,7 +320,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/podcast/${podcastId}`);
       if (response.data.success) {
         setPodcastDetails(response.data.podcast);
-        console.log('My Podcast Details:', response.data.podcast);
+        // console.log('My Podcast Details:', response.data.podcast);
       } else {
         toast.error(response.data.message);
       }
@@ -362,7 +362,7 @@ export const MyContextProvider = ({ children }) => {
         const testimonial = response.data.testimonial;
         setTestimonialList(testimonial);
         setFilteredTestimonialList(testimonial);
-        console.log('My Testimonilalist:', testimonial);
+        // console.log('My Testimonilalist:', testimonial);
         // Auto select first podcast
         if (testimonial.length > 0) {
           selectTestimonial(testimonial[0]);
@@ -380,7 +380,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/testimonial/${testimonialId}`);
       if (response.data.success) {
         setTestimonialDetails(response.data.testimonial);
-        console.log('My Testimonial Details:', response.data.testimonial);
+        // console.log('My Testimonial Details:', response.data.testimonial);
       } else {
         toast.error(response.data.message);
       }
@@ -422,7 +422,7 @@ export const MyContextProvider = ({ children }) => {
         const form = response.data.forms;
         setFormList(form);
         setFilteredFormList(form);
-        console.log('My Formlist:', form);
+        // console.log('My Formlist:', form);
         // Auto select first podcast
         if (form.length > 0) {
           selectForm(form[0]);
@@ -440,7 +440,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/form/${formId}`);
       if (response.data.success) {
         setFormDetails(response.data.form);
-        console.log('My Form Details:', response.data.form);
+        // console.log('My Form Details:', response.data.form);
       } else {
         toast.error(response.data.message);
       }
@@ -482,7 +482,7 @@ export const MyContextProvider = ({ children }) => {
         const blogs = response.data.blogs;
         setBlogsList(blogs);
         setFilteredBlogsList(blogs);
-        console.log('My Blogslist:', blogs);
+        // console.log('My Blogslist:', blogs);
         if (blogs.length > 0) {
           selectBlogs(blogs[0]);
         }
@@ -499,7 +499,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/blog/${blogId}`);
       if (response.data.success) {
         setBlogsDetails(response.data.blog);
-        console.log('My Blog Details:', response.data.blog);
+        // console.log('My Blog Details:', response.data.blog);
       } else {
         toast.error(response.data.message);
       }
@@ -541,7 +541,7 @@ export const MyContextProvider = ({ children }) => {
         const recipe = response.data.recipes;
         setRecipeList(recipe);
         setFilteredRecipeList(recipe);
-        console.log('My Recipelist:', recipe);
+        // console.log('My Recipelist:', recipe);
         if (recipe.length > 0) {
           selectRecipe(recipe[0]);
         }
@@ -558,7 +558,7 @@ export const MyContextProvider = ({ children }) => {
       const response = await axios.get(`${backendUrl}/api/receipe/${recipeId}`);
       if (response.data.success) {
         setRecipeDetails(response.data.recipe);
-        console.log('My Recipe Details:', response.data.recipe);
+        // console.log('My Recipe Details:', response.data.recipe);
       } else {
         toast.error(response.data.message);
       }

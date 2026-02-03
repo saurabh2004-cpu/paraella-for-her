@@ -69,7 +69,7 @@ const Profile = () => {
               <Avatar src={ProfileImg} alt={ProfileImg} sx={{ width: 95, height: 95 }} />
               <Box>
                 <Typography variant="subtitle2" color="textPrimary" fontWeight={600}>
-                  Para Ella
+                  Para Ella - For Her
                 </Typography>
                 <Typography variant="subtitle2" color="textSecondary">
                   Admin
@@ -82,7 +82,7 @@ const Profile = () => {
                   gap={1}
                 >
                   <IconMail width={15} height={15} />
-                  info@paraellaforher.com
+                  care@paraellaforher.com
                 </Typography>
               </Box>
             </Stack>

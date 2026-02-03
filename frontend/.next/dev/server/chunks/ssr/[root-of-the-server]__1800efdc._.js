@@ -653,7 +653,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const services = response.data.services;
                 setServiceWithSubserviceList(services);
-                console.log("My Servicelist With Subservices:", services);
+            // console.log("My Servicelist With Subservices:", services);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -667,7 +667,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const services = response.data.services;
                 setServiceList(services);
-                console.log("My Servicelist:", services);
+            // console.log("My Servicelist:", services);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -681,7 +681,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const service = response.data.service;
                 setServiceDetails(service);
-                console.log("My Service Details:", service);
+            // console.log("My Service Details:", service);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -695,7 +695,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const service = response.data.service;
                 setServiceDetails(service);
-                console.log("My Service Details:", service);
+            // console.log("My Service Details:", service);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -764,7 +764,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const podcast = response.data.podcast;
                 setPodcastList(podcast);
-                console.log("My Podcastlist:", podcast);
+            // console.log("My Podcastlist:", podcast);
             }
         } catch (error) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
@@ -777,7 +777,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const testimonial = response.data.testimonial;
                 setTestimonialList(testimonial);
-                console.log("My Tstimoniallist:", testimonial);
+            // console.log("My Tstimoniallist:", testimonial);
             }
         } catch (error) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
@@ -790,7 +790,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const blog = response.data.blogs;
                 setBlogList(blog);
-                console.log("My Bloglist:", blog);
+            // console.log("My Bloglist:", blog);
             }
         } catch (error) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(error.response?.data?.message || error.message);
@@ -802,7 +802,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const blog = response.data.blog;
                 setBlogDetails(blog);
-                console.log("My Blog Details:", blog);
+            // console.log("My Blog Details:", blog);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -831,7 +831,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const recipes = response.data.recipes;
                 setRecipeList(recipes);
-                console.log("My Recipelist:", recipes);
+            // console.log("My Recipelist:", recipes);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -845,7 +845,7 @@ const MyUserContextProvider = ({ children })=>{
             if (response.data.success) {
                 const recipe = response.data.recipe;
                 setRecipeDetails(recipe);
-                console.log("My Recipe Details:", recipe);
+            // console.log("My Recipe Details:", recipe);
             } else {
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$toastify$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(response.data.message);
             }
@@ -957,7 +957,8 @@ const useImages = ()=>{
         client: `${cloudfrontUrl}/frontend/client.png`,
         servicebgillustration: `${cloudfrontUrl}/frontend/service-illustraions.png`,
         servicewhyneedillustration: `${cloudfrontUrl}/frontend/service-whyneed.png`,
-        mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpeg`,
+        // mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpeg`,
+        mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpg`,
         seminar: `${cloudfrontUrl}/frontend/seminar.png`,
         blogbg: `${cloudfrontUrl}/frontend/blogsbg.png`,
         doctor2: `${cloudfrontUrl}/frontend/blog-placeholder.png`,
