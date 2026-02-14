@@ -16,11 +16,12 @@ export default function Contact() {
         <div className="realtive flex justify-center items-start">
           <Image
             // src={images.doctor3}
-            src={images.renuka1}
+            // src="/Images/renuka1c.jpg"
+            src={images.renuka1c}
             alt="Doctor"
             width={400}
             height={600}
-            className="w-full h-auto max-h-[600px] rounded-xl"
+            className="w-full h-auto rounded-xl"
             priority
           />
         </div>

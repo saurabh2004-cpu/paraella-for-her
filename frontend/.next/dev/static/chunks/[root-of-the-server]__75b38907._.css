@@ -938,6 +938,14 @@
     z-index: 0;
   }
 
+  .z-2 {
+    z-index: 2;
+  }
+
+  .z-5 {
+    z-index: 5;
+  }
+
   .z-10 {
     z-index: 10;
   }
@@ -1184,6 +1192,10 @@
 
   .min-h-\[400px\] {
     min-height: 400px;
+  }
+
+  .min-h-\[500px\] {
+    min-height: 500px;
   }
 
   .min-h-\[600px\] {

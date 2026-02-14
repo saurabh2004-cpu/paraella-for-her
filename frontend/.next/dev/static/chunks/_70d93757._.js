@@ -903,6 +903,7 @@ const useImages = ()=>{
         gallery5: `${cloudfrontUrl}/frontend/gallery5.png`,
         doctor4: `${cloudfrontUrl}/frontend/about2.png`,
         renuka1: `${cloudfrontUrl}/frontend/renuka1.JPG`,
+        renuka1c: `${cloudfrontUrl}/frontend/renuka1c.jpg`,
         renuka2: `${cloudfrontUrl}/frontend/renuka2.JPG`,
         renuka3: `${cloudfrontUrl}/frontend/renuka3.png`,
         // servicebg: `${cloudfrontUrl}/frontend/servicebg.png`,
