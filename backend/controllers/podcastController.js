@@ -47,7 +47,7 @@ export const addPodcast = async (req, res) => {
 // Get all podcast
 export const getAllPodcast = async (req, res) => {
   try {
-    const podcast = await podcastModel.find();
+    const podcast = await podcastModel.find().sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,

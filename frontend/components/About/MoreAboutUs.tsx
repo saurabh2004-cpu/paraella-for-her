@@ -50,13 +50,13 @@ export const MoreAboutUs = () => {
           </ul>
         </div>
 
-        <div className="">
+        <div className="relative min-h-[400px] sm:min-h-[600px] rounded-2xl overflow-hidden">
           <Image
-            src={images.doctor4}
-            width={500}
-            height={500}
-            alt=""
-            className="w-full h-full rounded-2xl object-cover"
+            //  src="/Images/renuka2.JPG"
+            src={images.renuka2}
+            alt="Founder"
+            fill
+            className="w-full h-auto rounded-2xl object-cover"
           />
         </div>
       </div>

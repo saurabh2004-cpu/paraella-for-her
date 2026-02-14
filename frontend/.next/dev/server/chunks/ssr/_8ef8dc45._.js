@@ -588,7 +588,7 @@ function PageBanner({ title, description, image }) {
     const images = (0, __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$Assets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useImages"])();
     return(// <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24",
+        className: "relative w-full min-h-[70vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "absolute inset-0",
@@ -623,10 +623,10 @@ function PageBanner({ title, description, image }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "z-10 max-w-lg text-white space-y-4 md:ml-6",
+                className: "z-10 text-white space-y-4 md:ml-6 border",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                        className: "text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold",
+                        className: "max-w-4xl text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold",
                         children: title
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
@@ -634,7 +634,7 @@ function PageBanner({ title, description, image }) {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-sm sm:text-lg opacity-90 leading-relaxed",
+                        className: "max-w-lg text-sm sm:text-lg opacity-90 leading-relaxed",
                         children: description
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",

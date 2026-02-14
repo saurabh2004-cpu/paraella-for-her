@@ -236,11 +236,11 @@ const FounderIntro = ()=>{
                 className: "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-6 gap-x-12",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "",
+                        className: "relative min-h-[400px] sm:min-h-[600px] rounded-2xl overflow-hidden",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                            src: images.doctor3,
-                            width: 500,
-                            height: 500,
+                            // src="/Images/renuka1.JPG"
+                            src: images.renuka1,
+                            fill: true,
                             alt: "Founder",
                             className: "w-full h-auto rounded-2xl object-cover"
                         }, void 0, false, {
@@ -428,7 +428,7 @@ function Gallery() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "bg-pink-500 rounded-2xl px-6 pt-6 sm:px-8 sm:pt-8 flex flex-col justify-between text-white",
+                        className: "flex flex-col justify-between px-6 pt-6 sm:px-8 sm:pt-8 rounded-2xl bg-[#F8D9E3] text-white",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "space-y-6",
@@ -444,7 +444,7 @@ function Gallery() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                         href: "#",
                                         onClick: ()=>setOpenModal(true),
-                                        className: "w-fit bg-pink-700 hover:bg-pink-800 text-lg font-medium px-10 py-3 rounded-full transition-colors cursor-pointer",
+                                        className: "w-fit bg-pink-700 hover:bg-pink-800 text-base sm:text-lg font-medium px-4 sm:px-10 py-3 rounded-full transition-colors cursor-pointer whitespace-nowrap",
                                         children: "Contact Us"
                                     }, void 0, false, {
                                         fileName: "[project]/components/About/Gallery.tsx",
@@ -460,9 +460,10 @@ function Gallery() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex justify-center",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                    src: images.gallery5,
+                                    // src="/Images/renuka3.png"
+                                    src: images.renuka3,
                                     alt: "Doctor",
-                                    width: 250,
+                                    width: 260,
                                     height: 300,
                                     className: "object-contain",
                                     priority: true
@@ -493,12 +494,12 @@ function Gallery() {
                 onClose: ()=>setOpenModal(false),
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Ui$2f$Form$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Form"], {}, void 0, false, {
                     fileName: "[project]/components/About/Gallery.tsx",
-                    lineNumber: 57,
+                    lineNumber: 58,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/About/Gallery.tsx",
-                lineNumber: 56,
+                lineNumber: 57,
                 columnNumber: 7
             }, this)
         ]
@@ -524,12 +525,12 @@ function ImageBlock({ src }) {
             className: "object-cover"
         }, void 0, false, {
             fileName: "[project]/components/About/Gallery.tsx",
-            lineNumber: 66,
+            lineNumber: 67,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/About/Gallery.tsx",
-        lineNumber: 65,
+        lineNumber: 66,
         columnNumber: 5
     }, this);
 }
@@ -741,13 +742,13 @@ const MoreAboutUs = ()=>{
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "",
+                    className: "relative min-h-[400px] sm:min-h-[600px] rounded-2xl overflow-hidden",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                        src: images.doctor4,
-                        width: 500,
-                        height: 500,
-                        alt: "",
-                        className: "w-full h-full rounded-2xl object-cover"
+                        //  src="/Images/renuka2.JPG"
+                        src: images.renuka2,
+                        alt: "Founder",
+                        fill: true,
+                        className: "w-full h-auto rounded-2xl object-cover"
                     }, void 0, false, {
                         fileName: "[project]/components/About/MoreAboutUs.tsx",
                         lineNumber: 54,
@@ -1086,6 +1087,19 @@ var _s = __turbopack_context__.k.signature();
 function PageBanner({ title, description, image }) {
     _s();
     const images = (0, __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$Assets$2f$assets$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useImages"])();
+    // Split title if it contains ()
+    const formatTitle = (text)=>{
+        const match = text.match(/^(.*?)\s*(\(.*\))$/);
+        if (!match) return {
+            main: text,
+            sub: null
+        };
+        return {
+            main: match[1],
+            sub: match[2]
+        };
+    };
+    const { main, sub } = formatTitle(title);
     return(// <section className="relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24">
     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: "relative w-full min-h-[90vh] flex items-end justify-start py-28 px-6 sm:px-10 lg:px-24",
@@ -1100,57 +1114,76 @@ function PageBanner({ title, description, image }) {
                     priority: true
                 }, void 0, false, {
                     fileName: "[project]/components/Ui/PageBanner.tsx",
-                    lineNumber: 19,
+                    lineNumber: 32,
                     columnNumber: 9
                 }, this)
-            }, void 0, false, {
-                fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 18,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "hidden lg:block absolute top-0 left-0 right-0 h-24 bg-white/30 backdrop-blur-md z-20"
-            }, void 0, false, {
-                fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 29,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "absolute inset-0 bg-black/25"
             }, void 0, false, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
                 lineNumber: 31,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "z-10 max-w-lg text-white space-y-4 md:ml-6",
+                className: "hidden lg:block absolute top-0 left-0 right-0 h-24 bg-white/30 backdrop-blur-md z-20"
+            }, void 0, false, {
+                fileName: "[project]/components/Ui/PageBanner.tsx",
+                lineNumber: 42,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "absolute inset-0 bg-black/25"
+            }, void 0, false, {
+                fileName: "[project]/components/Ui/PageBanner.tsx",
+                lineNumber: 44,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "z-10 text-white space-y-4 lg:ml-6",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                        className: "text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold",
-                        children: title
-                    }, void 0, false, {
+                        className: "max-w-4xl text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold leading-tight",
+                        children: [
+                            main,
+                            sub && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+                                        fileName: "[project]/components/Ui/PageBanner.tsx",
+                                        lineNumber: 52,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal",
+                                        children: sub
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/Ui/PageBanner.tsx",
+                                        lineNumber: 53,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true)
+                        ]
+                    }, void 0, true, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 34,
+                        lineNumber: 47,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-sm sm:text-lg opacity-90 leading-relaxed",
+                        className: "max-w-lg text-sm sm:text-lg opacity-90 leading-relaxed",
                         children: description
                     }, void 0, false, {
                         fileName: "[project]/components/Ui/PageBanner.tsx",
-                        lineNumber: 37,
+                        lineNumber: 60,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/Ui/PageBanner.tsx",
-                lineNumber: 33,
+                lineNumber: 46,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Ui/PageBanner.tsx",
-        lineNumber: 17,
+        lineNumber: 30,
         columnNumber: 5
     }, this));
 }

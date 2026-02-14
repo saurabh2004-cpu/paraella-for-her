@@ -41,7 +41,7 @@ export const SubServiceIntro2 = ({
 
         <div className="relative h-[260px] rounded-xl overflow-hidden">
           <Image
-            src={images.servicewhyneedillustration}
+            src={images.servicecontactillustration}
             alt="Contact Paraella Clinic"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

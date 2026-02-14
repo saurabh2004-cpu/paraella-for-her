@@ -26,7 +26,7 @@ export function Gallery() {
         </div>
 
         {/* Right CTA Card */}
-        <div className="bg-pink-500 rounded-2xl px-6 pt-6 sm:px-8 sm:pt-8 flex flex-col justify-between text-white">
+        <div className="flex flex-col justify-between px-6 pt-6 sm:px-8 sm:pt-8 rounded-2xl bg-[#F8D9E3] text-white">
           <div className="space-y-6">
             <h3 className="text-xl sm:text-2xl font-semibold leading-snug">
               Claim Your Free Consultation Today
@@ -35,7 +35,7 @@ export function Gallery() {
             <Link
               href="#"
               onClick={() => setOpenModal(true)}
-              className="w-fit bg-pink-700 hover:bg-pink-800 text-lg font-medium px-10 py-3 rounded-full transition-colors cursor-pointer"
+              className="w-fit bg-pink-700 hover:bg-pink-800 text-base sm:text-lg font-medium px-4 sm:px-10 py-3 rounded-full transition-colors cursor-pointer whitespace-nowrap"
             >
               Contact Us
             </Link>
@@ -43,9 +43,10 @@ export function Gallery() {
 
           <div className="flex justify-center">
             <Image
-              src={images.gallery5}
+              // src="/Images/renuka3.png"
+              src={images.renuka3}
               alt="Doctor"
-              width={250}
+              width={260}
               height={300}
               className="object-contain"
               priority

@@ -61,13 +61,22 @@ export function OurStory() {
         </div>
       </div>
 
-      <div className="relative max-w-7xl mx-4 md:mx-6 lg:mx-auto min-h-[300px] lg:min-h-[500px] overflow-hidden">
-        <Image
+      <div className="relative max-w-7xl mx-4 md:mx-6 lg:mx-auto min-h-[300px] lg:min-h-[500px] rounded-2xl md:rounded-4xl overflow-hidden">
+        {/* <Image
           src={images.story}
           alt="Story Video"
           fill
           className="object-cover rounded-2xl md:rounded-4xl"
           priority
+        /> */}
+        <video
+          // src="/Videos/story.mp4"
+          src={images.story}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
         />
       </div>
     </section>

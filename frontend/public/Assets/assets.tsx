@@ -27,8 +27,8 @@ import cta1 from "../Images/ctabg.png";
 import client from "../Images/client.png";
 import servicebgillustration from "../Images/service-illustraions.png";
 import servicewhyneedillustration from "../Images/service-whyneed.png";
+import servicecontactillustration from "../Images/service-contact.jpeg";
 
-// import mindcraftbg from "../Images/mindcraftbg.jpeg";
 import mindcraftbg from "../Images/mindcraftbg.jpg";
 import seminar from "../Images/seminar.png";
 
@@ -65,6 +65,7 @@ import vegetables from "../Images/nutri-vegitables.png";
 
 import training from "../Images/training.png";
 
+import call from "../Images/call-icon.png";
 import whatsapp from "../Images/whatsapp-icon.png";
 
 import { useContext } from "react";
@@ -82,9 +83,11 @@ export const useImages = () => {
   return {
     logo: `${cloudfrontUrl}/frontend/logo.png`,
     logo1: `${cloudfrontUrl}/frontend/logo1.png`,
-    homebg: `${cloudfrontUrl}/frontend/homebg.png`,
+    // homebg: `${cloudfrontUrl}/frontend/homebg.png`,
+    homebg: `${cloudfrontUrl}/frontend/homebg2.png`,
     decor1: `${cloudfrontUrl}/frontend/ourstory1.png`,
-    story: `${cloudfrontUrl}/frontend/ourstory-vid.png`,
+    // story: `${cloudfrontUrl}/frontend/ourstory-vid.png`,
+    story: `${cloudfrontUrl}/frontend/story.mp4`,
     decor2: `${cloudfrontUrl}/frontend/blogpost11.png`,
     doctor3: `${cloudfrontUrl}/frontend/contact1.png`,
     leaf: `${cloudfrontUrl}/frontend/testi1.png`,
@@ -95,31 +98,39 @@ export const useImages = () => {
     bgplaceholder: `${cloudfrontUrl}/frontend/bg-placeholder.png`,
     headingbg: `${cloudfrontUrl}/frontend/subheadingbg.png`,
 
-    aboutbg: `${cloudfrontUrl}/frontend/aboutbg.png`,
+    // aboutbg: `${cloudfrontUrl}/frontend/aboutbg.png`,
+    aboutbg: `${cloudfrontUrl}/frontend/aboutbg2.png`,
     gallery1: `${cloudfrontUrl}/frontend/gallery1.jpeg`,
     gallery2: `${cloudfrontUrl}/frontend/gallery2.jpeg`,
     gallery3: `${cloudfrontUrl}/frontend/gallery3.jpeg`,
     gallery4: `${cloudfrontUrl}/frontend/gallery4.jpeg`,
     gallery5: `${cloudfrontUrl}/frontend/gallery5.png`,
     doctor4: `${cloudfrontUrl}/frontend/about2.png`,
+    renuka1: `${cloudfrontUrl}/frontend/renuka1.JPG`,
+    renuka2: `${cloudfrontUrl}/frontend/renuka2.JPG`,
+    renuka3: `${cloudfrontUrl}/frontend/renuka3.png`,
 
-    servicebg: `${cloudfrontUrl}/frontend/servicebg.png`,
+    // servicebg: `${cloudfrontUrl}/frontend/servicebg.png`,
+    servicebg: `${cloudfrontUrl}/frontend/servicebg0.png`,
     cta1: `${cloudfrontUrl}/frontend/ctabg.png`,
     client: `${cloudfrontUrl}/frontend/client.png`,
     servicebgillustration: `${cloudfrontUrl}/frontend/service-illustraions.png`,
     servicewhyneedillustration: `${cloudfrontUrl}/frontend/service-whyneed.png`,
+    servicecontactillustration: `${cloudfrontUrl}/frontend/service-contact.jpeg`,
 
-    // mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpeg`,
-    mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpg`,
+    // mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpg`,
+    mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg2.png`,
     seminar: `${cloudfrontUrl}/frontend/seminar.png`,
 
-    blogbg: `${cloudfrontUrl}/frontend/blogsbg.png`,
+    // blogbg: `${cloudfrontUrl}/frontend/blogsbg.png`,
+    blogbg: `${cloudfrontUrl}/frontend/blogsbg2.png`,
     doctor2: `${cloudfrontUrl}/frontend/blog-placeholder.png`,
 
     podcast1: `${cloudfrontUrl}/frontend/pod-vid1.png`,
     podcast2: `${cloudfrontUrl}/frontend/pod-vid2.png`,
 
-    contactbg: `${cloudfrontUrl}/frontend/contactbg.png`,
+    // contactbg: `${cloudfrontUrl}/frontend/contactbg.png`,
+    contactbg: `${cloudfrontUrl}/frontend/contactbg2.png`,
 
     nutritionintro: `${cloudfrontUrl}/frontend/nutri-intro.png`,
     nutritionintro2: `${cloudfrontUrl}/frontend/nutri-intro2.png`,
@@ -146,6 +157,7 @@ export const useImages = () => {
 
     training: `${cloudfrontUrl}/frontend/training.png`,
 
+    call: `${cloudfrontUrl}/frontend/call-icon.png`,
     whatsapp: `${cloudfrontUrl}/frontend/whatsapp-icon.png`,
   };
 };

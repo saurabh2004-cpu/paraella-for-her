@@ -1,22 +1,36 @@
 "use client";
 
+import { useContext, useEffect, useState } from "react";
 import Image from "next/image";
-// import { Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { SubHeader } from "../Ui/SubHeader";
-import { useImages } from "@/public/Assets/assets";
+import GetYoutubeThumbnail from "../Ui/GetYoutubeThumbnail";
+import { PodcastModal } from "../Ui/PodcastModal";
+import VideoPlayer from "../Ui/VideoPlayer";
+import { MyUserContext } from "@/context/MyUserContext";
 
 export function Hero() {
-  const images = useImages();
-  const sidePodcasts = [
-    {
-      id: 1,
-      image: images.podcast1,
-    },
-    {
-      id: 2,
-      image: images.podcast2,
-    },
-  ];
+  const context = useContext(MyUserContext);
+  if (!context) return null;
+
+  const { fetchPodcastList, podcastList } = context;
+
+  const [open, setOpen] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchPodcastList();
+  }, []);
+
+  const handleOpenVideo = (url: string) => {
+    setSelectedVideo(url);
+    setOpen(true);
+  };
+
+  const mainPodcast = podcastList[0];
+  const sidePodcast = podcastList.slice(1, 3);
+  const sidePodcast2 = podcastList.slice(3, 5);
+
   return (
     <section className="w-full py-16 px-4 sm:px-6 lg:px-16 bg-white mt-24">
       <div className="max-w-7xl mx-auto space-y-16">
@@ -37,55 +51,105 @@ export function Hero() {
 
         <div className="grid grid-cols-1 lg:grid-cols-4 items-center gap-10">
           <div className="space-y-10 lg:space-y-40">
-            {sidePodcasts.map((item) => (
+            {sidePodcast.map((podcast, index) => (
+              // <div
+              //   key={item.id}
+              //   className="relative w-full min-h-[200px] md:min-h-[300px] lg:min-h-[200px] rounded-2xl overflow-hidden"
+              // >
+              //   <Image
+              //     src={item.image}
+              //     alt="Podcast"
+              //     fill
+              //     className="object-cover"
+              //   />
+              // </div>
               <div
-                key={item.id}
-                className="relative w-full min-h-[200px] md:min-h-[300px] lg:min-h-[200px] rounded-2xl overflow-hidden"
+                key={index}
+                className="relative rounded-xl overflow-hidden group"
               >
-                <Image
-                  src={item.image}
-                  alt="Podcast"
-                  fill
-                  className="object-cover"
-                />
+                <div className="relative w-full min-h-[200px] md:min-h-[300px] lg:min-h-[200px] rounded-2xl">
+                  <Image
+                    src={GetYoutubeThumbnail(podcast.source)}
+                    alt={podcast.name}
+                    fill
+                    className="object-cover"
+                  />
+
+                  <div className="absolute inset-0 bg-black/30" />
+                  <button
+                    onClick={() => handleOpenVideo(podcast.source)}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div className="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition cursor-pointer">
+                      <Play size={28} className="text-white" />
+                    </div>
+                  </button>
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="col-span-1 lg:col-span-2 flex justify-cente">
-            <div className="relative w-full h-[420px] rounded-2xl overflow-hidden">
-              <Image
-                src={images.story}
-                alt="Main Podcast"
-                fill
-                className="object-cover"
-              />
-
-              {/* <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-105 transition">
-                  <Play className="text-white ml-1" size={28} />
-                </div>
-              </div> */}
-            </div>
-          </div>
-
-          <div className="space-y-10 lg:space-y-40">
-            {sidePodcasts.map((item) => (
-              <div
-                key={item.id}
-                className="relative w-full min-h-[200px] md:min-h-[300px] lg:min-h-[200px] rounded-2xl overflow-hidden"
-              >
+          {mainPodcast && (
+            <div className="col-span-1 lg:col-span-2 flex justify-cente">
+              <div className="relative w-full h-[420px] rounded-2xl overflow-hidden group">
                 <Image
-                  src={item.image}
-                  alt="Podcast"
+                  src={GetYoutubeThumbnail(mainPodcast.source)}
+                  alt={mainPodcast.name}
                   fill
                   className="object-cover"
                 />
+
+                <button
+                  onClick={() => handleOpenVideo(mainPodcast.source)}
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition cursor-pointer">
+                    <Play size={28} className="text-white" />
+                  </div>
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-10 lg:space-y-40">
+            {sidePodcast2.map((podcast, index) => (
+              <div
+                key={index}
+                className="relative rounded-xl overflow-hidden group"
+              >
+                <div className="relative w-full min-h-[200px] md:min-h-[300px] lg:min-h-[200px] rounded-2xl">
+                  <Image
+                    src={GetYoutubeThumbnail(podcast.source)}
+                    alt={podcast.name}
+                    fill
+                    className="object-cover"
+                  />
+
+                  <div className="absolute inset-0 bg-black/30" />
+                  <button
+                    onClick={() => handleOpenVideo(podcast.source)}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div className="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition cursor-pointer">
+                      <Play size={28} className="text-white" />
+                    </div>
+                  </button>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      <PodcastModal
+        isOpen={open}
+        onClose={() => {
+          setOpen(false);
+          setSelectedVideo(null);
+        }}
+      >
+        {selectedVideo && <VideoPlayer url={selectedVideo} />}
+      </PodcastModal>
     </section>
   );
 }

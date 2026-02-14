@@ -18,7 +18,8 @@ export default function VideoPlayer({ url }: VideoPlayerProps) {
   };
 
   return (
-    <div className="w-full aspect-video">
+    // <div className="w-full aspect-video">
+    <div className="lg:h-[80vh] aspect-video max-w-full mx-auto">
       <iframe
         src={getEmbedUrl(url)}
         title="YouTube video"

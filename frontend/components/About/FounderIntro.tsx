@@ -13,11 +13,11 @@ export const FounderIntro = () => {
   return (
     <section className="relative w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-6 gap-x-12">
-        <div className="">
+        <div className="relative min-h-[400px] sm:min-h-[600px] rounded-2xl overflow-hidden">
           <Image
-            src={images.doctor3}
-            width={500}
-            height={500}
+            // src="/Images/renuka1.JPG"
+            src={images.renuka1}
+            fill
             alt="Founder"
             className="w-full h-auto rounded-2xl object-cover"
           />

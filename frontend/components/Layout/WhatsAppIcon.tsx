@@ -32,13 +32,13 @@ export default function WhatsAppIcon() {
   return (
     <button
       onClick={sendMessage}
-      className="fixed bottom-6 right-6 bg-[#01C501] text-white p-2 rounded-full shadow-lg cursor-pointer hover:text-[#DAD8FF] transition-colors duration-300 z-50"
+      className="fixed bottom-6 right-8 bg-[#01C501] text-white p-3 rounded-full shadow-lg cursor-pointer hover:text-[#DAD8FF] transition-colors duration-300 z-50"
       aria-label="WhatsApp"
     >
       <Image
         src={images.whatsapp}
-        width={31.5}
-        height={31.5}
+        width={30}
+        height={30}
         alt="WhatsApp Icon"
         // className="w-8 h-8"
       />

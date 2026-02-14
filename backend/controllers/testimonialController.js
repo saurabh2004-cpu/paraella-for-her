@@ -113,7 +113,7 @@ export const createTestimonial = async (req, res) => {
 // Get all testimonial
 export const getAllTestimonial = async (req, res) => {
   try {
-    const testimonial = await testimonialModel.find();
+    const testimonial = await testimonialModel.find().sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,

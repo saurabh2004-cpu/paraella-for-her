@@ -933,9 +933,11 @@ const useImages = ()=>{
     return {
         logo: `${cloudfrontUrl}/frontend/logo.png`,
         logo1: `${cloudfrontUrl}/frontend/logo1.png`,
-        homebg: `${cloudfrontUrl}/frontend/homebg.png`,
+        // homebg: `${cloudfrontUrl}/frontend/homebg.png`,
+        homebg: `${cloudfrontUrl}/frontend/homebg2.png`,
         decor1: `${cloudfrontUrl}/frontend/ourstory1.png`,
-        story: `${cloudfrontUrl}/frontend/ourstory-vid.png`,
+        // story: `${cloudfrontUrl}/frontend/ourstory-vid.png`,
+        story: `${cloudfrontUrl}/frontend/story.mp4`,
         decor2: `${cloudfrontUrl}/frontend/blogpost11.png`,
         doctor3: `${cloudfrontUrl}/frontend/contact1.png`,
         leaf: `${cloudfrontUrl}/frontend/testi1.png`,
@@ -945,26 +947,34 @@ const useImages = ()=>{
         footerbg: `${cloudfrontUrl}/frontend/footerbg.png`,
         bgplaceholder: `${cloudfrontUrl}/frontend/bg-placeholder.png`,
         headingbg: `${cloudfrontUrl}/frontend/subheadingbg.png`,
-        aboutbg: `${cloudfrontUrl}/frontend/aboutbg.png`,
+        // aboutbg: `${cloudfrontUrl}/frontend/aboutbg.png`,
+        aboutbg: `${cloudfrontUrl}/frontend/aboutbg2.png`,
         gallery1: `${cloudfrontUrl}/frontend/gallery1.jpeg`,
         gallery2: `${cloudfrontUrl}/frontend/gallery2.jpeg`,
         gallery3: `${cloudfrontUrl}/frontend/gallery3.jpeg`,
         gallery4: `${cloudfrontUrl}/frontend/gallery4.jpeg`,
         gallery5: `${cloudfrontUrl}/frontend/gallery5.png`,
         doctor4: `${cloudfrontUrl}/frontend/about2.png`,
-        servicebg: `${cloudfrontUrl}/frontend/servicebg.png`,
+        renuka1: `${cloudfrontUrl}/frontend/renuka1.JPG`,
+        renuka2: `${cloudfrontUrl}/frontend/renuka2.JPG`,
+        renuka3: `${cloudfrontUrl}/frontend/renuka3.png`,
+        // servicebg: `${cloudfrontUrl}/frontend/servicebg.png`,
+        servicebg: `${cloudfrontUrl}/frontend/servicebg0.png`,
         cta1: `${cloudfrontUrl}/frontend/ctabg.png`,
         client: `${cloudfrontUrl}/frontend/client.png`,
         servicebgillustration: `${cloudfrontUrl}/frontend/service-illustraions.png`,
         servicewhyneedillustration: `${cloudfrontUrl}/frontend/service-whyneed.png`,
-        // mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpeg`,
-        mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpg`,
+        servicecontactillustration: `${cloudfrontUrl}/frontend/service-contact.jpeg`,
+        // mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg.jpg`,
+        mindcraftbg: `${cloudfrontUrl}/frontend/mindcraftbg2.png`,
         seminar: `${cloudfrontUrl}/frontend/seminar.png`,
-        blogbg: `${cloudfrontUrl}/frontend/blogsbg.png`,
+        // blogbg: `${cloudfrontUrl}/frontend/blogsbg.png`,
+        blogbg: `${cloudfrontUrl}/frontend/blogsbg2.png`,
         doctor2: `${cloudfrontUrl}/frontend/blog-placeholder.png`,
         podcast1: `${cloudfrontUrl}/frontend/pod-vid1.png`,
         podcast2: `${cloudfrontUrl}/frontend/pod-vid2.png`,
-        contactbg: `${cloudfrontUrl}/frontend/contactbg.png`,
+        // contactbg: `${cloudfrontUrl}/frontend/contactbg.png`,
+        contactbg: `${cloudfrontUrl}/frontend/contactbg2.png`,
         nutritionintro: `${cloudfrontUrl}/frontend/nutri-intro.png`,
         nutritionintro2: `${cloudfrontUrl}/frontend/nutri-intro2.png`,
         nutritionintro3: `${cloudfrontUrl}/frontend/nutri-intro3.png`,
@@ -988,6 +998,7 @@ const useImages = ()=>{
         doctor1: `${cloudfrontUrl}/frontend/nutri-her.png`,
         vegetables: `${cloudfrontUrl}/frontend/nutri-vegitables.png`,
         training: `${cloudfrontUrl}/frontend/training.png`,
+        call: `${cloudfrontUrl}/frontend/call-icon.png`,
         whatsapp: `${cloudfrontUrl}/frontend/whatsapp-icon.png`
     };
 };
@@ -1718,12 +1729,12 @@ function WhatsAppIcon() {
     if (!isVisible) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
         onClick: sendMessage,
-        className: "fixed bottom-6 right-6 bg-[#01C501] text-white p-2 rounded-full shadow-lg cursor-pointer hover:text-[#DAD8FF] transition-colors duration-300 z-50",
+        className: "fixed bottom-6 right-8 bg-[#01C501] text-white p-3 rounded-full shadow-lg cursor-pointer hover:text-[#DAD8FF] transition-colors duration-300 z-50",
         "aria-label": "WhatsApp",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
             src: images.whatsapp,
-            width: 31.5,
-            height: 31.5,
+            width: 30,
+            height: 30,
             alt: "WhatsApp Icon"
         }, void 0, false, {
             fileName: "[project]/components/Layout/WhatsAppIcon.tsx",
@@ -1746,14 +1757,19 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$phone$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Phone$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/phone.js [app-ssr] (ecmascript) <export default as Phone>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/image.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$Assets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/public/Assets/assets.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-ssr] (ecmascript)");
 "use client";
 ;
 ;
 ;
 ;
+;
+;
 function CallIcon() {
+    const images = (0, __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$Assets$2f$assets$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useImages"])();
     const [isVisible, setIsVisible] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const toggleVisibility = ()=>{
         setIsVisible(window.scrollY > 300);
@@ -1767,18 +1783,60 @@ function CallIcon() {
     if (!isVisible) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
         href: "tel:+7030242211",
-        className: "fixed bottom-20 right-6 bg-[#E8F5DB] hover:bg-[#d3edc8] text-gray-700 p-3 rounded-full shadow-lg cursor-pointer transition-colors duration-300 z-50",
         "aria-label": "Call",
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$phone$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Phone$3e$__["Phone"], {
-            size: 24
-        }, void 0, false, {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "fixed bottom-22 right-7 p-1 aspect-square z-50",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
+                    animate: {
+                        scale: [
+                            1,
+                            1.2,
+                            1
+                        ],
+                        opacity: [
+                            0.5,
+                            1,
+                            0.5
+                        ]
+                    },
+                    transition: {
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                    },
+                    className: "absolute inset-0 rounded-full bg-[#01C501]/25"
+                }, void 0, false, {
+                    fileName: "[project]/components/Layout/CallIcon.tsx",
+                    lineNumber: 30,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "relative p-3 bg-[#01C501] rounded-full shadow-lg cursor-pointer",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        src: images.call,
+                        width: 30,
+                        height: 30,
+                        alt: "Call Icon"
+                    }, void 0, false, {
+                        fileName: "[project]/components/Layout/CallIcon.tsx",
+                        lineNumber: 44,
+                        columnNumber: 11
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/components/Layout/CallIcon.tsx",
+                    lineNumber: 43,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
             fileName: "[project]/components/Layout/CallIcon.tsx",
-            lineNumber: 28,
+            lineNumber: 29,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Layout/CallIcon.tsx",
-        lineNumber: 23,
+        lineNumber: 28,
         columnNumber: 5
     }, this);
 }

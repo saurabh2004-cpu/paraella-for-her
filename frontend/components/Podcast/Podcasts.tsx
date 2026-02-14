@@ -1,13 +1,12 @@
 "use client";
 
+import { useContext, useEffect, useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
-import { MyUserContext } from "@/context/MyUserContext";
 import GetYoutubeThumbnail from "../Ui/GetYoutubeThumbnail";
-import { Modal } from "../Ui/Modal";
+import { PodcastModal } from "../Ui/PodcastModal";
 import VideoPlayer from "../Ui/VideoPlayer";
-// import { useImages } from "@/public/Assets/assets";
+import { MyUserContext } from "@/context/MyUserContext";
 
 export function Podcasts() {
   const context = useContext(MyUserContext);
@@ -17,8 +16,6 @@ export function Podcasts() {
 
   const [open, setOpen] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
-
-  // const images = useImages();
 
   useEffect(() => {
     fetchPodcastList();
@@ -35,7 +32,7 @@ export function Podcasts() {
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="flex items-center justify-between">
             <h3 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-900">
-              Listen to Our Podcasts
+              Listen to Our All Podcasts
             </h3>
             {/* 
             <button className="bg-[#E8F5DB] hover:bg-[#cfeac6] px-8 py-2 rounded-full text-gray-900 text-md font-medium transition-all whitespace-nowrap cursor-pointer">
@@ -49,7 +46,7 @@ export function Podcasts() {
                 key={index}
                 className="relative rounded-xl overflow-hidden group"
               >
-                <div className="relative w-full h-[200px]">
+                 <div className="relative w-full min-h-[200px] md:min-h-[300px] lg:min-h-[200px] rounded-2xl">
                   <Image
                     src={GetYoutubeThumbnail(podcast.source)}
                     alt={podcast.name}
@@ -76,7 +73,7 @@ export function Podcasts() {
         </div>
       </div>
 
-      <Modal
+      <PodcastModal
         isOpen={open}
         onClose={() => {
           setOpen(false);
@@ -84,7 +81,7 @@ export function Podcasts() {
         }}
       >
         {selectedVideo && <VideoPlayer url={selectedVideo} />}
-      </Modal>
+      </PodcastModal>
     </section>
   );
 }

@@ -51,7 +51,7 @@ export function Cta() {
               <Form />
             </Modal>
 
-            <div className="flex justify-center -space-x-6">
+            {/* <div className="flex justify-center -space-x-6">
               {[images.client, images.client, images.client, images.client].map(
                 (src, index) => (
                   <Image
@@ -64,7 +64,7 @@ export function Cta() {
                   />
                 ),
               )}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
