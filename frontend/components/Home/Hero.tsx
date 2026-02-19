@@ -3,16 +3,27 @@
 import Image from "next/image";
 import { LinkBtn } from "../Ui/LinkBtn";
 import { useImages } from "@/public/Assets/assets";
+import { useEffect, useState } from "react";
 
 export function Hero() {
   const images = useImages();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     // <section className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 pt-28">
     <>
       <section className="">
         {/* <div className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 mt-18 sm:mt-24"> */}
-        <div className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24">
+        <div
+          className={`relative w-full min-h-screen flex items-center justify-center px-6 sm:px-10 lg:px-24 ${isMobile ? "mt-19" : ""}`}
+        >
           <div className="absolute inset-0">
             <Image
               src={images.homebg}

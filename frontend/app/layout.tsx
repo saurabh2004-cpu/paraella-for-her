@@ -49,7 +49,21 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       > */}
       <head>
-        <link rel="icon" href="/Images/logo1.png" type="image/x-icon" />
+        {/* <link rel="icon" href="/Images/logo1.png" type="image/x-icon" /> */}
+        <link rel="icon" href="/Images/logo1.png" type="image/png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/Images/logo1.png" />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="/Images/logo1.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="16x16"
+          href="/Images/logo1.png"
+        />
       </head>
       <body className={`${poppins.variable} ${playfair.variable} antialiased`}>
         <MyUserContextProvider>
