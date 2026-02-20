@@ -8,6 +8,5 @@ const s3 = new S3Client({
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
   },
 });
-console.log("AWS KEY:", process.env.AWS_ACCESS_KEY_ID);
 
 export default s3;

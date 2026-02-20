@@ -29,16 +29,44 @@ app.use(express.urlencoded({ extended: true }));
 const allowedOrigins = process.env.CLIENT_URLS?.split(",").map((origin) =>
   origin.trim(),
 );
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       if (!origin) return callback(null, true);
+
+//       if (allowedOrigins.includes(origin)) {
+//         return callback(null, true);
+//       } else {
+//         return callback(new Error("Not allowed by CORS"));
+//       }
+//     },
+//     methods: ["GET", "POST", "PUT", "DELETE"],
+//     credentials: true,
+//   }),
+// );
 app.use(
   cors({
     origin: (origin, callback) => {
+      // Allow requests like Postman / mobile apps (no origin)
       if (!origin) return callback(null, true);
 
-      if (allowedOrigins.includes(origin)) {
+      console.log("Incoming Origin:", origin);
+
+      const isAllowed = allowedOrigins.some((allowed) => {
+        // Exact match
+        if (origin === allowed) return true;
+
+        // Handle domain match (ignore http/https)
+        const cleanAllowed = allowed.replace(/^https?:\/\//, "");
+        return origin.includes(cleanAllowed);
+      });
+
+      if (isAllowed) {
         return callback(null, true);
-      } else {
-        return callback(new Error("Not allowed by CORS"));
       }
+
+      console.log("Blocked by CORS:", origin);
+      return callback(new Error("Not allowed by CORS"));
     },
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
