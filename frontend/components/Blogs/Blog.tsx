@@ -17,7 +17,7 @@ export function Blog() {
   const images = useImages();
 
   return (
-    <section className="w-full py-8 px-0 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
+    <section id="blog-section" className="w-full py-8 px-0 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
       <div className="max-w-7xl mx-auto text-center px-4 lg:px-0 space-y-6 relative z-10">
         <SubHeader title="Our Blogs" />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-x-16">

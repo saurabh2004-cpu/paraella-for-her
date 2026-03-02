@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///D:/Development/Buzzlink/paraellaforherfrontend/frontend/app/training-academy/layout.tsx"],"sourcesContent":["import type { Metadata } from \"next\";\r\n\r\nexport const metadata: Metadata = {\r\n  title: \"Training Academy | Para Ella - Professional Programs\",\r\n  description:\r\n    \"Join Para Ella Training Academy for expert-led programs, workshops, and certifications in women’s health, wellness, and medical excellence.\",\r\n};\r\n\r\nexport default function TrainingLayout({\r\n  children,\r\n}: {\r\n  children: React.ReactNode;\r\n}) {\r\n  return <>{children}</>;\r\n}\r\n"],"names":[],"mappings":";;;;;;;;AAEO,MAAM,WAAqB;IAChC,OAAO;IACP,aACE;AACJ;AAEe,SAAS,eAAe,EACrC,QAAQ,EAGT;IACC,qBAAO;kBAAG;;AACZ"}}]
-}

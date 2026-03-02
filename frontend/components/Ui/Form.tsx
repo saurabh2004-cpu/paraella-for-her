@@ -1,7 +1,8 @@
 "use client";
 
 import { div } from "framer-motion/client";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -20,6 +21,7 @@ export function Form({
   const pathname = usePathname();
 
   const [loading, setLoading] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -66,6 +68,11 @@ export function Form({
       return;
     }
 
+    if (!acceptedTerms) {
+      toast.error("Please accept Terms & Conditions");
+      return;
+    }
+
     try {
       setLoading(true);
 
@@ -100,6 +107,7 @@ export function Form({
         message: "",
         pageUrl: "",
       });
+      setAcceptedTerms(false);
     } catch (error: any) {
       toast.error(error.message);
     } finally {
@@ -126,7 +134,7 @@ export function Form({
             id="firstName"
             value={formData.firstName}
             onChange={handleChange}
-            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none text-gray-900"
           />
         </div>
 
@@ -140,7 +148,7 @@ export function Form({
             required
             value={formData.lastName}
             onChange={handleChange}
-            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none text-gray-900"
           />
         </div>
       </div>
@@ -156,7 +164,7 @@ export function Form({
             required
             value={formData.email}
             onChange={handleChange}
-            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none text-gray-900"
           />
         </div>
 
@@ -169,7 +177,7 @@ export function Form({
             required
             value={formData.phone}
             onChange={handleChange}
-            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+            className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none text-gray-900"
           />
         </div>
       </div>
@@ -189,7 +197,7 @@ export function Form({
                 required
                 value={formData.specialization}
                 onChange={handleChange}
-                className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none text-gray-900"
               />
             </div>
 
@@ -202,7 +210,7 @@ export function Form({
                 required
                 value={formData.hospitalName}
                 onChange={handleChange}
-                className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none"
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 outline-none text-gray-900"
               />
             </div>
           </div>
@@ -220,7 +228,7 @@ export function Form({
                 required
                 value={formData.preferredCourse}
                 onChange={handleChange}
-                className="w-full mt-1 bg-white rounded-full px-4 py-2 pr-10 outline-none appearance-none"
+                className="w-full mt-1 bg-white rounded-full px-4 py-2 pr-10 outline-none appearance-none text-gray-900"
               >
                 <option value="">Select a course</option>
                 <option value="course1">Course 1</option>
@@ -244,8 +252,44 @@ export function Form({
           required
           value={formData.message}
           onChange={handleChange}
-          className="w-full mt-1 bg-white rounded-2xl px-4 py-3 h-28 outline-none resize-none"
+          className="w-full mt-1 bg-white rounded-2xl px-4 py-3 h-28 outline-none resize-none text-gray-900"
         />
+      </div>
+
+      <div className="flex items-start gap-3 cursor-pointer">
+        {/* Hidden Native Checkbox */}
+        <input
+          type="checkbox"
+          id="terms"
+          checked={acceptedTerms}
+          onChange={(e) => setAcceptedTerms(e.target.checked)}
+          className="hidden"
+        />
+
+        <label
+          htmlFor="terms"
+          className="flex items-start gap-3 cursor-pointer"
+        >
+          <div
+            className={`w-5 h-5 flex items-center justify-center rounded-md border-2 transition-all duration-200
+        ${acceptedTerms ? "bg-[#CA0958] border-[#CA0958]" : "border-gray-400"}`}
+          >
+            {acceptedTerms && (
+              <Check size={20} className="text-gray-100 font-medium" />
+            )}
+          </div>
+
+          {/* Text */}
+          <span className="text-sm sm:text-base text-gray-900">
+            I agree to the{" "}
+            <Link
+              href="/terms-and-conditions"
+              className="font-medium hover:text-[#CA0958] transition"
+            >
+              Terms & Conditions
+            </Link>
+          </span>
+        </label>
       </div>
 
       <button

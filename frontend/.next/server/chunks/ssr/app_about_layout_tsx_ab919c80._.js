@@ -1,3 +1,0 @@
-module.exports=[32829,a=>{"use strict";var b=a.i(7997);function c({children:a}){return(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",()=>c,"metadata",0,{title:"About Us | Para Ella - For Her",description:"Learn about Para Ella’s mission and expert gynecological care for women focused on holistic wellbeing and compassionate treatment."}])}];
-
-//# sourceMappingURL=app_about_layout_tsx_ab919c80._.js.map

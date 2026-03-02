@@ -11,7 +11,7 @@ export function Cta() {
   const images = useImages();
   const [openModal, setOpenModal] = useState(false);
   return (
-    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6]">
+    <section className="w-full py-12 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6]">
       <div className="relative max-w-7xl mx-auto rounded-3xl overflow-hidden">
         <Image
           src={images.cta1}

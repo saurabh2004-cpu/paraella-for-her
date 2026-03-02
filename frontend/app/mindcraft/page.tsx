@@ -6,9 +6,21 @@ import { MindIntro } from "@/components/Mindcraft/MindIntro";
 import { MindPara } from "@/components/Mindcraft/MindtPara";
 import { PageBanner } from "@/components/Ui/PageBanner";
 import { useImages } from "@/public/Assets/assets";
+import { useEffect } from "react";
 
 export default function MindCraft() {
   const images = useImages();
+
+  useEffect(() => {
+    const el = document.getElementById("mindcraft-section");
+    if (el) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth" });
+      }, 500);
+    }
+  }, []);
+  
   return (
     <>
       <PageBanner

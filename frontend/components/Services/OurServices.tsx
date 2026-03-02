@@ -21,7 +21,10 @@ export default function OurService() {
   const { serviceList } = context;
 
   return (
-    <section className="w-full py-8 pt-16 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
+    <section
+      id="services-section"
+      className="w-full py-8 pt-16 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden"
+    >
       <div className="max-w-6xl mx-auto space-y-16">
         <SubHeader title="Our Services" />
 
@@ -31,7 +34,7 @@ export default function OurService() {
               key={index}
               className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 rounded-2xl shadow-xl bg-white "
             >
-              <div className="relative">
+              <div className="relative min-h-40 sm:min-h-60">
                 {item.image?.url && (
                   <Image
                     src={item.image.url}

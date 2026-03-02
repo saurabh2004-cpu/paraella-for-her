@@ -9,7 +9,10 @@ export const MindIntro = () => {
   const images = useImages();
 
   return (
-    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white overflow-hidden">
+    <section
+      id="mindcraft-section"
+      className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-white overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto space-y-8">
         <SubHeader title="Mindcraft" />
 

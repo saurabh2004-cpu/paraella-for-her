@@ -1,5 +1,6 @@
 import logo from "../Images/logo.png";
 import logo1 from "../Images/logo1.png";
+import logo2 from "../Images/logo2.png";
 
 import homebg from "../Images/homebg.png";
 import decor1 from "../Images/ourstory1.png";
@@ -67,6 +68,10 @@ import training from "../Images/training.png";
 
 import call from "../Images/call-icon.png";
 import whatsapp from "../Images/whatsapp-icon.png";
+import facebook from "../Images/facebook.png";
+import instagram from "../Images/instagram.png";
+import linkedin from "../Images/linkedin.png";
+import youtube from "../Images/youtube.png";
 
 import { useContext } from "react";
 import { MyUserContext } from "@/context/MyUserContext";
@@ -83,6 +88,7 @@ export const useImages = () => {
   return {
     logo: `${cloudfrontUrl}/frontend/logo.png`,
     logo1: `${cloudfrontUrl}/frontend/logo1.png`,
+    logo2,
     // homebg: `${cloudfrontUrl}/frontend/homebg.png`,
     homebg: `${cloudfrontUrl}/frontend/homebg2.png`,
     decor1: `${cloudfrontUrl}/frontend/ourstory1.png`,
@@ -160,5 +166,9 @@ export const useImages = () => {
 
     call: `${cloudfrontUrl}/frontend/call-icon.png`,
     whatsapp: `${cloudfrontUrl}/frontend/whatsapp-icon.png`,
+    facebook,
+    instagram,
+    linkedin,
+    youtube,
   };
 };

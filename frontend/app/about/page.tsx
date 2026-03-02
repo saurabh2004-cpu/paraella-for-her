@@ -9,9 +9,28 @@ import { Stats } from "@/components/About/Stats";
 import { Faqs } from "@/components/Ui/Faqs";
 import { PageBanner } from "@/components/Ui/PageBanner";
 import { useImages } from "@/public/Assets/assets";
+import { useEffect } from "react";
 
 export default function About() {
   const images = useImages();
+
+  // useEffect(() => {
+  //   document.getElementById("about-us")?.scrollIntoView({ behavior: "smooth" });
+  // }, []);
+  useEffect(() => {
+    const el = document.getElementById("about-section");
+
+    if (el) {
+      // Step 1: go to top instantly
+      window.scrollTo({ top: 0, behavior: "auto" });
+
+      // Step 2: then scroll to section
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth" });
+      }, 500);
+    }
+  }, []);
+
   return (
     <>
       <PageBanner

@@ -5,7 +5,10 @@ import { SubHeader } from "../Ui/SubHeader";
 
 export function ContactDetails() {
   return (
-    <section className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden">
+    <section
+      id="contact-section"
+      className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FDEFF3] overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto space-y-8">
         <SubHeader title="Contact Us" />
 

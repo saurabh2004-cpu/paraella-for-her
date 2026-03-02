@@ -9,6 +9,7 @@ import { PageBanner } from "@/components/Ui/PageBanner";
 import { MyUserContext } from "@/context/MyUserContext";
 import { ServiceFaqs } from "@/components/Ui/ServiceFaqs";
 import { Faqs } from "@/components/Ui/Faqs";
+import BackBtn from "@/components/Services/BackBtn";
 
 export default function SubServicePage() {
   const context = useContext(MyUserContext);
@@ -28,6 +29,16 @@ export default function SubServicePage() {
       fetchSubserviceDetails(subSlug);
     }
   }, [slug, subSlug]);
+
+  useEffect(() => {
+    const el = document.getElementById("service-section");
+    if (el) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth" });
+      }, 500);
+    }
+  }, []);
 
   if (!serviceDetails) {
     return <p className="text-center py-10">Service not found</p>;
@@ -79,6 +90,8 @@ export default function SubServicePage() {
       ) : (
         <ServiceFaqs list={serviceFaqs} />
       )}
+
+      <BackBtn />
     </>
   );
 }
