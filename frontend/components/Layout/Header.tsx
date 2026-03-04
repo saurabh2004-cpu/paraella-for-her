@@ -107,7 +107,7 @@ export function Header() {
         {/* DESKTOP NAV */}
         <div className="hidden lg:flex items-center gap-8 text-[17px] font-normal">
           {navLinks.map((item) => {
-            // ✅ SERVICES
+            // SERVICES
             if (item.name === "Services") {
               return (
                 <div
@@ -176,16 +176,21 @@ export function Header() {
                                   setActiveDropdown(null);
                                   setActiveSubDropdown(null);
                                 }}
-                                className="absolute top-0 left-full ml-0 bg-white border border-gray-200 rounded-xl shadow-xl min-w-[240px] h-64 overflow-y-auto py-0 scrollbar-hide"
+                                // className="absolute top-0 left-full ml-0 bg-white border border-gray-200 rounded-xl shadow-xl min-w-[240px] h-64 overflow-y-auto py-0 scrollbar-hide"
+                                className="absolute top-0 left-full ml-0 bg-white border border-gray-200 rounded-xl shadow-xl min-w-[240px] py-0"
                               >
                                 {service.subservices.map(
                                   (sub: any, subIndex: number) => (
                                     <Link
                                       key={sub._id}
                                       href={`/services/${service.slug}/${sub.slug}`}
-                                      className={`block px-4 py-2 hover:bg-gray-100 border-b border-gray-200  ${subIndex === 0 ? "rounded-t-xl" : ""}  ${subIndex === service.length - 1 ? "rounded-b-xl border-b-0" : ""}`}
+                                      // className={`block px-4 py-2 hover:bg-gray-100 border-b border-gray-200  ${subIndex === 0 ? "rounded-t-xl" : ""}  ${subIndex === service.length - 1 ? "rounded-b-xl border-b-0" : ""}`}
+                                      className={`block text-xs px-4 py-2 hover:bg-gray-100 border-b border-gray-200  ${subIndex === 0 ? "rounded-t-xl" : ""}  ${subIndex === service.length - 1 ? "rounded-b-xl border-b-0" : ""}`}
                                     >
-                                      {sub.name}
+                                      {/* {sub.name} */}
+                                      {sub.name
+                                        .replace(/\s*\(.*?\)\s*/g, "")
+                                        .trim()}
                                     </Link>
                                   ),
                                 )}
@@ -199,7 +204,7 @@ export function Header() {
               );
             }
 
-            // ✅ NORMAL LINKS
+            // NORMAL LINKS
             return (
               <Link key={item.name} href={item.href}>
                 {item.name}

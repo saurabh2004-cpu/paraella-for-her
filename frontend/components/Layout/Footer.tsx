@@ -94,61 +94,10 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="text-center sm:text-left">
+          <div className="col-span-1 sm:col-span-2 text-center sm:text-left">
             <h3 className="font-semibold text-gray-900 mb-4">
               Important Links
             </h3>
-            <nav className="flex flex-col gap-3">
-              <a href="/" className="text-pink-600 hover:text-pink-700">
-                Home
-              </a>
-              <a href="/about" className="text-pink-600 hover:text-pink-700">
-                About
-              </a>
-              <a href="/services" className="text-pink-600 hover:text-pink-700">
-                Services
-              </a>
-              {/* <a
-                href="/nutrition"
-                className="text-pink-600 hover:text-pink-700"
-              >
-                Nutrition
-              </a> */}
-              <a href="/contact" className="text-pink-600 hover:text-pink-700">
-                Contact
-              </a>
-            </nav>
-          </div>
-
-          <div className="text-center sm:text-left">
-            <h3 className="font-semibold text-gray-900 mb-4">Browse Links</h3>
-            <nav className="flex flex-col gap-3">
-              <a
-                href="/mindcraft"
-                className="text-pink-600 hover:text-pink-700"
-              >
-                Mindcraft
-              </a>
-              {/* <a
-                href="/training-academy"
-                className="text-pink-600 hover:text-pink-700"
-              >
-                Academy
-              </a> */}
-              <a href="/blogs" className="text-pink-600 hover:text-pink-700">
-                Blog
-              </a>
-              <a href="/podcast" className="text-pink-600 hover:text-pink-700">
-                Podcast
-              </a>
-              <a href="/contact" className="text-pink-600 hover:text-pink-700">
-                Appointment
-              </a>
-            </nav>
-          </div>
-
-          <div className="col-span-1 sm:col-span-2 text-center sm:text-left">
-            <h3 className="font-semibold text-gray-900 mb-4">Other Links</h3>
             <nav className="flex flex-col gap-3">
               <a
                 href="/privacy-policy"
@@ -191,6 +140,57 @@ export default function Footer() {
                 className="text-gray-700 hover:text-[#CA0958] transition-colors"
               >
                 Cookies Policy
+              </a>
+            </nav>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Browse Links</h3>
+            <nav className="flex flex-col gap-3">
+              <a
+                href="/mindcraft"
+                className="text-pink-600 hover:text-pink-700"
+              >
+                Mindcraft
+              </a>
+              {/* <a
+                href="/training-academy"
+                className="text-pink-600 hover:text-pink-700"
+              >
+                Academy
+              </a> */}
+              <a href="/blogs" className="text-pink-600 hover:text-pink-700">
+                Blog
+              </a>
+              <a href="/podcast" className="text-pink-600 hover:text-pink-700">
+                Podcast
+              </a>
+              <a href="/contact" className="text-pink-600 hover:text-pink-700">
+                Appointment
+              </a>
+            </nav>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h3 className="font-semibold text-gray-900 mb-4">Other Links</h3>
+            <nav className="flex flex-col gap-3">
+              <a href="/" className="text-pink-600 hover:text-pink-700">
+                Home
+              </a>
+              <a href="/about" className="text-pink-600 hover:text-pink-700">
+                About
+              </a>
+              <a href="/services" className="text-pink-600 hover:text-pink-700">
+                Services
+              </a>
+              {/* <a
+                href="/nutrition"
+                className="text-pink-600 hover:text-pink-700"
+              >
+                Nutrition
+              </a> */}
+              <a href="/contact" className="text-pink-600 hover:text-pink-700">
+                Contact
               </a>
             </nav>
           </div>
