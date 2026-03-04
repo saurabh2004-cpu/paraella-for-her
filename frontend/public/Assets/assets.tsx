@@ -88,7 +88,7 @@ export const useImages = () => {
   return {
     logo: `${cloudfrontUrl}/frontend/logo.png`,
     logo1: `${cloudfrontUrl}/frontend/logo1.png`,
-    logo2,
+    logo2: `${cloudfrontUrl}/frontend/logo2.png`,
     // homebg: `${cloudfrontUrl}/frontend/homebg.png`,
     homebg: `${cloudfrontUrl}/frontend/homebg2.png`,
     decor1: `${cloudfrontUrl}/frontend/ourstory1.png`,
@@ -166,9 +166,9 @@ export const useImages = () => {
 
     call: `${cloudfrontUrl}/frontend/call-icon.png`,
     whatsapp: `${cloudfrontUrl}/frontend/whatsapp-icon.png`,
-    facebook,
-    instagram,
-    linkedin,
-    youtube,
+    facebook: `${cloudfrontUrl}/frontend/facebook.png`,
+    instagram: `${cloudfrontUrl}/frontend/instagram.png`,
+    linkedin: `${cloudfrontUrl}/frontend/linkedin.png`,
+    youtube: `${cloudfrontUrl}/frontend/youtube.png`,
   };
 };
