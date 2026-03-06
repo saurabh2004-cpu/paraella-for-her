@@ -64,8 +64,8 @@ const serviceSchema = new mongoose.Schema(
       type: [faqsSchema],
       default: [],
       validate: {
-        validator: (arr) => arr.length <= 4,
-        message: "Max 4 faqs allowed",
+        validator: (arr) => arr.length <= 10,
+        message: "Max 10 faqs allowed",
       },
     },
 

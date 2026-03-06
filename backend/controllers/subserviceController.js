@@ -285,7 +285,7 @@ export const createSubservice = async (req, res) => {
 
       if (!Array.isArray(parsedFaqs)) throw new Error("FAQs must be an array");
 
-      if (parsedFaqs.length > 4) throw new Error("Maximum 4 FAQs allowed");
+      if (parsedFaqs.length > 10) throw new Error("Maximum 10 FAQs allowed");
 
       const set = new Set();
 

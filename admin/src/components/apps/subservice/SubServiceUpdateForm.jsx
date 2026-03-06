@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Grid, Button, Avatar, Stack, Checkbox, FormControlLabel } from '@mui/material';
+import { Grid, Button, Avatar, IconButton, Stack, Checkbox, FormControlLabel } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import CustomFormLabel from '../../forms/theme-elements/CustomFormLabel';
@@ -62,10 +63,12 @@ const SubServiceUpdateForm = () => {
     updated[index] = value;
     setValues((p) => ({ ...p, overview: updated }));
   };
+
   const addOverview = () => {
     if (values.overview.length >= 4) return;
     setValues((p) => ({ ...p, overview: [...p.overview, ''] }));
   };
+
   const removeOverview = (index) => {
     setValues((p) => ({
       ...p,
@@ -79,10 +82,12 @@ const SubServiceUpdateForm = () => {
     updated[index][field] = value;
     setFaqs(updated);
   };
+
   const addFaq = () => {
     if (faqs.length >= 10) return;
     setFaqs((p) => [...p, { question: '', answer: '' }]);
   };
+
   const removeFaq = (index) => {
     const item = faqs[index];
     if (item?._id) setDeletedFaqIds((p) => [...p, item._id]);
@@ -257,13 +262,18 @@ const SubServiceUpdateForm = () => {
         </Grid>
         <Grid size={{ xs: 12, sm: 9 }}>
           <Stack spacing={2}>
-            {values.overview.map((item, i) => (
-              <Stack key={i} direction="row" spacing={1}>
+            {values.overview.map((item, index) => (
+              <Stack direction="row" spacing={1} key={index}>
                 <CustomTextField
                   fullWidth
                   value={item}
-                  onChange={(e) => handleOverviewChange(i, e.target.value)}
+                  onChange={(e) => handleOverviewChange(index, e.target.value)}
                 />
+                {values.overview.length > 1 && (
+                  <IconButton color="error" onClick={() => removeOverview(index)}>
+                    <DeleteIcon />
+                  </IconButton>
+                )}
               </Stack>
             ))}
             {values.overview.length < 4 && (
@@ -325,21 +335,24 @@ const SubServiceUpdateForm = () => {
         </Grid>
         <Grid size={{ xs: 12, sm: 9 }}>
           <Stack spacing={2}>
-            {faqs.map((item, i) => (
-              <Stack spacing={1} key={i}>
+            {faqs.map((item, index) => (
+              <Stack spacing={1} key={index}>
                 <CustomTextField
                   fullWidth
                   value={item.question}
-                  placeholder={`Question ${i + 1}`}
-                  onChange={(e) => handleFaqChange(i, 'question', e.target.value)}
+                  placeholder={`Question ${index + 1}`}
+                  onChange={(e) => handleFaqChange(index, 'question', e.target.value)}
                 />
                 <CustomTextField
                   fullWidth
                   multiline
                   value={item.answer}
                   placeholder="Answer"
-                  onChange={(e) => handleFaqChange(i, 'answer', e.target.value)}
+                  onChange={(e) => handleFaqChange(index, 'answer', e.target.value)}
                 />
+                <IconButton color="error" onClick={() => removeFaq(index)}>
+                  <DeleteIcon />
+                </IconButton>
               </Stack>
             ))}
             {faqs.length < 10 && (

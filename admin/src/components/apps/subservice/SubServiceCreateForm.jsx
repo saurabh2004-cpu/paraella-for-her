@@ -337,7 +337,6 @@ const SubServiceCreateForm = () => {
         <Grid size={{ xs: 12, sm: 3 }}>
           <CustomFormLabel>FAQs</CustomFormLabel>
         </Grid>
-
         <Grid size={{ xs: 12, sm: 9 }}>
           <Stack spacing={2}>
             {faqs.map((item, index) => (

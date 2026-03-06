@@ -51,7 +51,7 @@ const ServiceCreateForm = () => {
   };
 
   const addFaq = () => {
-    if (faqs.length >= 4) return;
+    if (faqs.length >= 10) return;
     setFaqs((p) => [...p, { question: '', answer: '' }]);
   };
 
@@ -103,8 +103,8 @@ const ServiceCreateForm = () => {
       return;
     }
 
-    if (faqArray.length > 4) {
-      toast.error('Maximum 4 FAQs allowed');
+    if (faqArray.length > 10) {
+      toast.error('Maximum 10 FAQs allowed');
       return;
     }
 
@@ -282,7 +282,7 @@ const ServiceCreateForm = () => {
                 )}
               </Stack>
             ))}
-            {faqs.length < 4 && <Button onClick={addFaq}>+ Add FAQ</Button>}
+            {faqs.length < 10 && <Button onClick={addFaq}>+ Add FAQ</Button>}
           </Stack>
         </Grid>
 

@@ -539,7 +539,7 @@ const ServiceUpdateForm = () => {
   };
 
   const addFaq = () => {
-    if (faqs.length >= 4) return;
+    if (faqs.length >= 10) return;
     setFaqs((p) => [...p, { question: '', answer: '' }]);
   };
 
@@ -595,8 +595,8 @@ const ServiceUpdateForm = () => {
       return;
     }
 
-    if (faqArray.length > 4) {
-      toast.error('Maximum 4 FAQs allowed');
+    if (faqArray.length > 10) {
+      toast.error('Maximum 10 FAQs allowed');
       return;
     }
 
@@ -797,7 +797,7 @@ const ServiceUpdateForm = () => {
                 </IconButton>
               </Stack>
             ))}
-            {faqs.length < 4 && (
+            {faqs.length < 10 && (
               <Button variant="outlined" onClick={addFaq}>
                 + Add FAQ
               </Button>
