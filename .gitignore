@@ -47,3 +47,6 @@ next-env.d.ts
 # videos (large files)
 /frontend/public/Videos/
 *.mp4
+
+# vps credentials
+vps_credentials.txt
