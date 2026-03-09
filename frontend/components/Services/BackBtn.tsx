@@ -42,7 +42,7 @@ export default function BackBtn() {
   return (
     <button
       onClick={handleBack}
-      className="fixed bottom-40 right-8 bg-[#01C501] text-white p-3 rounded-full shadow-lg cursor-pointer hover:text-[#DAD8FF] transition-colors duration-300 z-50"
+      className="fixed bottom-60 right-4 bg-[#01C501] text-white p-3 rounded-full shadow-lg cursor-pointer hover:text-[#DAD8FF] transition-colors duration-300 z-50"
       aria-label="Back"
     >
       <ArrowLeft size={32} />

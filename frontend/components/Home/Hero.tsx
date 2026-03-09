@@ -30,7 +30,7 @@ export function Hero() {
               alt="Background"
               fill
               priority
-              className="object-cover object-top"
+              className="object-cover object-center"
             />
           </div>
 

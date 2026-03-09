@@ -58,6 +58,13 @@ export default function RootLayout({
           {children}
           <CallIcon />
           <WhatsAppIcon />
+          <script
+            id="messenger-widget-b"
+            src="https://cdn.botpenguin.com/website-bot.js"
+            defer
+          >
+            69ae89ba50dbfb04e378b5e8,69ae8994c24147937d316a62
+          </script>
           <Footer />
         </MyUserContextProvider>
       </body>

@@ -26,7 +26,7 @@ export default function CallIcon() {
 
   return (
     <Link href="tel:+7030242211" aria-label="Call">
-      <div className="fixed bottom-22 right-7 p-1 aspect-square z-50">
+      <div className="fixed bottom-40 right-3 p-1 aspect-square z-50">
         <motion.div
           animate={{
             scale: [1, 1.2, 1],
