@@ -10,6 +10,8 @@ import { MyUserContext } from "@/context/MyUserContext";
 import { ServiceFaqs } from "@/components/Ui/ServiceFaqs";
 import { Faqs } from "@/components/Ui/Faqs";
 import BackBtn from "@/components/Services/BackBtn";
+import { ServiceFormSection } from "@/components/Services/ServiceFormSection";
+
 
 export default function SubServicePage() {
   const context = useContext(MyUserContext);
@@ -90,6 +92,8 @@ export default function SubServicePage() {
       ) : (
         <ServiceFaqs list={serviceFaqs} />
       )}
+
+      <ServiceFormSection />
 
       <BackBtn />
     </>

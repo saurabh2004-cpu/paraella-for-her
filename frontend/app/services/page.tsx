@@ -8,6 +8,8 @@ import OurService from "@/components/Services/OurServices";
 import { ServiceBanner } from "@/components/Ui/ServiceBanner";
 import { useImages } from "@/public/Assets/assets";
 import { FounderIntro } from "@/components/About/FounderIntro";
+// import { ServiceFormSection } from "@/components/Services/ServiceFormSection";
+
 
 export default function Services() {
   const images = useImages();
@@ -33,6 +35,7 @@ export default function Services() {
       <HowItWorks />
       <Cta />
       <FounderIntro />
+      {/* <ServiceFormSection /> */}
       <Faqs />
     </>
   );

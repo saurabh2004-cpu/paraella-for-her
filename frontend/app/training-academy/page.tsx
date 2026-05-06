@@ -7,6 +7,7 @@ import { Register } from "@/components/TrainingAcademy/Register";
 import { UpComing } from "@/components/TrainingAcademy/UpComing";
 import { PageBanner } from "@/components/Ui/PageBanner";
 import { Testimonial } from "@/components/Ui/Testimonial";
+
 // import { useImages } from "@/public/Assets/assets";
 
 export default function TrainingAcademy() {

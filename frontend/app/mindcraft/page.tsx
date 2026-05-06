@@ -7,6 +7,7 @@ import { MindPara } from "@/components/Mindcraft/MindtPara";
 import { PageBanner } from "@/components/Ui/PageBanner";
 import { useImages } from "@/public/Assets/assets";
 import { useEffect } from "react";
+import { ServiceFormSection } from "@/components/Services/ServiceFormSection";
 
 export default function MindCraft() {
   const images = useImages();
@@ -20,7 +21,7 @@ export default function MindCraft() {
       }, 500);
     }
   }, []);
-  
+
   return (
     <>
       <PageBanner
@@ -31,6 +32,7 @@ export default function MindCraft() {
       <MindIntro />
       <MindPara />
       <Join />
+      <ServiceFormSection />
       <Faqs />
     </>
   );

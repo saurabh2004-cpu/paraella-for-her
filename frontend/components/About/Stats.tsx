@@ -44,8 +44,9 @@ function Counter({
 export function Stats() {
   const stats = [
     { value: 15, suffix: "+", label: "Years Experience" },
-    { value: 90, suffix: "%", label: "Happy Patient" },
+    { value: 95, suffix: "%", label: "Patient Satisfaction" },
     { value: 4.5, suffix: "+", label: "Google Reviews" },
+    { value: 5000, suffix: "+", label: "Happy Patient " },
   ];
 
   const ref = useRef<HTMLDivElement | null>(null);
@@ -74,15 +75,14 @@ export function Stats() {
       className="w-full py-8 px-4 sm:px-6 lg:px-16 bg-[#FFF2F6] overflow-hidden"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-0 text-center">
           {stats.map((item, index) => (
             <div
               key={index}
-              className={`py-4 space-y-6 border-gray-400 ${
-                index === 2
-                  ? " border-r-0"
-                  : "border-b-1 border-r-0 sm:border-b-0 sm:border-r-1"
-              }`}
+              className={`py-4 space-y-6 border-gray-400 ${index === 3
+                ? " border-r-0"
+                : "border-b-1 border-r-0 sm:border-b-0 sm:border-r-1"
+                }`}
             >
               <h3 className="font-serif font-medium text-gray-900 text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                 <Counter
