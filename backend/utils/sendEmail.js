@@ -45,6 +45,14 @@ export const sendAdminEmail = async (formData) => {
   }
 
   ${
+    formData.service
+      ? `
+    <p><strong>Service:</strong> ${formData.service}</p>
+  `
+      : ""
+  }
+
+  ${
     formData.specialization
       ? `
     <p><strong>Specialization:</strong> ${formData.specialization}</p>

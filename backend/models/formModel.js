@@ -16,13 +16,17 @@ const formSchema = new mongoose.Schema(
 
     email: {
       type: String,
-      required: true,
       trim: true,
     },
 
     phone: {
       type: String,
       required: true,
+      trim: true,
+    },
+
+    service: {
+      type: String,
       trim: true,
     },
 
