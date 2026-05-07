@@ -40,13 +40,13 @@ export const ServiceFormSection = ({ serviceName }: { serviceName?: string }) =>
           <div className="flex flex-col h-full">
             <div className="rounded-[1.5rem] overflow-hidden shadow-md mb-8">
               <Image
-                src={images.doctor3}
+                src={images.renuka1}
                 alt="Dr. Renuka Alsi Loya"
                 width={800}
-                height={500}
-                className="w-full h-[320px] sm:h-[400px] lg:h-[350px] object-cover hover:scale-105 transition-transform duration-700"
+                height={600}
+                className="w-full h-[320px] sm:h-[400px] lg:h-[500px] object-cover hover:scale-105 transition-transform duration-700"
               />
-            </div>
+            </div> 
             <div className="space-y-6 px-1 shrink-0">
               <h3 className="text-3xl sm:text-4xl font-semibold text-[#CA0958] font-playfair text-center lg:text-left">
                 Dr. Renuka Alsi Loya

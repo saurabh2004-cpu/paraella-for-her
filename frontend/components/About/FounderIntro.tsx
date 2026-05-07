@@ -16,7 +16,7 @@ export const FounderIntro = () => {
         <div className="relative min-h-[400px] sm:min-h-[600px] rounded-2xl overflow-hidden">
           <Image
             // src="/Images/renuka1.JPG"
-            src={images.renuka1}
+            src={images.renuka2}
             fill
             alt="Founder"
             className="w-full h-auto rounded-2xl object-cover"
